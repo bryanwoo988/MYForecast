@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.33.2';
+const APP_VERSION = '3.34.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.33.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.34.0', date:'2026-12-10', time:'18:59',
+   zh:['打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。', '详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。'],
+   en:['Opening the app now shows each place\u2019s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today\u2019s earlier figures (with the time they were updated).', 'The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it.'],
+   ms:['Apabila aplikasi dibuka, setiap kad lokasi kini terus memaparkan cuaca terakhir tanpa menunggu rangkaian; angka baharu menggantikannya sebaik tiba. Jika dibuka tanpa internet, angka awal hari ini masih dipaparkan (dengan masa ia dikemas kini).', 'Halaman butiran dimuatkan lebih cepat: peluang hujan, carta perbandingan model dan ramalan MetMalaysia kini diambil serentak dengan ramalan utama, bukan selepasnya.']},
   {v:'3.33.2', date:'2026-12-01', time:'13:35',
    zh:['修好：没网时从主屏幕打开的次数，有时会被算到另一个 App 上，现在每个 App 只算自己的。'],
    en:['Fixed: opens from the home screen made without internet were sometimes counted for another app; each app now counts only its own.'],
@@ -1278,6 +1282,32 @@ function toast(msg){
 }
 const cache = {};
 
+/* The cards' last figures, kept between launches (reqlogic.js cardSnapshot).
+   Written a moment after the replies settle, so a launch that loads twelve
+   cards writes once, not twelve times. Losing it costs nothing but a page of
+   placeholders on the next launch, so a full storage is not reported. */
+const CARDS_KEY = 'predictweather:cards';
+let cardsTimer = null;
+function saveCards(){
+  clearTimeout(cardsTimer);
+  cardsTimer = setTimeout(() => {
+    const out = {};
+    S.locations.forEach(l => {
+      const d = cache[l.id];
+      const snap = d && cardSnapshot(d, d._sig);
+      if(snap) out[l.id] = snap;
+    });
+    try{ localStorage.setItem(CARDS_KEY, JSON.stringify(out)); }catch(e){}
+  }, 1000);
+}
+function restoreCards(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(CARDS_KEY) || 'null'); }catch(e){}
+  const sigFor = id => { const l = S.locations.find(x => x.id === id); return l ? cardSig(l) : ''; };
+  const ok = usableSnapshots(saved, sigFor, Date.now());
+  Object.keys(ok).forEach(id => { if(cache[id] === undefined) cache[id] = ok[id]; });
+}
+
 /* ---------- 8. Saved list ---------- */
 /* "Updated 06:12", with the age once it is past three hours ago. The time is
    the phone's own clock: it answers "how old is this", not "what time is it
@@ -1376,7 +1406,10 @@ async function loadCard(l){
   try{ r = await getSummary(l); }catch(e){ ok = false; }
   if(!fresh() || cardSig(l) !== sig) return;
   if(!S.locations.some(x => x.id === l.id)) return;   // deleted while loading
-  if(ok) cache[l.id] = r;
+  if(ok){
+    if(r && typeof r === 'object') r._sig = sig;
+    cache[l.id] = r; saveCards();
+  }
   else if(!cache[l.id]) cache[l.id] = null;
   updateCard(l.id); updatePin(l.id);
   if(!ok && Date.now() < busyUntil) reloadWhenFree();
@@ -2467,9 +2500,24 @@ async function loadDetail(opts){
   const quiet = !!(opts && opts.quiet);
   D.seq = ++detailSeq;
   D.busy = true;
-  const seq = D.seq, loc = D.loc;
+  const seq = D.seq, loc = D.loc, sig = cardSig(loc);
   const current = () => D.seq === seq;
   if(!quiet) $('#d-body').innerHTML = `<div class="big-msg"><p>${t('loading')}</p></div>`;
+  /* The extras, the compare chart and the official forecast need only the
+     location, so they are asked for together with the main forecast instead
+     of after it: the page used to wait two round trips for its last cards.
+     A reply that lands before the main forecast is kept and drawn with it;
+     until then nothing repaints, so an error page is never replaced by
+     "loading". */
+  getOfficial(loc).then(r => {
+    if(!current() || r === D.off) return;
+    /* a refresh that failed keeps the forecast already on screen */
+    if(r === 'fail' && D.off && typeof D.off === 'object') return;
+    D.off = r; if(D.main) paintOfficial();
+  });
+  getExtras(loc).then(r => { if(!current()) return; D.ext = r; if(D.main) paintDetail(); })
+                .catch(() => { if(current() && !quiet){ D.ext = 'fail'; if(D.main) paintDetail(); } });
+  fetchCompare(quiet);
   try{
     const main = await getMain(loc);
     if(!current()) return;
@@ -2477,18 +2525,10 @@ async function loadDetail(opts){
     /* the page's reply is the newest data for the card too: supersede any
        card request still in flight so it cannot write an older one back */
     cardReq.begin(loc.id);
-    cache[loc.id] = main;
+    if(main && typeof main === 'object') main._sig = sig;
+    cache[loc.id] = main; saveCards();
     paintHead(); updateCard(loc.id); updatePin(loc.id);
     paintDetail();
-    getOfficial(loc).then(r => {
-      if(!current() || r === D.off) return;
-      /* a refresh that failed keeps the forecast already on screen */
-      if(r === 'fail' && D.off && typeof D.off === 'object') return;
-      D.off = r; paintOfficial();
-    });
-    getExtras(loc).then(r => { if(!current()) return; D.ext = r; paintDetail(); })
-                  .catch(() => { if(current() && !quiet){ D.ext = 'fail'; paintDetail(); } });
-    fetchCompare();
   }catch(e){
     if(!current()) return;
     if(cache[loc.id] === undefined){ cache[loc.id] = null; updateCard(loc.id); }
@@ -3519,13 +3559,17 @@ function loadedIds(r, ids){
   if(!hh) return [];
   return ids.filter(id => { const v = pick(hh, 'temperature_2m', id, single); return Array.isArray(v) && v.some(nz); });
 }
-function fetchCompare(){
+/* `keep`: a quiet refresh that fails leaves the chart already drawn */
+function fetchCompare(keep){
   const seq = D.seq, loc = D.loc, ids = S.compare.slice(), fresh = cmpReq.begin('cmp');
   const ok = () => D.seq === seq && fresh();
   getCompare(loc, ids).then(r => {
     if(!ok()) return;
-    D.cmp = r; D.cmpIds = loadedIds(r, ids); paintDetail();
-  }).catch(() => { if(!ok()) return; D.cmp = 'fail'; paintDetail(); });
+    D.cmp = r; D.cmpIds = loadedIds(r, ids); if(D.main) paintDetail();
+  }).catch(() => {
+    if(!ok() || (keep && D.cmp && D.cmp !== 'fail')) return;
+    D.cmp = 'fail'; if(D.main) paintDetail();
+  });
 }
 function reloadCompare(){
   D.cmp = null; D.cmpIds = null;
@@ -5331,8 +5375,9 @@ function hideSplash(){
   const firstLaunch = !saved;
   if(saved && typeof saved === 'object') S = Object.assign(S, saved);
   sanitizeState();
+  /* last launch's figures, drawn at once and replaced as replies land */
+  restoreCards();
   applyLang();
-  renderList();
   initReorder();
   initLayoutReorder();
   initPullRefresh();
