@@ -1,6 +1,20 @@
 {
- "v": "3.39.0",
+ "v": "3.39.1",
  "releases": [
+  {
+   "v": "3.39.1",
+   "date": "2026-12-12",
+   "time": "14:05",
+   "zh": [
+    "「下一小时降雨」的柱子下面加了雨量图例（小雨、中雨、大雨、暴雨），跟地图用同一套颜色：蓝色是小雨，紫色是中雨，黄色是大雨，越接近白色雨越大。"
+   ],
+   "en": [
+    "The next-hour rain chart now has a legend under its bars (light, moderate, heavy, extreme), the same colours as the map: blue is light rain, purple moderate, yellow heavy, and nearer white is heavier still."
+   ],
+   "ms": [
+    "Carta hujan sejam akan datang kini ada petunjuk di bawah barnya (ringan, sederhana, lebat, sangat lebat), warna yang sama seperti peta: biru hujan ringan, ungu sederhana, kuning lebat, dan lebih putih lebih lebat."
+   ]
+  },
   {
    "v": "3.39.0",
    "date": "2026-12-12",
@@ -142,20 +156,6 @@
    "ms": [
     "Apabila aplikasi dibuka, setiap kad lokasi kini terus memaparkan cuaca terakhir tanpa menunggu rangkaian; angka baharu menggantikannya sebaik tiba. Jika dibuka tanpa internet, angka awal hari ini masih dipaparkan (dengan masa ia dikemas kini).",
     "Halaman butiran dimuatkan lebih cepat: peluang hujan, carta perbandingan model dan ramalan MetMalaysia kini diambil serentak dengan ramalan utama, bukan selepasnya."
-   ]
-  },
-  {
-   "v": "3.33.2",
-   "date": "2026-12-01",
-   "time": "13:35",
-   "zh": [
-    "修好：没网时从主屏幕打开的次数，有时会被算到另一个 App 上，现在每个 App 只算自己的。"
-   ],
-   "en": [
-    "Fixed: opens from the home screen made without internet were sometimes counted for another app; each app now counts only its own."
-   ],
-   "ms": [
-    "Dibaiki: bukaan dari skrin utama tanpa internet kadangkala dikira untuk aplikasi lain; kini setiap aplikasi hanya mengira bukaannya sendiri."
    ]
   }
  ]
