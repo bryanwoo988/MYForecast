@@ -1,6 +1,23 @@
 {
- "v": "3.42.0",
+ "v": "3.43.0",
  "releases": [
+  {
+   "v": "3.43.0",
+   "date": "2026-12-12",
+   "time": "22:40",
+   "zh": [
+    "底部导航栏下面不会再出现一条白色，导航栏也放低了，贴近手机底部，像 iPhone 自己的 App 一样。",
+    "只存了一两个地点时，地点下面会显示第一个地点「接下来几小时」的天气和一句降雨提示（例如「15:00 起可能下雨」），再下面有「＋ 新增地点」。按一下天气那格就打开详情。"
+   ],
+   "en": [
+    "No more white band under the bottom bar, and the bar now sits lower, close to the bottom of the phone, like iPhone apps do.",
+    "With one or two saved places, the list now shows the first place’s next few hours and one line on rain (such as “Rain possible from 15:00”), then an “＋ Add a place” button. Tap the hours to open the details."
+   ],
+   "ms": [
+    "Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.",
+    "Dengan satu atau dua lokasi disimpan, senarai kini menunjukkan beberapa jam lagi bagi lokasi pertama dan satu baris tentang hujan (seperti “Mungkin hujan dari 15:00”), kemudian butang “＋ Tambah lokasi”. Ketik jam itu untuk membuka butiran."
+   ]
+  },
   {
    "v": "3.42.0",
    "date": "2026-12-12",
@@ -136,32 +153,6 @@
     "Kad yang menggunakan model selain Best Match kini menulis “peluang Best Match”, jadi jelas dari mana peluang hujan datang. Carta sejam akan datang kini menyatakan ia menggunakan radar sedangkan “Hujan dari” pada kad menggunakan ramalan model, jadi kedua-duanya boleh berbeza.",
     "Masa pada radar, ramalan hujan dan carta sejam akan datang ialah waktu Malaysia, sama seperti ramalan setiap jam; pada telefon yang ditetapkan ke zon lain, peta menulis “waktu Malaysia”.",
     "Kedudukan ketepatan kini termasuk Best Match, disemak daripada ramalan lalunya sendiri."
-   ]
-  },
-  {
-   "v": "3.38.0",
-   "date": "2026-12-12",
-   "time": "13:05",
-   "zh": [
-    "详情页新增「下一小时降雨」：像苹果天气那样，每 10 分钟一格，写出大约几点开始下或几点停。用气象局雷达按雨的移动往前推算，只限马来西亚、新加坡和汶莱一带，只在今天显示。",
-    "详情页新增「空气质量」：美国 AQI 数值和等级、PM2.5、PM10 和今天最高，资料来自 Open-Meteo 的 CAMS 模式。",
-    "首页卡片加上今天的最高和最低温，模式标签写成「模式 · Best Match」，一看就知道卡片用哪一个模式。",
-    "地图的 12 小时降雨预报改用你设定的默认模式（跟卡片一样），上面写出模式名字。以前用 ECMWF，卡片用 Best Match，可能地图没雨卡片却说有雨。",
-    "首页卡片的图标改回只看这一小时：这一小时降雨机率 30% 以上才是雨的图标，稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。打开过详情页之后卡片的降雨机率不再消失。"
-   ],
-   "en": [
-    "New “Next-hour rain” on the detail page: like Apple Weather, a bar every 10 minutes and about when rain starts or stops. It carries MetMalaysia’s radar forward along the rain’s motion, so it covers Malaysia, Singapore and Brunei only, and shows on today only.",
-    "New “Air quality” on the detail page: the US AQI and its level, PM2.5, PM10 and today’s high, from Open-Meteo’s CAMS model.",
-    "Home cards show today’s high and low, and the model badge now reads “Model · Best Match”, so it is clear which model a card uses.",
-    "The map’s 12-hour rain forecast now uses your default model, the same as the cards, and names it. It used to be ECMWF while the cards were Best Match, so the map could show no rain where a card said rain.",
-    "The home card icon is the hour now again: a rain icon only when this hour’s chance is 30% or more; rain later today is still named next to the temperature, such as “Rain from 13:00 · 70%”. A card no longer loses its chance of rain after the detail page has been opened."
-   ],
-   "ms": [
-    "Baharu “Hujan sejam akan datang” pada halaman butiran: seperti Apple Weather, satu bar setiap 10 minit dan kira-kira bila hujan bermula atau berhenti. Ia mengunjurkan radar MetMalaysia mengikut pergerakan hujan, jadi hanya untuk Malaysia, Singapura dan Brunei, dan hanya untuk hari ini.",
-    "Baharu “Kualiti udara” pada halaman butiran: AQI AS dan tahapnya, PM2.5, PM10 dan tertinggi hari ini, daripada model CAMS Open-Meteo.",
-    "Kad di skrin utama menunjukkan suhu tertinggi dan terendah hari ini, dan label model kini berbunyi “Model · Best Match”, jadi jelas model mana yang digunakan kad.",
-    "Ramalan hujan 12 jam pada peta kini menggunakan model lalai anda, sama seperti kad, dan menamakannya. Dahulu ia ECMWF sedangkan kad Best Match, jadi peta boleh tunjuk tiada hujan di tempat kad kata hujan.",
-    "Ikon kad di skrin utama kembali mengikut jam sekarang: ikon hujan hanya apabila peluang jam ini 30% atau lebih; hujan lewat hari ini masih disebut di sebelah suhu, seperti “Hujan dari 13:00 · 70%”. Kad tidak lagi hilang peluang hujannya selepas halaman butiran dibuka."
    ]
   }
  ]

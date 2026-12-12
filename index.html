@@ -51,13 +51,16 @@ html.booted #splash{opacity:0;visibility:hidden}
 @keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sp-away{to{opacity:0;visibility:hidden}}
 html,body{height:100%;margin:0}
+/* The solid colour matters on iPhone: a home-screen app can leave a strip
+   under the page that the page cannot paint, and iOS fills it with the page's
+   background colour. With none set it was white under the tab bar. */
+html{background:#121838 linear-gradient(180deg,var(--bg-top) 0%,#161f47 45%,var(--bg-bot) 100%) fixed}
 /* pinch-zoom is allowed again for anyone who needs the text larger; this only
    stops a quick double tap on a button from zooming the page instead */
 html{touch-action:manipulation}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Noto Sans SC",Roboto,sans-serif;
-  color:var(--txt);background:linear-gradient(180deg,var(--bg-top) 0%,#161f47 45%,var(--bg-bot) 100%);
-  background-attachment:fixed;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;
+  color:var(--txt);overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;
 }
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input{font-family:inherit}
@@ -135,10 +138,17 @@ input{font-family:inherit}
 /* --dock-h is the bar's real height: everything that keeps clear of it
    (the list's last card, the map's bottom edge, toasts) reads it. It said
    64px while the bar drew 73, so the map's bottom 9px sat under it */
-:root{--dock-h:74px}
+:root{--dock-h:62px;
+  /* under the buttons: the home-indicator space, less a little, as iOS's own
+     tab bars do. JS (fitDock) lowers it when the phone already keeps the page
+     clear of the indicator, so the bar is not lifted twice. */
+  --dock-pad:max(6px, calc(var(--safe-b) - 12px));
+  --dock-bh:calc(var(--dock-h) + var(--dock-pad))}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:650;display:flex;align-items:stretch;
-  box-sizing:border-box;height:calc(var(--dock-h) + var(--safe-b));
-  padding:6px 6px calc(6px + var(--safe-b));background:#121838;border-top:1px solid rgba(255,255,255,.08)}
+  box-sizing:border-box;height:var(--dock-bh);
+  padding:6px 6px var(--dock-pad);background:#121838;border-top:1px solid rgba(255,255,255,.08)}
+/* carries the bar's colour below its edge, over any space the phone leaves */
+.dock::after{content:'';position:absolute;left:0;right:0;top:100%;height:120px;background:#121838;pointer-events:none}
 .dock button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   padding:6px 0 4px;font-size:11.5px;font-weight:600;color:var(--dim);border-radius:14px}
 .dock button.on{color:#fff}
@@ -184,7 +194,7 @@ input{font-family:inherit}
 body.map-mode{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 body.map-mode main{flex:1;min-height:0;display:flex}
 body.map-mode #pane-map.on{flex:1;min-height:0;padding:0}
-body.map-mode main{margin-bottom:calc(var(--dock-h) + var(--safe-b))}
+body.map-mode main{margin-bottom:var(--dock-bh)}
 body.map-mode .map-wrap{height:100%}
 body.map-mode .hdr{padding:calc(var(--safe-t) + 9px) 18px 9px}
 body.map-mode .mark{width:40px;height:40px;flex:0 0 40px;border-radius:10px}
@@ -197,7 +207,7 @@ body.map-mode .brand p{margin:0;font-size:17px;font-weight:600;color:var(--txt);
 body.map-mode .round{width:36px;height:36px}
 body.map-mode .seg{margin-top:9px}
 body.map-mode .seg button{padding:8px 0;font-size:15px}
-.pane{display:none;padding:18px 18px calc(var(--dock-h) + 40px + var(--safe-b))}
+.pane{display:none;padding:18px 18px calc(var(--dock-bh) + 28px)}
 .pane.on{display:block}
 #pane-map{padding:0}
 
@@ -261,6 +271,24 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
   font-size:18px;font-weight:600;border:1.5px dashed rgba(255,255,255,.28);background:rgba(43,50,96,.5);transition:.15s}
 .add:active{transform:scale(.985);background:rgba(43,50,96,.9)}
 .add .plus{width:26px;height:26px;border-radius:50%;background:#fff;color:#141b3d;display:grid;place-items:center;font-size:19px;line-height:1}
+.glance{display:block;width:100%;text-align:left;margin:2px 0 14px;padding:14px 14px 12px}
+.gl-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gl-hd h4{margin:0;font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.3px}
+.gl-hd span{font-size:12.5px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-line{margin:6px 0 10px;font-size:15px;font-weight:600;line-height:1.35}
+.gl-line.wet{color:#9fd6ff}
+.gl-row{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.gl-c{flex:1;min-width:0;text-align:center}
+.gl-c .gh{font-size:12px;color:rgba(255,255,255,.72)}
+.gl-c.now .gh{color:#fff;font-weight:600}
+.gl-c .gi{width:28px;height:28px;margin:4px auto 2px}
+.gl-c .gi svg{width:28px;height:28px}
+.gl-c .gp{font-size:11px;font-weight:600;color:#8fd0ff;min-height:14px;font-variant-numeric:tabular-nums}
+.gl-c .gt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.gl-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:18px;
+  border:1.5px dashed rgba(255,255,255,.18);color:var(--dim);font-size:14.5px;font-weight:600}
+.gl-add b{font-size:20px;font-weight:400;line-height:1}
+.gl-add:active{background:rgba(255,255,255,.05)}
 .empty{text-align:center;color:var(--dim);padding:44px 20px 30px;font-size:15px;line-height:1.65}
 
 /* ---------------- map ---------------- */
@@ -319,7 +347,7 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .nrow .go{color:var(--dim);font-size:20px}
 .nrow[disabled]{opacity:.5}
 .nbody{white-space:pre-line;font-size:15px;line-height:1.6;margin:0 2px 12px}
-.upd-bar{position:fixed;left:12px;right:12px;bottom:calc(var(--dock-h) + 14px + var(--safe-b));z-index:960;display:flex;align-items:center;gap:10px;
+.upd-bar{position:fixed;left:12px;right:12px;bottom:calc(var(--dock-bh) + 14px);z-index:960;display:flex;align-items:center;gap:10px;
   padding:10px 10px 10px 16px;border-radius:18px;background:#f4f6ff;color:#141b3d;font-size:14.5px;font-weight:600;
   box-shadow:0 10px 30px rgba(0,0,0,.35);
   /* hidden for real, not just moved: sliding it 160% down used to leave its
@@ -854,7 +882,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
 .menu.on{transform:scale(1);opacity:1;pointer-events:auto}
 .menu button{display:flex;width:100%;align-items:center;gap:10px;padding:12px 14px;border-radius:11px;font-size:15.5px;text-align:left}
 .menu button.on{background:rgba(255,255,255,.12);font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(var(--dock-h) + 18px + var(--safe-b));transform:translateX(-50%) translateY(14px);z-index:950;
+.toast{position:fixed;left:50%;bottom:calc(var(--dock-bh) + 18px);transform:translateX(-50%) translateY(14px);z-index:950;
   padding:13px 22px;border-radius:22px;background:rgba(16,23,54,.95);font-size:14.5px;opacity:0;pointer-events:none;transition:.24s;
   box-shadow:0 8px 26px rgba(0,0,0,.45);max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -928,6 +956,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
   <section class="pane on" id="pane-saved">
     <p class="list-hint" id="list-hint"></p>
     <div id="loc-list"></div>
+    <div id="list-extra"></div>
   </section>
   <section class="pane" id="pane-map">
     <div class="map-wrap">
