@@ -30,7 +30,7 @@
 <title>天气预测 · Predict Weather · Ramalan Cuaca</title>
 <style>
 :root{
-  --bg-top:#0e1430; --bg-bot:#232f66; --header:#141b3d;
+  --bg-top:#0e1430; --bg-bot:#232f66; --header:#141b3d; --ink:14,22,52; --card:22,34,66;
   --track:#1c2348; --card:#232a4d; --line:rgba(255,255,255,.09);
   --txt:#fff; --dim:#b3bcda; --dim2:#9aa4c8;
   --accent:#6fc2ff;
@@ -446,18 +446,22 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 /* ---------------- detail page ---------------- */
 .page{position:fixed;inset:0;z-index:700;overflow-y:auto;-webkit-overflow-scrolling:touch;
   transform:translateX(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);
-  background:linear-gradient(180deg,#5fa0e8,#7fb6ee 45%,#9cc8f2)}
+  background:linear-gradient(180deg,#5fa0e8,#7fb6ee 45%,#9cc8f2);--ink:14,22,52;--card:22,34,66}
 .page.on{transform:translateX(0)}
 .page:not(.on){pointer-events:none}
 .page.clear{background:linear-gradient(180deg,#3f7fc4,#5fa0dd 45%,#8fc4ec)}
-.page.rain{background:linear-gradient(180deg,#4a6f9e,#6b8db5 45%,#8aa8c9)}
 .page.cloud{background:linear-gradient(180deg,#557dae,#7295c2 45%,#93aed3)}
+/* The sky's own colour follows the weather the header shows, as Apple Weather
+   does: grey when the sky is covered, darker grey in rain and thunder, and the
+   glass on top (--ink bars, --card cards) turns grey with it instead of navy. */
+.page.over{background:linear-gradient(180deg,#647384,#7d8a99 45%,#98a3b0);--ink:30,36,46;--card:40,48,60}
+.page.rain{background:linear-gradient(180deg,#4a5767,#5f6c7b 45%,#788491);--ink:24,29,37;--card:34,41,52}
+.page.storm{background:linear-gradient(180deg,#2c3441,#3f4855 45%,#56606c);--ink:16,20,27;--card:26,31,40}
+.page.night-over{background:linear-gradient(180deg,#1d222b,#282e39 45%,#353c48);--ink:12,15,20;--card:30,35,44}
+.page.night-rain{background:linear-gradient(180deg,#161a21,#20252e 45%,#2b313b);--ink:9,11,15;--card:26,30,38}
 /* moving weather behind the place page; under everything, never touched */
 .d-sky{position:sticky;top:0;display:block;width:100%;height:100vh;margin-bottom:-100vh;z-index:-1;pointer-events:none}
 .page.night{background:linear-gradient(180deg,#1a2a5c,#2c407e 45%,#44579b)}
-/* The weather backdrop — falling rain, drifting cloud, a turning sun, twinkling
-   stars — is gone, to save battery on phones that sit on this page. Each
-   weather still has its own background colour above, which costs nothing. */
 .d-bar,.d-head,.d-ic,.d-now,.d-badge,.d-body{position:relative;z-index:1}
 .d-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
   padding:calc(var(--safe-t) + 12px) 16px 8px}
@@ -465,13 +469,13 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
    the two floating buttons and reads through them */
 .d-bar::before{content:'';position:absolute;inset:-1px 0 -22px;z-index:-1;pointer-events:none;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  background:linear-gradient(180deg,rgba(9,16,40,.92) 0%,rgba(9,16,40,.86) 62%,rgba(9,16,40,.34) 88%,rgba(9,16,40,0) 100%)}
-.d-back{width:46px;height:46px;border-radius:50%;background:rgba(14,22,52,.72);display:grid;place-items:center;backdrop-filter:blur(10px)}
+  background:linear-gradient(180deg,rgba(var(--ink),.92) 0%,rgba(var(--ink),.86) 62%,rgba(var(--ink),.34) 88%,rgba(var(--ink),0) 100%)}
+.d-back{width:46px;height:46px;border-radius:50%;background:rgba(var(--ink),.72);display:grid;place-items:center;backdrop-filter:blur(10px)}
 .d-back svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.d-share{width:46px;height:46px;margin-left:auto;margin-right:10px;border-radius:50%;background:rgba(14,22,52,.72);display:grid;place-items:center;backdrop-filter:blur(10px)}
+.d-share{width:46px;height:46px;margin-left:auto;margin-right:10px;border-radius:50%;background:rgba(var(--ink),.72);display:grid;place-items:center;backdrop-filter:blur(10px)}
 .d-share svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .d-model{display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:24px;
-  background:rgba(14,22,52,.72);backdrop-filter:blur(10px);font-size:16px;font-weight:600}
+  background:rgba(var(--ink),.72);backdrop-filter:blur(10px);font-size:16px;font-weight:600}
 .d-model svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}
 /* .d-bar::before fades out 22px past the bar, so a 6px gap put the top of the
    location name under that fade — clear the gradient instead of shortening it,
@@ -488,7 +492,7 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
    safe-t + 12 (pad) + 46 (button) + 8 (pad) = safe-t + 66px */
 .d-days{position:sticky;top:calc(var(--safe-t) + 66px);z-index:21;margin:0 -16px 14px;padding:9px 0 0;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:linear-gradient(180deg,rgba(14,22,52,.84),rgba(14,22,52,.56))}
+  background:linear-gradient(180deg,rgba(var(--ink),.84),rgba(var(--ink),.56))}
 .dscroll{display:flex;gap:4px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none}
 .dscroll::-webkit-scrollbar{display:none}
 .dcell{flex:0 0 44px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
@@ -598,7 +602,7 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .d-sum{margin:0 0 14px;padding:12px 15px;border-radius:15px;font-size:15px;line-height:1.5;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
-.wcard{background:rgba(22,34,66,.34);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px;
+.wcard{background:rgba(var(--card),.34);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px;
   border:1px solid rgba(255,255,255,.14);min-width:0}
 .wcard h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;
   color:rgba(255,255,255,.7);font-weight:600}
@@ -614,14 +618,14 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 /* the ten-day rows are buttons now, so they need the reset the .day rule assumed */
 .day{width:100%;text-align:left;background:none}
 .day.on{background:rgba(255,255,255,.07);border-radius:10px}
-.glass{background:rgba(22,34,66,.34);backdrop-filter:blur(14px);border-radius:20px;padding:16px;margin-bottom:14px;
+.glass{background:rgba(var(--card),.34);backdrop-filter:blur(14px);border-radius:20px;padding:16px;margin-bottom:14px;
   border:1px solid rgba(255,255,255,.14)}
 .glass h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.75);
   display:flex;align-items:center;gap:8px}
 .glass h4 span.r{margin-left:auto;text-transform:none;letter-spacing:0;font-size:13px;color:rgba(255,255,255,.7)}
 .glass h4 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
-.cell{background:rgba(22,34,66,.25);padding:13px 14px}
+.cell{background:rgba(var(--card),.25);padding:13px 14px}
 /* an odd number of cells would otherwise leave a hole in the last row */
 .grid2 .cell:last-child:nth-child(odd){grid-column:1 / -1}
 .hcol.nowcol{background:rgba(255,255,255,.2)}
