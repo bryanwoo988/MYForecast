@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.43.1';
+const APP_VERSION = '3.43.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.43.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.43.2', date:'2026-12-12', time:'22:35',
+   zh:['按住或拖动图表、卡片时，不会再选到文字或跳出「复制」，按住地点卡片上下移动时也一样；搜索框和输入地名的地方照常可以选字。'],
+   en:['Holding or dragging on a chart or a card, including holding a place card to move it up or down, no longer selects text or brings up Copy; search and place-name boxes still let you select text.'],
+   ms:['Menekan atau menyeret pada carta atau kad, termasuk menekan kad lokasi untuk mengalihkannya ke atas atau ke bawah, tidak lagi memilih teks atau memaparkan Salin; kotak carian dan nama lokasi masih boleh memilih teks.']},
   {v:'3.43.1', date:'2026-12-12', time:'22:30',
    zh:['拿掉了地点下面「接下来几小时」那一格，只留「＋ 新增地点」。'],
    en:['Removed the “Next few hours” box under the places; only “＋ Add a place” stays.'],
@@ -1683,6 +1687,8 @@ function beginDrag(){
   if(from < 0){ drag = null; return; }
   drag.on = true;
   drag.from = from;
+  /* anything the hold managed to select goes, so no copy menu rides along */
+  try{ const sel = window.getSelection && window.getSelection(); if(sel) sel.removeAllRanges(); }catch(e){}
   drag.to = from;
   drag.metrics = m;
   /* the gap the card leaves behind is its own outer height, so every card it
@@ -6244,6 +6250,18 @@ function fitDock(){
 }
 window.addEventListener('resize', () => fitDock());
 window.addEventListener('orientationchange', () => setTimeout(fitDock, 300));
+
+/* a long press on a chart or map opens no menu (Android, desktop); text boxes keep theirs */
+document.addEventListener('contextmenu', e => {
+  const tg = e.target;
+  if(tg && tg.closest && !tg.closest('input,textarea,[contenteditable="true"]')) e.preventDefault();
+});
+/* iOS can still start a selection on a long press (holding a place card to
+   move it was the common case), so a selection outside a text box is refused */
+document.addEventListener('selectstart', e => {
+  const tg = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
+  if(!(tg && tg.closest && tg.closest('input,textarea,[contenteditable="true"]'))) e.preventDefault();
+});
 
 (async function boot(){
   const saved = await store.get(KEY);
