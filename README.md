@@ -48,6 +48,23 @@ npx wrangler login
 
 **免费版的限制**：每次定时运行最多 50 个外部请求、10 毫秒 CPU；KV 每天 10 万次读取、1000 次写入。服务器已经为此设计：同一时段的提醒合成一条通知，同一坐标同一模式只取一次预报，设备数量上限 50。家庭规模用免费版足够。
 
+## Google 登录与地点同步（Firebase）
+
+登录是可选的。用的是 English app 同一个 Firebase 项目 `english-988`（同一个 Google 账户在两个 App 里是同一个人），设定在 `account.js` 的 `ACCT_CONFIG`，这些值本来就是公开的。
+
+- **Authentication**：Google 登录。`bryanwoo988.github.io` 已经在「Authorized domains」里（English app 也在这个网域）。
+- **Firestore**：每个人的地点存成一份文件 `comparecast/{uid}`（`places`、`del`、`updatedAt`），跟 English app 的 `users/{uid}` 分开，互不覆盖。
+- 只同步地点；语言、单位、提醒设定留在各自的手机上。
+- 合并规则在 `placesync.js`（有测试）：两边都有的保留这支手机的版本；一边删掉的两边都删；两支手机在同一个位置各加了一个，只留一个。
+
+Firestore 规则要有这一段，否则登录成功但同步会显示「云端还没开通」：
+
+```
+match /comparecast/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
+```
+
 ## 测试
 
 ```bash

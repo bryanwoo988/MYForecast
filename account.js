@@ -1,0 +1,206 @@
+/* Sign in with Google, and the saved places kept in step across phones.
+
+   Firebase Authentication signs people in (project english-988, shared with
+   the English app, so the same Google account is the same person in both);
+   each person's places are one Firestore document, comparecast/{uid}, that
+   only they can read and write. Signing in is optional: the app works the
+   same without it, and places always live on this phone first, so sync
+   catches up whenever the phone is online.
+
+   Only the places sync. Language, units and reminders stay per phone. */
+
+const ACCT_CONFIG = {
+  apiKey:'AIzaSyD5qemrvgqnbTq-Ll8Vcw3If8OuU0sZBqs',
+  authDomain:'english-988.firebaseapp.com',
+  projectId:'english-988',
+  storageBucket:'english-988.firebasestorage.app',
+  messagingSenderId:'897413156924',
+  appId:'1:897413156924:web:e09bf4e9ca7600b9163339'
+};
+const ACCT_COLLECTION = 'comparecast';
+const ACCT_SDK = './vendor/firebase/firebase.mjs';
+const ACCT_PROFILE = 'cc-account-v1';   // {uid, name, email, picture}
+const ACCT_META = 'cc-sync-v1';         // {uid, syncedAt, dirty, sig}
+const ACCT_DEL = 'cc-deleted-v1';       // {placeId: ms deleted}
+const ACCT_REDIRECT = 'cc-auth-redirect';
+
+function acctRead(k){ try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } }
+function acctWrite(k, v){ try{ if(v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); }catch(e){} }
+function acctUser(){ const u = acctRead(ACCT_PROFILE); return u && u.uid ? u : null; }
+const acctMeta = () => acctRead(ACCT_META) || {};
+const acctOnline = () => navigator.onLine !== false;
+
+/* idle | syncing | synced | offline | error | denied */
+let acctState = 'idle';
+const acctSubs = new Set();
+function acctListen(fn){ acctSubs.add(fn); }
+function acctEmit(kind){ acctSubs.forEach(fn => { try{ fn(kind); }catch(e){} }); }
+function acctSetState(s){ acctState = s; acctEmit('status'); }
+
+/* ---- Firebase, loaded only when someone signs in ---- */
+let acctFbP = null, acctFb = null, acctAuth = null, acctDb = null;
+function acctFirebase(){
+  if(!acctFbP) acctFbP = import(ACCT_SDK).then(m => {
+    acctFb = m;
+    const app = m.initializeApp(ACCT_CONFIG);
+    acctAuth = m.initializeAuth(app, {
+      persistence:[m.indexedDBLocalPersistence, m.browserLocalPersistence],
+      popupRedirectResolver:m.browserPopupRedirectResolver
+    });
+    acctDb = m.getFirestore(app);
+    m.onAuthStateChanged(acctAuth, acctOnAuth);
+    let back = false;
+    try{ back = !!sessionStorage.getItem(ACCT_REDIRECT); sessionStorage.removeItem(ACCT_REDIRECT); }catch(e){}
+    if(back) m.getRedirectResult(acctAuth).catch(e => console.warn('Sign-in:', e.code || e));
+    return m;
+  }).catch(e => { acctFbP = null; throw e; });
+  return acctFbP;
+}
+
+function acctOnAuth(u){
+  const had = acctUser();
+  if(u){
+    const p = {uid:u.uid, name:u.displayName || u.email || '', email:u.email || '', picture:u.photoURL || ''};
+    acctWrite(ACCT_PROFILE, p);
+    if(!had || had.uid !== p.uid || had.name !== p.name || had.picture !== p.picture) acctEmit(had && had.uid === p.uid ? 'user' : 'signedin');
+    acctSync();
+  }else if(had){
+    /* signed out, here or on Google's side: the places stay on this phone */
+    acctWrite(ACCT_PROFILE, null);
+    acctWrite(ACCT_META, null);
+    acctSetState('idle');
+    acctEmit('user');
+  }
+}
+
+async function acctSignIn(){
+  const m = await acctFirebase();
+  const provider = new m.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  try{
+    await m.signInWithPopup(acctAuth, provider);
+    return true;
+  }catch(e){
+    const code = e && e.code;
+    if(code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return false;
+    if(code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment'){
+      try{ sessionStorage.setItem(ACCT_REDIRECT, '1'); }catch(e2){}
+      await m.signInWithRedirect(acctAuth, provider);
+      return false;
+    }
+    throw e;
+  }
+}
+
+async function acctSignOut(){
+  if(acctAuth && acctAuth.currentUser && acctMeta().dirty){
+    try{ await Promise.race([acctSync(), new Promise(r => setTimeout(r, 4000))]); }catch(e){}
+  }
+  try{ if(acctAuth) await acctFb.signOut(acctAuth); }catch(e){}
+  if(acctUser()) acctOnAuth(null);
+}
+
+/* ---- noticing changes ----
+   save() calls this after every change to the app's state; only a change
+   to the places list counts. */
+let acctPrevIds = null, acctRev = 0, acctTimer = null;
+function acctNoteSave(){
+  if(typeof S === 'undefined' || !Array.isArray(S.locations)) return;
+  const ids = S.locations.map(l => l.id);
+  if(acctPrevIds){
+    const gone = psGone(acctPrevIds, S.locations);
+    if(gone.length){
+      const d = acctRead(ACCT_DEL) || {};
+      gone.forEach(id => { d[id] = Date.now(); });
+      acctWrite(ACCT_DEL, psMergeDel(d, null, Date.now()));
+    }
+  }
+  acctPrevIds = ids;
+  const sig = psSig(S.locations), m = acctMeta();
+  if(sig === m.sig) return;
+  acctRev++;
+  acctWrite(ACCT_META, Object.assign({}, m, {sig, dirty:true}));
+  if(acctAuth && acctAuth.currentUser){ clearTimeout(acctTimer); acctTimer = setTimeout(acctSync, 3000); }
+}
+
+/* ---- sync ---- */
+let acctBusy = null, acctAgain = false;
+function acctSync(){
+  if(!acctAuth || !acctAuth.currentUser) return Promise.resolve();
+  if(!acctOnline()){ acctSetState('offline'); return Promise.resolve(); }
+  if(acctBusy){ acctAgain = true; return acctBusy; }
+  acctBusy = acctRun().finally(() => { acctBusy = null; if(acctAgain){ acctAgain = false; acctSync(); } });
+  return acctBusy;
+}
+
+function acctParse(s, fallback){ try{ const v = JSON.parse(s); return v && typeof v === 'object' ? v : fallback; }catch(e){ return fallback; } }
+
+async function acctRun(){
+  const uid = acctAuth.currentUser.uid;
+  const ref = acctFb.doc(acctDb, ACCT_COLLECTION, uid);
+  acctSetState('syncing');
+  try{
+    const snap = await acctFb.getDoc(ref);
+    const m = acctMeta();
+    const fresh = m.uid !== uid;     // the first sync of this account on this phone
+    let del = acctRead(ACCT_DEL) || {};
+    const dirty = fresh ? (S.locations.length > 0 || Object.keys(del).length > 0) : !!m.dirty;
+    let send = dirty, at = +m.syncedAt || 0;
+    if(snap.exists()){
+      const r = snap.data();
+      const rAt = +r.updatedAt || 0;
+      if(fresh || rAt > at){
+        const rp = acctParse(r.places, []), remote = Array.isArray(rp) ? rp : [];
+        del = psMergeDel(del, acctParse(r.del, {}), Date.now());
+        acctWrite(ACCT_DEL, del);
+        const theirs = cleanLocations(remote.filter(l => l && !(l.id in del)));
+        const list = cleanLocations(dirty ? psMergePlaces(S.locations, theirs, del, !fresh) : theirs);
+        if(psSig(list) !== psSig(S.locations)) acctApply(list);
+        if(psSig(list) !== psSig(theirs)) send = true;
+        at = rAt;
+      }
+    }else{
+      send = true;
+    }
+    if(send){
+      const mine = acctRev;
+      const stamp = Math.max(Date.now(), at + 1);
+      await acctFb.setDoc(ref, {places:JSON.stringify(S.locations), del:JSON.stringify(acctRead(ACCT_DEL) || {}),
+                                updatedAt:stamp, app:'comparecast'});
+      acctWrite(ACCT_META, {uid, syncedAt:stamp, dirty:acctRev !== mine, sig:psSig(S.locations)});
+    }else{
+      acctWrite(ACCT_META, {uid, syncedAt:at, dirty:false, sig:psSig(S.locations)});
+    }
+    acctSetState('synced');
+  }catch(e){
+    console.warn('Sync:', e && (e.code || e));
+    acctSetState(e && e.code === 'permission-denied' ? 'denied' : acctOnline() ? 'error' : 'offline');
+  }
+}
+
+/* The account's places replace this phone's list. The sync record is set
+   first, so the save that follows is not taken for a new change here. */
+function acctApply(list){
+  acctPrevIds = list.map(l => l.id);
+  acctWrite(ACCT_META, Object.assign({}, acctMeta(), {sig:psSig(list)}));
+  if(typeof acctApplyPlaces === 'function') acctApplyPlaces(list);
+  else S.locations = list;
+  acctEmit('places');
+}
+
+/* ---- start-up ---- */
+function acctStart(){
+  acctPrevIds = (typeof S !== 'undefined' && Array.isArray(S.locations)) ? S.locations.map(l => l.id) : [];
+  let back = false;
+  try{ back = !!sessionStorage.getItem(ACCT_REDIRECT); }catch(e){}
+  /* signed in before, or back from Google's sign-in page */
+  if((acctUser() || back) && acctOnline()) acctFirebase().catch(() => acctSetState('offline'));
+  if(acctUser() && !acctOnline()) acctSetState('offline');
+  addEventListener('online', () => { if(acctUser()) acctFirebase().then(() => acctSync()).catch(() => {}); });
+  addEventListener('offline', () => { if(acctUser()) acctSetState('offline'); });
+  document.addEventListener('visibilitychange', () => {
+    if(!acctUser() || !acctAuth) return;
+    if(document.hidden){ if(acctMeta().dirty){ clearTimeout(acctTimer); acctSync(); } }
+    else acctSync();
+  });
+}

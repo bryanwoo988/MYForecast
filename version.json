@@ -1,6 +1,29 @@
 {
- "v": "3.40.2",
+ "v": "3.41.0",
  "releases": [
+  {
+   "v": "3.41.0",
+   "date": "2026-12-12",
+   "time": "22:45",
+   "zh": [
+    "可以用 Google 登录了（不登录也照常使用）。登录后，你存的地点会在每支手机自动同步，换新手机登录就找得回来。",
+    "第一次登录时，这支手机上已经存的地点会合并上去，不会不见；在一支手机删掉的地点，其他手机也会删掉。",
+    "登录后，右下角「设置」的图标会变成你的 Google 头像。",
+    "开 App 时，开场画面之后会有一个欢迎页，可以选语言、用 Google 登录，或按「先不登录」。"
+   ],
+   "en": [
+    "You can now sign in with Google (everything still works without it). Once signed in, your saved places stay in step on every phone, and come back when you sign in on a new one.",
+    "On your first sign-in, the places already on this phone are added to your account, not lost; a place deleted on one phone is deleted on the others too.",
+    "When you are signed in, the Settings button at bottom right shows your Google picture.",
+    "After the splash screen there is now a welcome page where you can pick the language, sign in with Google, or choose Not now."
+   ],
+   "ms": [
+    "Kini anda boleh log masuk dengan Google (semuanya masih berfungsi tanpanya). Selepas log masuk, lokasi simpanan anda diselaraskan di setiap telefon, dan kembali apabila anda log masuk di telefon baharu.",
+    "Pada log masuk pertama, lokasi yang sudah ada di telefon ini ditambah ke akaun anda, tidak hilang; lokasi yang dipadam di satu telefon dipadam di telefon lain juga.",
+    "Semasa log masuk, butang Tetapan di kanan bawah menunjukkan gambar Google anda.",
+    "Selepas skrin pembuka kini ada halaman alu-aluan untuk memilih bahasa, log masuk dengan Google, atau pilih Bukan sekarang."
+   ]
+  },
   {
    "v": "3.40.2",
    "date": "2026-12-12",
@@ -142,26 +165,6 @@
    "ms": [
     "Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan “Hujan dari 15:00 · 80%” ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas “Hujan hari ini 23 mm”.",
     "Negeri dan negara di bawah nama setiap tempat kini mengikut bahasa yang dipilih dalam aplikasi. Dahulu ia kekal dalam bahasa aplikasi semasa tempat itu ditambah, jadi aplikasi dalam bahasa Inggeris masih boleh menunjukkan “雪兰莪, 马来西亚”; tempat yang sudah disimpan dicari sekali dalam bahasa baharu."
-   ]
-  },
-  {
-   "v": "3.37.0",
-   "date": "2026-12-12",
-   "time": "12:25",
-   "zh": [
-    "地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。",
-    "1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。",
-    "十天预报的温度条改成像苹果天气：最低温在左、最高温在右，每一天的条放在整周最低到最高的同一条轨道上，颜色按温度（越热越橙红）；今天的条上有一个白点，标出现在的温度。"
-   ],
-   "en": [
-    "New “Rain forecast” layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).",
-    "1 hour: the rain on MetMalaysia’s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.",
-    "The ten-day temperature bars now look like Apple Weather’s: the low on the left, the high on the right, each day’s bar on one track from the week’s lowest to highest, coloured by temperature (warmer is more orange and red); today’s bar has a white dot at the temperature now."
-   ],
-   "ms": [
-    "Lapisan baharu “Ramalan hujan” pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).",
-    "1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan.",
-    "Bar suhu sepuluh hari kini seperti Apple Weather: suhu terendah di kiri, tertinggi di kanan, bar setiap hari di atas satu landasan dari suhu terendah hingga tertinggi minggu itu, diwarnakan mengikut suhu (lebih panas lebih jingga dan merah); bar hari ini ada titik putih pada suhu sekarang."
    ]
   }
  ]
