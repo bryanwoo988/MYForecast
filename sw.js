@@ -1,4 +1,4 @@
-/* 天气预测 · service worker
+/* MYForecast · service worker
    Shell is cached so the app opens offline.
    Weather data is NEVER cached — forecasts must always be fresh. */
 /* No release number here. A new build reaches phones because every request
@@ -152,7 +152,7 @@ self.addEventListener('push', e => {
      to be. */
   if(typeof d.until === 'number' && Date.now() > d.until && typeof d.title === 'string')
     d.title = (typeof d.ended === 'string' && d.ended ? d.ended : 'Ended') + ' · ' + d.title;
-  const title = d.title || 'CompareCast';
+  const title = d.title || 'MYForecast';
   /* a copy for the app's Alerts tab: iOS will not let the app read back
      notifications already shown */
   const entry = typeof inboxEntry === 'function' ? inboxEntry(d, Date.now()) : null;

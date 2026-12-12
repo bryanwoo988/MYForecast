@@ -1,6 +1,26 @@
 {
- "v": "3.48.0",
+ "v": "3.49.0",
  "releases": [
+  {
+   "v": "3.49.0",
+   "date": "2026-12-13",
+   "time": "06:36",
+   "zh": [
+    "App 改名叫 MYForecast。标题、主屏幕名字、通知、分享和设置里的版本卡片都换成新名字。",
+    "网址也换成 bryanwoo988.github.io/MYForecast/，设置最下面的二维码和分享链接都是新网址。",
+    "主屏幕上的旧图标请删掉，用新网址重新加到主屏幕。新图标要重新允许通知，然后登录 Google，你的地点和设定会自动回来。"
+   ],
+   "en": [
+    "The app is now called MYForecast. The title, home screen name, notifications, sharing and the version card in Settings all use the new name.",
+    "The address is now bryanwoo988.github.io/MYForecast/, and the QR code and share link at the bottom of Settings point to it.",
+    "Remove the old home screen icon and add the new address to your home screen. In the new icon, allow notifications again and sign in with Google, and your places and settings come back by themselves."
+   ],
+   "ms": [
+    "Aplikasi ini kini bernama MYForecast. Tajuk, nama di skrin utama, pemberitahuan, perkongsian dan kad versi dalam Tetapan semuanya menggunakan nama baharu.",
+    "Alamatnya kini bryanwoo988.github.io/MYForecast/, dan kod QR serta pautan kongsi di bahagian bawah Tetapan menghala ke situ.",
+    "Buang ikon lama di skrin utama dan tambah alamat baharu ke skrin utama. Dalam ikon baharu, benarkan pemberitahuan semula dan log masuk dengan Google, dan tempat serta tetapan anda kembali dengan sendirinya."
+   ]
+  },
   {
    "v": "3.48.0",
    "date": "2026-12-13",
@@ -127,20 +147,6 @@
    ],
    "ms": [
     "Latar halaman tempat kini bergerak, seperti Apple Weather: cahaya matahari ketika cerah, bintang pada waktu malam, awan berarak, hujan turun, kilat ketika ribut petir, serta kabus dan salji. Ia mengikut cuaca yang ditunjukkan di atas halaman (cuaca semasa model). Ia tidak bergerak apabila telefon menghidupkan Kurangkan Gerakan, dan berhenti apabila anda meninggalkan halaman atau aplikasi di latar belakang, untuk menjimatkan bateri."
-   ]
-  },
-  {
-   "v": "3.45.2",
-   "date": "2026-12-13",
-   "time": "05:05",
-   "zh": [
-    "温度图和降雨机率图按住拖动时，也不会再跳出 iPhone 的放大镜。手指在这些图表上往上或往下滑，照样可以滑动页面，左右拖是看每个时间的数值。下一小时降雨的图表也一样可以上下滑页面了。"
-   ],
-   "en": [
-    "Holding and dragging on the temperature and rain-chance charts no longer brings up the iPhone magnifier. Swiping up or down on these charts still scrolls the page, and dragging sideways reads each time. The next-hour rain chart now scrolls the page the same way."
-   ],
-   "ms": [
-    "Menekan dan menyeret pada carta suhu dan peluang hujan tidak lagi memunculkan kanta pembesar iPhone. Meleret ke atas atau ke bawah pada carta ini masih menatal halaman, dan menyeret ke tepi membaca setiap masa. Carta hujan sejam akan datang kini menatal halaman dengan cara yang sama."
    ]
   }
  ]

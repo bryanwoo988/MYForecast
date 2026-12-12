@@ -375,7 +375,7 @@ async function runRadar(env, dev, grids, frameMs, now, run){
    about. A phone that has already opened the new version hears nothing.
    One that reported no version (synced before this existed) hears about
    the newest only, not the whole history. */
-const VERSION_URL = 'https://bryanwoo988.github.io/CompareCast/version.json';
+const VERSION_URL = 'https://bryanwoo988.github.io/MYForecast/version.json';
 const VRE = /^\d+\.\d+\.\d+$/;
 
 function appReleases(run){
