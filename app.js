@@ -16,10 +16,10 @@ const APP_VERSION = '3.37.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
-  {v:'3.37.0', date:'2026-12-12', time:'12:40',
-   zh:['地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。', '1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。'],
-   en:['New \u201cRain forecast\u201d layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).', '1 hour: the rain on MetMalaysia\u2019s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.'],
-   ms:['Lapisan baharu \u201cRamalan hujan\u201d pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).', '1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan.']},
+  {v:'3.37.0', date:'2026-12-12', time:'12:25',
+   zh:['地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。', '1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。', '十天预报的温度条改成像苹果天气：最低温在左、最高温在右，每一天的条放在整周最低到最高的同一条轨道上，颜色按温度（越热越橙红）；今天的条上有一个白点，标出现在的温度。'],
+   en:['New \u201cRain forecast\u201d layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).', '1 hour: the rain on MetMalaysia\u2019s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.', 'The ten-day temperature bars now look like Apple Weather\u2019s: the low on the left, the high on the right, each day\u2019s bar on one track from the week\u2019s lowest to highest, coloured by temperature (warmer is more orange and red); today\u2019s bar has a white dot at the temperature now.'],
+   ms:['Lapisan baharu \u201cRamalan hujan\u201d pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).', '1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan.', 'Bar suhu sepuluh hari kini seperti Apple Weather: suhu terendah di kiri, tertinggi di kanan, bar setiap hari di atas satu landasan dari suhu terendah hingga tertinggi minggu itu, diwarnakan mengikut suhu (lebih panas lebih jingga dan merah); bar hari ini ada titik putih pada suhu sekarang.']},
   {v:'3.36.0', date:'2026-12-12', time:'12:10',
    zh:['每小时的天气图标改成跟苹果天气一样：降雨机率低于 30% 的小时显示云，不再显示雨；有雨的小时，在图标和温度中间写出降雨机率。十天预报每一天也一样：图标按当天最湿的一小时和最高降雨机率，有雨的日子在图标下面写出机率。降雨机率来自 Open-Meteo 综合最佳，所以选 ECMWF 这种每 3 小时才有一次雨量的模式时，也不会因为雨量被分到每小时而整天都是雨。'],
    en:['Hourly weather icons now work like Apple Weather: an hour with under a 30% chance of rain shows cloud instead of rain, and a rain hour shows its chance of rain between the icon and the temperature. The ten-day list does the same for each day: the icon follows the day\u2019s wettest hour and highest chance, and a wet day shows its chance under the icon. The chance comes from Open-Meteo Best Match, so a model like ECMWF, whose rain comes in 3-hour steps spread over each hour, no longer shows rain all day.'],
@@ -3003,18 +3003,22 @@ function tenDayTemp(dd, hh, g, m, nameOf){
   const all = [].concat(mx || [], mn || []).filter(nz);
   if(!all.length) return '';
   const lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
-  const rng = (hi - lo) > 0 ? (hi - lo) : 1;
+  /* Apple's layout: low, the bar on the week's track coloured by
+     temperature, high; today's bar has a dot at the temperature now */
+  const toC = S.units.temp === 'fahrenheit' ? (v => (v - 32) * 5 / 9) : null;
+  const cur = D.main && D.main.current ? pick(D.main.current, 'temperature_2m', m.id, true) : null;
+  const today = D.main && D.main.current && D.main.current.time ? String(D.main.current.time).slice(0, 10) : null;
   return dd.time.map((day, i) => {
     const a = mn ? mn[i] : null, b = mx ? mx[i] : null;
-    let left = nz(a) ? ((a - lo) / rng) * 100 : 0;
-    let wid = nz(a) && nz(b) ? Math.max(6, ((b - a) / rng) * 100) : 0;
-    if(left + wid > 100) left = Math.max(0, 100 - wid);
+    const tb = tempBar(a, b, lo, hi, day === today && nz(cur) ? cur : null, toC);
     const dc = dayCode(day, i);
     return dayRow(i, nameOf(day, i),
       `<span class="di">${icon(wmo(dc.code).i, 28)}${isWetCode(dc.code) && dc.p !== null ? `<b class="dpc">${dc.p}%</b>` : ''}</span>
        <span class="dp">${ps && nz(ps[i]) && ps[i] > 0 ? fR(ps[i]) : ''}</span>
-       <span class="bar"><i style="left:${left.toFixed(1)}%;width:${wid.toFixed(1)}%"></i></span>
-       <span class="dt"><i>${fT(a)}</i>${fT(b)}</span>`);
+       <span class="dlo">${fT(a)}</span>
+       <span class="bar">${tb ? `<i style="left:${tb.left}%;width:${tb.width}%;background:${tb.grad}"></i>`
+         + (tb.dot !== null ? `<b class="bdot" style="left:${tb.dot}%"></b>` : '') : ''}</span>
+       <span class="dhi">${fT(b)}</span>`);
   }).join('');
 }
 

@@ -636,8 +636,14 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .sbar .dry{fill:rgba(255,255,255,.22)}
 .sline polyline{fill:none;stroke:#2ec5d3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sline .wband{fill:rgba(46,197,211,.22);stroke:none}
-.day .bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2);position:relative;min-width:34px}
+.day .bar{flex:1;height:5px;border-radius:3px;background:rgba(0,0,0,.18);position:relative;min-width:34px}
 .day .bar i{position:absolute;height:100%;border-radius:3px;background:linear-gradient(90deg,#8ed0ff,#ffd76e)}
+/* the temperature now on today's bar, as Apple draws it */
+.day .bar .bdot{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 2px rgba(20,30,70,.55)}
+.day .dlo,.day .dhi{flex:0 0 36px;width:36px;font-size:15px;font-variant-numeric:tabular-nums}
+.day .dlo{text-align:right;color:#9cc8ff}
+.day .dhi{text-align:right;font-weight:600}
 .day .dt{font-size:15px;font-variant-numeric:tabular-nums;width:74px;text-align:right}
 .day .dt i{font-style:normal;color:rgba(255,255,255,.6);margin-right:8px}
 .pillrow{display:flex;gap:8px;margin-bottom:12px;padding:5px;border-radius:22px;background:rgba(20,30,60,.4)}

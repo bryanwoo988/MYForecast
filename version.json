@@ -4,18 +4,21 @@
   {
    "v": "3.37.0",
    "date": "2026-12-12",
-   "time": "12:40",
+   "time": "12:25",
    "zh": [
     "地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。",
-    "1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。"
+    "1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。",
+    "十天预报的温度条改成像苹果天气：最低温在左、最高温在右，每一天的条放在整周最低到最高的同一条轨道上，颜色按温度（越热越橙红）；今天的条上有一个白点，标出现在的温度。"
    ],
    "en": [
     "New “Rain forecast” layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).",
-    "1 hour: the rain on MetMalaysia’s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there."
+    "1 hour: the rain on MetMalaysia’s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.",
+    "The ten-day temperature bars now look like Apple Weather’s: the low on the left, the high on the right, each day’s bar on one track from the week’s lowest to highest, coloured by temperature (warmer is more orange and red); today’s bar has a white dot at the temperature now."
    ],
    "ms": [
     "Lapisan baharu “Ramalan hujan” pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).",
-    "1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan."
+    "1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan.",
+    "Bar suhu sepuluh hari kini seperti Apple Weather: suhu terendah di kiri, tertinggi di kanan, bar setiap hari di atas satu landasan dari suhu terendah hingga tertinggi minggu itu, diwarnakan mengikut suhu (lebih panas lebih jingga dan merah); bar hari ini ada titik putih pada suhu sekarang."
    ]
   },
   {
