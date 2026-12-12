@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.36.0';
+const APP_VERSION = '3.37.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.36.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.37.0', date:'2026-12-12', time:'12:40',
+   zh:['地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。', '1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。'],
+   en:['New \u201cRain forecast\u201d layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).', '1 hour: the rain on MetMalaysia\u2019s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.'],
+   ms:['Lapisan baharu \u201cRamalan hujan\u201d pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).', '1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan.']},
   {v:'3.36.0', date:'2026-12-12', time:'12:10',
    zh:['每小时的天气图标改成跟苹果天气一样：降雨机率低于 30% 的小时显示云，不再显示雨；有雨的小时，在图标和温度中间写出降雨机率。十天预报每一天也一样：图标按当天最湿的一小时和最高降雨机率，有雨的日子在图标下面写出机率。降雨机率来自 Open-Meteo 综合最佳，所以选 ECMWF 这种每 3 小时才有一次雨量的模式时，也不会因为雨量被分到每小时而整天都是雨。'],
    en:['Hourly weather icons now work like Apple Weather: an hour with under a 30% chance of rain shows cloud instead of rain, and a rain hour shows its chance of rain between the icon and the temperature. The ten-day list does the same for each day: the icon follows the day\u2019s wettest hour and highest chance, and a wet day shows its chance under the icon. The chance comes from Open-Meteo Best Match, so a model like ECMWF, whose rain comes in 3-hour steps spread over each hour, no longer shows rain all day.'],
@@ -606,9 +610,12 @@ zh:{
   cmpSection:'对比哪些模式', cmpD:'勾选的模式会出现在每个地点的对比图和准度核对里。',
   about:'关于', version:'版本',
   relAll:'更新记录', relTitle:'这一版有什么变化', relDone:'知道了', dataSrc:'数据来源', savedOk:'已保存', deleted:'已删除',
-  ovLayer:'天气图层', ovOff:'关', ovRadar:'雷达', ovIr:'卫星 · 红外', ovVis:'卫星 · 可见光',
-  ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari。',
-  ovSub:{radar:'正在下的雨 · 过去 1 小时', ir:'云，日夜都看得到 · 过去 3 小时', vis:'云，只有白天 · 过去 3 小时'},
+  ovLayer:'天气图层', ovOff:'关', ovRadar:'雷达', ovIr:'卫星 · 红外', ovVis:'卫星 · 可见光', ovFc:'降雨预报',
+  ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari；12 小时预报 Open-Meteo（ECMWF）。1 小时预报是把雷达上的雨按它现在的方向和速度往前推，算不出雨变大或变小。',
+  ovSub:{fc:'未来 1 小时和 12 小时', radar:'正在下的雨 · 过去 1 小时', ir:'云，日夜都看得到 · 过去 3 小时', vis:'云，只有白天 · 过去 3 小时'},
+  ovFcWhat:{'1h':'未来 1 小时 · 雷达往前推算', '12h':'未来 12 小时 · ECMWF 模式'},
+  ovObserved:'雷达实测', ovPredicted:'预测', ovNow:'现在', ovIn:m => `+${m} 分`,
+  ovLv:['小雨', '中雨', '大雨', '暴雨'], ovFcOut:'这里在雷达范围外：雷达只看得到马来西亚、新加坡和汶莱一带。',
   ovWhat:{radar:'雷达：正在下的雨', ir:'卫星红外：云（越白越高越冷）', vis:'卫星可见光：云（只有白天）'}, ovNewest:'最新',
   ovLoading:'正在载入图层…', ovFail:'读不到这个图层，稍后再试。', ovAgo:m => m < 1 ? '刚刚' : `${m} 分钟前`,
   ovRain:'小雨', ovHeavy:'暴雨', ovWarm:'晴或低云', ovCold:'高云，可能有雷雨', ovDark:'晴', ovBright:'厚云',
@@ -744,9 +751,12 @@ en:{
   cmpSection:'Models to compare', cmpD:'Ticked models appear in the compare chart and the accuracy check.',
   about:'About', version:'Version',
   relAll:'What\'s new', relTitle:'What changed', relDone:'Got it', dataSrc:'Data sources', savedOk:'Saved', deleted:'Removed',
-  ovLayer:'Weather layer', ovOff:'Off', ovRadar:'Radar', ovIr:'Satellite · infrared', ovVis:'Satellite · visible',
-  ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari.',
-  ovSub:{radar:'rain falling now · last hour', ir:'cloud, day and night · last 3 hours', vis:'cloud, daylight only · last 3 hours'},
+  ovLayer:'Weather layer', ovOff:'Off', ovRadar:'Radar', ovIr:'Satellite · infrared', ovVis:'Satellite · visible', ovFc:'Rain forecast',
+  ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari; the 12-hour forecast from Open-Meteo (ECMWF). The 1-hour forecast moves the rain on the radar along its current track and speed, so it cannot show rain growing or dying out.',
+  ovSub:{fc:'next hour and next 12 hours', radar:'rain falling now · last hour', ir:'cloud, day and night · last 3 hours', vis:'cloud, daylight only · last 3 hours'},
+  ovFcWhat:{'1h':'Next hour · radar carried forward', '12h':'Next 12 hours · ECMWF model'},
+  ovObserved:'radar, observed', ovPredicted:'forecast', ovNow:'Now', ovIn:m => `+${m} min`,
+  ovLv:['Light', 'Moderate', 'Heavy', 'Extreme'], ovFcOut:'This area is outside the radar: it covers only Malaysia, Singapore and Brunei.',
   ovWhat:{radar:'Radar: rain falling now', ir:'Satellite infrared: cloud (whiter = higher, colder)', vis:'Satellite visible: cloud (daylight only)'}, ovNewest:'latest',
   ovLoading:'Loading the layer\u2026', ovFail:'Could not load this layer. Try again shortly.', ovAgo:m => m < 1 ? 'just now' : `${m} min ago`,
   ovRain:'light rain', ovHeavy:'downpour', ovWarm:'clear or low cloud', ovCold:'high cloud, storms likely', ovDark:'clear', ovBright:'thick cloud',
@@ -882,9 +892,12 @@ ms:{
   cmpSection:'Model untuk dibanding', cmpD:'Model bertanda muncul dalam carta banding dan semakan ketepatan.',
   about:'Perihal', version:'Versi',
   relAll:'Apa yang baharu', relTitle:'Apa yang berubah', relDone:'Faham', dataSrc:'Sumber data', savedOk:'Disimpan', deleted:'Dibuang',
-  ovLayer:'Lapisan cuaca', ovOff:'Tutup', ovRadar:'Radar', ovIr:'Satelit · inframerah', ovVis:'Satelit · cahaya nampak',
-  ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA.',
-  ovSub:{radar:'hujan yang sedang turun · sejam lepas', ir:'awan, siang dan malam · 3 jam lepas', vis:'awan, siang sahaja · 3 jam lepas'},
+  ovLayer:'Lapisan cuaca', ovOff:'Tutup', ovRadar:'Radar', ovIr:'Satelit · inframerah', ovVis:'Satelit · cahaya nampak', ovFc:'Ramalan hujan',
+  ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA; ramalan 12 jam dari Open-Meteo (ECMWF). Ramalan 1 jam menggerakkan hujan pada radar mengikut arah dan laju semasa, jadi ia tidak dapat menunjukkan hujan membesar atau reda.',
+  ovSub:{fc:'sejam dan 12 jam akan datang', radar:'hujan yang sedang turun · sejam lepas', ir:'awan, siang dan malam · 3 jam lepas', vis:'awan, siang sahaja · 3 jam lepas'},
+  ovFcWhat:{'1h':'Sejam akan datang · radar diunjurkan', '12h':'12 jam akan datang · model ECMWF'},
+  ovObserved:'radar, cerapan', ovPredicted:'ramalan', ovNow:'Kini', ovIn:m => `+${m} min`,
+  ovLv:['Ringan', 'Sederhana', 'Lebat', 'Sangat lebat'], ovFcOut:'Kawasan ini di luar radar: radar hanya meliputi Malaysia, Singapura dan Brunei.',
   ovWhat:{radar:'Radar: hujan yang sedang turun', ir:'Satelit inframerah: awan (lebih putih = lebih tinggi, lebih sejuk)', vis:'Satelit cahaya nampak: awan (siang sahaja)'}, ovNewest:'terkini',
   ovLoading:'Memuatkan lapisan\u2026', ovFail:'Lapisan ini tidak dapat dimuatkan. Cuba sebentar lagi.', ovAgo:m => m < 1 ? 'baru sahaja' : `${m} minit lalu`,
   ovRain:'hujan renyai', ovHeavy:'hujan sangat lebat', ovWarm:'cerah atau awan rendah', ovCold:'awan tinggi, mungkin ribut', ovDark:'cerah', ovBright:'awan tebal',
@@ -1815,6 +1828,7 @@ function initMap(){
   map.getPane('wx').style.zIndex = 350;
   map.getPane('wx').style.pointerEvents = 'none';
   drawOvlButton();
+  map.on('moveend', fcOnMove);
   refreshPins();
   setTimeout(() => map.invalidateSize(), 120);
 }
@@ -1879,13 +1893,20 @@ function drawBasemapSwitch(){
 /* ---------- 9c. Weather layers: radar and satellite ----------
    Off unless chosen, and not remembered between visits: the map opens
    quick and light, and a layer is fetched only when it is asked for. */
-const OVL = {kind:'off', frames:[], i:0, layer:null, sat:{}, timer:null, token:0};
-const OVL_KINDS = ['off', 'radar', 'ir', 'vis'];
-const OVL_NAME = {off:'ovOff', radar:'ovRadar', ir:'ovIr', vis:'ovVis'};
+const OVL = {kind:'off', frames:[], i:0, layer:null, sat:{}, timer:null, token:0,
+  /* rain forecast: which view, the grid on screen, model answers by area */
+  fcMode:'12h', grid:null, fcCache:{}, fcMove:null};
+const OVL_KINDS = ['off', 'fc', 'radar', 'ir', 'vis'];
+const OVL_NAME = {off:'ovOff', fc:'ovFc', radar:'ovRadar', ir:'ovIr', vis:'ovVis'};
 const OVL_ICON = '<svg viewBox="0 0 24 24"><path d="m12 3 9 4.6-9 4.6-9-4.6L12 3z"/><path d="m3.6 12.4 8.4 4.3 8.4-4.3M3.6 16.9l8.4 4.3 8.4-4.3"/></svg>';
 const RADAR_ATTR = 'Radar © <a href="https://www.met.gov.my" target="_blank" rel="noopener">MetMalaysia</a>';
 /* JMA asks for exactly this credit; nothing more is needed beside it */
 const SAT_ATTR = '<a href="https://www.jma.go.jp/bosai/map.html#contents=himawari" target="_blank" rel="noopener">出典：気象庁ホームページ</a>';
+/* Open-Meteo's data is CC BY 4.0; the map shows it blended between points */
+const FC_ATTR = 'Forecast © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ECMWF (CC BY 4.0)';
+const FC_RADAR_MM = fcRadarBandMm(OVL_RAIN);
+const FC_MODEL = 'ecmwf_ifs';
+const FC_KEEP_MS = 20 * 60000;      // an area's model answer is reused this long
 
 function drawOvlButton(){
   const btn = $('#ovl-btn'), menu = $('#ovl-menu');
@@ -1913,14 +1934,17 @@ function ovlClear(){
     if(OVL.layer) map.removeLayer(OVL.layer);
     Object.values(OVL.sat).forEach(l => map.removeLayer(l));
   }
-  OVL.layer = null; OVL.sat = {}; OVL.frames = []; OVL.i = 0;
+  OVL.layer = null; OVL.sat = {}; OVL.frames = []; OVL.i = 0; OVL.grid = null;
+  clearTimeout(OVL.fcMove);
 }
 /* the hint line and the layer bar share the bottom of the map */
 function ovlShowBar(on){
   const bar = $('#ovl-bar'), foot = $('#map-foot');
   if(bar) bar.classList.toggle('hide', !on);
   if(foot && !foot.classList.contains('placing')) foot.classList.toggle('hide', on);
-  ['#ovl-btn', '#ovl-menu'].forEach(s => { const n = $(s); if(n) n.classList.toggle('lift', on); });
+  /* the forecast bar is taller: it has the 1h/12h switch and time labels */
+  const tall = on && OVL.kind === 'fc';
+  ['#ovl-btn', '#ovl-menu'].forEach(s => { const n = $(s); if(n){ n.classList.toggle('lift', on && !tall); n.classList.toggle('lift2', tall); } });
 }
 
 async function setOverlay(kind){
@@ -1931,20 +1955,135 @@ async function setOverlay(kind){
   drawOvlButton();
   if(kind === 'off'){ ovlShowBar(false); return; }
   ovlShowBar(true);
-  $('#ovl-bar').innerHTML = `<p class="ovl-msg">${t('ovLoading')}</p>`;
+  $('#ovl-bar').innerHTML = fcHeadHtml() + `<p class="ovl-msg">${t('ovLoading')}</p>`;
+  bindFcSeg();
   try{
-    if(kind === 'radar') await loadRadarFrames(token);
+    if(kind === 'fc') await (OVL.fcMode === '1h' ? loadNowcastFrames(token) : loadGridFrames(token));
+    else if(kind === 'radar') await loadRadarFrames(token);
     else await loadSatFrames(kind, token);
     if(token !== OVL.token) return;
     if(!OVL.frames.length) throw new Error('no frames');
-    OVL.i = OVL.frames.length - 1;
+    /* the past layers open on the newest frame; the forecast on now, and plays */
+    OVL.i = kind === 'fc' ? fcNowIndex() : OVL.frames.length - 1;
     showFrame(OVL.i);
     drawOvlBar();
+    if(kind === 'fc') ovlPlay();
   }catch(e){
     if(token !== OVL.token) return;
-    $('#ovl-bar').innerHTML = `<p class="ovl-msg">${t('ovFail')} <button class="retry" id="ovl-retry">${t('retry')}</button></p>`;
+    const why = kind === 'fc' && OVL.fcMode === '12h' && Date.now() < busyUntil ? t('failBusy') : t('ovFail');
+    $('#ovl-bar').innerHTML = fcHeadHtml() + `<p class="ovl-msg">${why} <button class="retry" id="ovl-retry">${t('retry')}</button></p>`;
+    bindFcSeg();
     $('#ovl-retry').addEventListener('click', () => setOverlay(kind));
   }
+}
+
+/* ---- rain forecast (forecastlogic.js) ---- */
+
+/* the title line and the 1h / 12h switch, shown above the forecast bar */
+function fcHeadHtml(){
+  if(OVL.kind !== 'fc') return '';
+  return `<div class="fc-head"><p class="ovl-what">${esc(t('ovFcWhat')[OVL.fcMode])}</p>
+    <div class="fc-seg" role="group">${['1h', '12h'].map(m =>
+      `<button data-fcm="${m}" class="${OVL.fcMode === m ? 'on' : ''}" aria-pressed="${OVL.fcMode === m}">${m}</button>`).join('')}</div></div>`;
+}
+function bindFcSeg(){
+  document.querySelectorAll('#ovl-bar [data-fcm]').forEach(b => b.addEventListener('click', () => {
+    if(OVL.fcMode === b.dataset.fcm) return;
+    OVL.fcMode = b.dataset.fcm;
+    setOverlay('fc');
+  }));
+}
+/* the frame nearest to now (12h: the hour under way, which is the first) */
+function fcNowIndex(){
+  if(OVL.fcMode === '12h') return 0;
+  const now = Date.now();
+  let best = 0;
+  OVL.frames.forEach((f, i) => { if(Math.abs(f.ms - now) < Math.abs(OVL.frames[best].ms - now)) best = i; });
+  return best;
+}
+const fcCanvasUrl = (px, w, h) => {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  cv.getContext('2d').putImageData(new ImageData(px, w, h), 0, 0);
+  return cv.toDataURL('image/png');
+};
+const fcYield = () => new Promise(res => setTimeout(res, 0));
+
+/* Next hour: the radar's newest frame and that frame carried forward. The
+   motion comes from the newest frame and the one twenty minutes before it. */
+async function loadNowcastFrames(token){
+  const r = await fetch(PUSH_API + '/radar', {cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  const lm = Date.parse(r.headers.get('Last-Modified') || '');
+  const maps = radarFrameMaps(new Uint8Array(await r.arrayBuffer()));
+  if(token !== OVL.token) return;
+  if(!maps || !maps.length) throw new Error('undecodable');
+  const times = radarFrameTimes(isFinite(lm) ? lm : Date.now(), maps.length);
+  const n = maps.length, k0 = Math.max(0, n - 3), newest = maps[n - 1];
+  const gap = n > 1 ? (times[n - 1] - times[k0]) / 60000 : 10;
+  const lat = map ? map.getCenter().lat : 4;
+  await fcYield();
+  const field = fcMotionField(maps[k0], newest, OVL_MAP_W, OVL_MAP_H, gap || 10,
+    [111.32 * Math.cos(lat * Math.PI / 180) / 45.323, 110.57 / 53.471]);
+  const frames = [];
+  for(const st of fcNowcastTimes(times[n - 1], Date.now())){
+    if(token !== OVL.token) return;
+    const m = st.k ? fcAdvect(newest, OVL_MAP_W, OVL_MAP_H, field, st.k * 10) : newest;
+    frames.push({ms:st.ms, k:st.k, url:fcCanvasUrl(fcBandRgba(m, FC_RADAR_MM), OVL_MAP_W, OVL_MAP_H), bounds:OVL_BOUNDS});
+    await fcYield();     // one frame at a time, so the page keeps answering
+  }
+  OVL.frames = frames;
+}
+
+/* Next twelve hours: ECMWF at a grid of points over the map, one request */
+function fcViewNow(){
+  const b = map.getBounds(), c = map.getCenter();
+  return {lat:c.lat, lon:c.lng, sLat:b.getNorth() - b.getSouth(), sLon:b.getEast() - b.getWest()};
+}
+async function loadGridFrames(token){
+  const v = fcViewNow();
+  const grid = fcGridFor(v.lat, v.lon, v.sLat, v.sLon);
+  let hit = OVL.fcCache[grid.key];
+  if(!hit || Date.now() - hit.at > FC_KEEP_MS){
+    let json;
+    try{ json = await jget(fcGridUrl(API, grid, FC_MODEL), 20000); }
+    catch(e){ if(!isBadRequest(e)) throw e; json = await jget(fcGridUrl(API, grid, 'best_match'), 20000); }
+    hit = {at:Date.now(), json};
+    OVL.fcCache[grid.key] = hit;
+    /* a few areas at most: each holds 81 points × 14 hours */
+    const keys = Object.keys(OVL.fcCache).sort((a, b) => OVL.fcCache[a].at - OVL.fcCache[b].at);
+    while(keys.length > 4) delete OVL.fcCache[keys.shift()];
+  }
+  if(token !== OVL.token) return;
+  const hours = fcGridFrames(hit.json, grid, Date.now());
+  const scale = 14, frames = [];
+  for(const h of hours){
+    const img = fcGridRgba(h.mm, grid.n, scale);
+    frames.push({ms:h.start, end:h.end, url:fcCanvasUrl(img.px, img.size, img.size), bounds:grid.bounds});
+  }
+  OVL.grid = grid;
+  OVL.frames = frames;
+}
+
+/* panned or zoomed well away from the area fetched: fetch the new area,
+   keeping the hour on screen and whether it was playing */
+function fcOnMove(){
+  if(OVL.kind !== 'fc' || OVL.fcMode !== '12h' || !OVL.grid || !map) return;
+  const v = fcViewNow();
+  if(fcGridCovers(OVL.grid, v.lat, v.lon, v.sLat, v.sLon)) return;
+  clearTimeout(OVL.fcMove);
+  OVL.fcMove = setTimeout(async () => {
+    if(OVL.kind !== 'fc' || OVL.fcMode !== '12h') return;
+    const token = ++OVL.token, i = OVL.i, playing = !!OVL.timer;
+    ovlPause();
+    try{
+      await loadGridFrames(token);
+      if(token !== OVL.token || !OVL.frames.length) return;
+      showFrame(Math.min(i, OVL.frames.length - 1));
+      drawOvlBar();      // the hour labels may have moved on
+      if(playing) ovlPlay();
+    }catch(e){ /* the old area stays on screen; the next move tries again */ }
+  }, 700);
 }
 
 /* MetMalaysia's GIF, through the push worker (it does not let other sites
@@ -1979,7 +2118,11 @@ function showFrame(i){
   const f = OVL.frames[i];
   if(!f || !map) return;
   OVL.i = i;
-  if(OVL.kind === 'radar'){
+  if(OVL.kind === 'fc'){
+    if(OVL.layer){ OVL.layer.setUrl(f.url); OVL.layer.setBounds(L.latLngBounds(f.bounds)); }
+    else OVL.layer = L.imageOverlay(f.url, f.bounds, {pane:'wx', opacity:0.85, interactive:false,
+      className:'fc-img', attribution:OVL.fcMode === '1h' ? RADAR_ATTR : FC_ATTR}).addTo(map);
+  } else if(OVL.kind === 'radar'){
     if(OVL.layer) OVL.layer.setUrl(f.url);
     else OVL.layer = L.imageOverlay(f.url, OVL_BOUNDS, {pane:'wx', opacity:0.9, interactive:false, attribution:RADAR_ATTR}).addTo(map);
   } else {
@@ -1992,9 +2135,18 @@ function showFrame(i){
   paintOvlWhen();
 }
 
+const hhmm = ms => { const d = new Date(ms), p = x => String(x).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())}`; };
+function paintFcWhen(f, el2){
+  const now = OVL.i === fcNowIndex() ? ` <span class="ovl-new">${esc(t('ovNow'))}</span>` : '';
+  if(OVL.fcMode === '12h') el2.innerHTML = `<b>${hhmm(f.ms)}–${hhmm(f.end)}</b>${now}`;
+  else if(!f.k) el2.innerHTML = `${esc(t('ovObserved'))} · <b>${hhmm(f.ms)}</b> · ${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))}${now}`;
+  else el2.innerHTML = `${esc(t('ovPredicted'))} · <b>${hhmm(f.ms)}</b>${now}`;
+  const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
+}
 function paintOvlWhen(){
   const f = OVL.frames[OVL.i], el2 = $('#ovl-when');
   if(!f || !el2) return;
+  if(OVL.kind === 'fc'){ paintFcWhen(f, el2); return; }
   const d = new Date(f.ms), p = x => String(x).padStart(2, '0');
   const newest = OVL.i === OVL.frames.length - 1;
   el2.innerHTML = `${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))} · <b>${p(d.getHours())}:${p(d.getMinutes())}</b>`
@@ -2003,6 +2155,11 @@ function paintOvlWhen(){
 }
 
 function ovlLegend(){
+  if(OVL.kind === 'fc'){
+    /* the bands' names where each band starts along the bar */
+    const labs = FC_BANDS.map((b, i) => `<span style="left:${(fcLegendPos(b[1]) * 100).toFixed(1)}%">${esc(t('ovLv')[i])}</span>`).join('');
+    return `<i style="background:${fcLegendGradient()}"></i><div class="fc-labs">${labs}</div>`;
+  }
   if(OVL.kind === 'radar'){
     const grad = OVL_RAIN.map((c, i) => `rgb(${c[0]},${c[1]},${c[2]}) ${Math.round(i / (OVL_RAIN.length - 1) * 100)}%`).join(',');
     return `<span>${t('ovRain')}</span><i style="background:linear-gradient(90deg,${grad})"></i><span>${t('ovHeavy')}</span>`;
@@ -2016,16 +2173,36 @@ const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>';
 const PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
 function drawOvlBar(){
   const bar = $('#ovl-bar'); if(!bar) return;
-  bar.innerHTML = `<p class="ovl-what">${esc(t('ovWhat')[OVL.kind] || '')}</p>
+  const fc = OVL.kind === 'fc';
+  const out = fc && OVL.fcMode === '1h' && map && !L.latLngBounds(OVL_BOUNDS).contains(map.getCenter())
+    ? `<p class="fc-out">${esc(t('ovFcOut'))}</p>` : '';
+  bar.innerHTML = (fc ? fcHeadHtml() : `<p class="ovl-what">${esc(t('ovWhat')[OVL.kind] || '')}</p>`) + `
     <p class="ovl-when" id="ovl-when"></p>
     <div class="ovl-row">
       <button class="ovl-play" id="ovl-play" aria-label="${t('ovPlay')}">${PLAY_SVG}</button>
       <input class="ovl-range" id="ovl-range" type="range" min="0" max="${OVL.frames.length - 1}" step="1" value="${OVL.i}">
-    </div>
-    <div class="ovl-legend">${ovlLegend()}</div>`;
+    </div>${fc ? fcTicksHtml() : ''}${out}
+    <div class="ovl-legend${fc ? ' fc-legend' : ''}">${ovlLegend()}</div>`;
+  if(fc) bindFcSeg();
   $('#ovl-play').addEventListener('click', () => (OVL.timer ? ovlPause() : ovlPlay()));
   $('#ovl-range').addEventListener('input', e => { ovlPause(); showFrame(+e.target.value); });
   paintOvlWhen();
+}
+
+/* labels under the slider: now, then hours (12h) or minutes from now (1h) */
+function fcTicksHtml(){
+  const n = OVL.frames.length, now = fcNowIndex();
+  const at = i => n > 1 ? (i / (n - 1) * 100).toFixed(1) : 0;
+  let idx, lab;
+  if(OVL.fcMode === '12h'){
+    idx = fcTicks(n, 5);
+    lab = i => (i === 0 ? t('ovNow') : hhmm(OVL.frames[i].ms));
+  } else {
+    idx = [];
+    for(let i = now; i < n; i += 2) idx.push(i);
+    lab = i => (i === now ? t('ovNow') : t('ovIn')(Math.round((OVL.frames[i].ms - OVL.frames[now].ms) / 600000) * 10));
+  }
+  return `<div class="fc-ticks">${idx.map(i => `<span style="left:${at(i)}%">${esc(lab(i))}</span>`).join('')}</div>`;
 }
 
 /* through the frames and round again, holding on the newest a little */
@@ -4966,7 +5143,7 @@ ms:`<h4 class="info-h">Apa aplikasi ini buat</h4>
 <li>Aplikasi tidak menyimpan cache data cuaca. Jika sambungan terputus semasa ia dibuka, ia terus memaparkan data yang sudah dimuatkan berserta masa kemas kini; jika dibuka tanpa sambungan, tiada ramalan untuk dipaparkan.</li>
 </ul>`};
 const SOURCES = [
-  {n:'Open-Meteo', d:{zh:'预报 API · 8 个模式 · 城市地理编码 · 定时提醒和模式雷雨提醒用的预报',en:'Forecast API · 8 models · geocoding · the forecasts behind reminders and the model thunderstorm heads-up',ms:'API ramalan · 8 model · geokod · ramalan untuk peringatan dan isyarat ribut petir model'}, u:'https://open-meteo.com/'},
+  {n:'Open-Meteo', d:{zh:'预报 API · 8 个模式 · 城市地理编码 · 定时提醒和模式雷雨提醒用的预报 · 地图上的 12 小时降雨预报（ECMWF IFS 9 km，CC BY 4.0）',en:'Forecast API · 8 models · geocoding · the forecasts behind reminders and the model thunderstorm heads-up · the 12-hour rain forecast on the map (ECMWF IFS 9 km, CC BY 4.0)',ms:'API ramalan · 8 model · geokod · ramalan untuk peringatan dan isyarat ribut petir model · ramalan hujan 12 jam pada peta (ECMWF IFS 9 km, CC BY 4.0)'}, u:'https://open-meteo.com/'},
   {n:'ECMWF ERA5', d:{zh:'再分析资料 · 准度核对的对照基准',en:'Reanalysis · reference for the accuracy check',ms:'Analisis semula · rujukan semakan ketepatan'}, u:'https://climate.copernicus.eu/climate-reanalysis'},
   {n:'ECMWF IFS', d:{zh:'欧洲中期天气预报中心 · 开放数据 CC-BY 4.0',en:'ECMWF open data · CC-BY 4.0',ms:'Data terbuka ECMWF · CC-BY 4.0'}, u:'https://www.ecmwf.int/'},
   {n:'NOAA GFS', d:{zh:'美国国家海洋和大气管理局',en:'US National Oceanic and Atmospheric Administration',ms:'NOAA Amerika Syarikat'}, u:'https://www.noaa.gov/'},
@@ -4975,7 +5152,7 @@ const SOURCES = [
   {n:'Météo-France ARPEGE', d:{zh:'法国气象局',en:'Météo-France',ms:'Météo-France'}, u:'https://meteofrance.com/'},
   {n:'JMA', d:{zh:'日本气象厅',en:'Japan Meteorological Agency',ms:'Agensi Meteorologi Jepun'}, u:'https://www.jma.go.jp/'},
   {n:'UKMO', d:{zh:'英国气象局',en:'UK Met Office',ms:'Met Office UK'}, u:'https://www.metoffice.gov.uk/'},
-  {n:'MetMalaysia', d:{zh:'马来西亚气象局 · 雷暴和连续降雨警告 · 地图上的雷达图层（全国 12 个雷达的拼图，每 10 分钟一帧）',en:'Malaysian Meteorological Department · thunderstorm and continuous rain warnings · the radar layer on the map (composite of 12 radars, a frame every 10 minutes)',ms:'Jabatan Meteorologi Malaysia · amaran ribut petir dan hujan berterusan · lapisan radar pada peta (komposit 12 radar, satu imej setiap 10 minit)'}, u:'https://www.met.gov.my/'},
+  {n:'MetMalaysia', d:{zh:'马来西亚气象局 · 雷暴和连续降雨警告 · 地图上的雷达图层（全国 12 个雷达的拼图，每 10 分钟一帧），以及由它往前推算的 1 小时降雨预报',en:'Malaysian Meteorological Department · thunderstorm and continuous rain warnings · the radar layer on the map (composite of 12 radars, a frame every 10 minutes) and the 1-hour rain forecast carried forward from it',ms:'Jabatan Meteorologi Malaysia · amaran ribut petir dan hujan berterusan · lapisan radar pada peta (komposit 12 radar, satu imej setiap 10 minit) dan ramalan hujan 1 jam yang diunjurkan daripadanya'}, u:'https://www.met.gov.my/'},
   {n:'JMA Himawari', d:{zh:'日本气象厅 · 地图上的卫星图层（Himawari-9，红外和可见光，每 10 分钟一张）· 出典：気象庁ホームページ',en:'Japan Meteorological Agency · the satellite layer on the map (Himawari-9, infrared and visible, every 10 minutes) · 出典：気象庁ホームページ',ms:'Agensi Meteorologi Jepun · lapisan satelit pada peta (Himawari-9, inframerah dan cahaya nampak, setiap 10 minit) · 出典：気象庁ホームページ'}, u:'https://www.jma.go.jp/bosai/map.html#contents=himawari'},
   {n:'data.gov.my', d:{zh:'马来西亚政府开放数据平台 · 提供 MetMalaysia 雷暴警告的接口',en:'Malaysian government open data portal · serves MetMalaysia\u2019s thunderstorm warnings',ms:'Portal data terbuka kerajaan Malaysia · menyediakan amaran ribut petir MetMalaysia'}, u:'https://data.gov.my/'},
   {n:'JPS Public Infobanjir', d:{zh:'灌溉与排水局 · 全国河流水位站和警戒水位',en:'Department of Irrigation and Drainage · river-level stations and their warning levels',ms:'Jabatan Pengairan dan Saliran · stesen paras sungai dan paras amarannya'}, u:'https://publicinfobanjir.water.gov.my/'},

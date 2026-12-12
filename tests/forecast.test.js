@@ -1,0 +1,139 @@
+const {test} = require('node:test');
+const assert = require('node:assert');
+const F = require('../forecastlogic.js');
+const O = require('../overlaylogic.js');
+
+/* The rain forecast layer: colours by rate, the radar moved forward for the
+   next hour, and the model grid for the next twelve. */
+
+test('颜色：不到 0.1 mm 不画，毛毛雨很淡，越大越亮', () => {
+  assert.strictEqual(F.fcColor(0), null);
+  assert.strictEqual(F.fcColor(0.05), null);
+  assert.strictEqual(F.fcColor(null), null);
+  const drizzle = F.fcColor(0.2), light = F.fcColor(1), moderate = F.fcColor(5), heavy = F.fcColor(12), extreme = F.fcColor(60);
+  assert.ok(drizzle[3] < light[3], '毛毛雨比小雨淡');
+  assert.ok(light[2] > light[0], '小雨是蓝色');
+  assert.ok(moderate[0] > light[0] && moderate[2] > 150, '中雨偏紫');
+  assert.ok(heavy[0] > 200 && heavy[1] > 150 && heavy[2] < 80, '大雨是黄色');
+  assert.deepStrictEqual(extreme.slice(0, 3), [255, 255, 255], '极端是白色');
+  /* the bands line up with the app's AMS scale */
+  assert.deepStrictEqual(F.FC_BANDS.map(b => b[1]), [0.5, 2.6, 7.7, 20]);
+});
+
+test('雷达每一档换成每小时 mm，再用同一套颜色', () => {
+  const mm = F.fcRadarBandMm(O.OVL_RAIN);
+  assert.strictEqual(mm.length, O.OVL_RAIN.length + 1);
+  assert.strictEqual(mm[0], 0);
+  for(let i = 2; i < mm.length; i++) assert.ok(mm[i] > mm[i - 1], '越往后越大');
+  const px = F.fcBandRgba(Uint8Array.from([0, 1, 12]), mm);
+  assert.strictEqual(px[3], 0, '没雨透明');
+  assert.ok(px[11] > 0, '有雨有颜色');
+});
+
+/* a square of rain at (x, y) on a W×H band map */
+const W = 400, H = 240;
+function blob(x, y, size, band){
+  const m = new Uint8Array(W * H);
+  for(let j = y; j < y + size; j++) for(let i = x; i < x + size; i++) m[j * W + i] = band || 8;
+  return m;
+}
+const KM = [2.45, 2.07];
+
+test('雨往东移：量到的方向和速度对，往前推一小时位置也对', () => {
+  /* 8 px east in 20 minutes = 0.4 px a minute */
+  const older = blob(100, 100, 40), newer = blob(108, 100, 40);
+  const f = F.fcMotionField(older, newer, W, H, 20, KM);
+  assert.ok(f.measured >= 1);
+  const [u, v] = F.fcFieldAt(f, 128, 120);
+  assert.ok(Math.abs(u - 0.4) < 0.11, `u=${u}`);
+  assert.ok(Math.abs(v) < 0.11, `v=${v}`);
+  const ahead = F.fcAdvect(newer, W, H, f, 30);
+  /* 30 minutes on: about 12 px further east */
+  assert.strictEqual(ahead[120 * W + 108 + 40 + 10], 8, '雨到了东边');
+  assert.strictEqual(ahead[120 * W + 110], 0, '原来西边的位置空了');
+});
+
+test('没有雨可量时不乱动：雨留在原地', () => {
+  const dots = new Uint8Array(W * H); dots[50 * W + 50] = 3;
+  const f = F.fcMotionField(dots, dots, W, H, 20, KM);
+  assert.strictEqual(f.measured, 0);
+  const [u, v] = F.fcFieldAt(f, 50, 50);
+  assert.strictEqual(u, 0); assert.strictEqual(v, 0);
+  const same = F.fcAdvect(dots, W, H, f, 60);
+  assert.strictEqual(same[50 * W + 50], 3);
+});
+
+test('不动的雨（地物杂波）算出来不动', () => {
+  const m = blob(150, 60, 30);
+  const f = F.fcMotionField(m, m, W, H, 20, KM);
+  const [u, v] = F.fcFieldAt(f, 165, 75);
+  assert.ok(Math.abs(u) < 1e-6 && Math.abs(v) < 1e-6);
+});
+
+test('一小时：从最新雷达帧开始，每 10 分钟一帧，到现在之后一小时', () => {
+  const newest = Date.UTC(2026, 11, 12, 4, 0), now = newest + 14 * 60000;
+  const t = F.fcNowcastTimes(newest, now);
+  assert.strictEqual(t[0].ms, newest);
+  assert.strictEqual(t[0].k, 0);
+  assert.ok(t.every((x, i) => !i || x.ms - t[i - 1].ms === 600000));
+  assert.ok(t[t.length - 1].ms >= now + 50 * 60000 && t[t.length - 1].ms <= now + 61 * 60000);
+  assert.deepStrictEqual(F.fcNowcastTimes(NaN, now), []);
+});
+
+test('网格：9×9 点围着地图中心，北边是第一行，小小移动问同一批点', () => {
+  const g = F.fcGridFor(3.07, 101.49, 2.2, 1.1);
+  assert.strictEqual(g.lats.length, 81);
+  assert.strictEqual(g.d, 0.4);
+  assert.ok(g.lats[0] > g.lats[80], '第一行在北边');
+  assert.ok(g.lons[0] < g.lons[8], '每行由西到东');
+  assert.ok(Math.abs(g.lat0 - 3.07) <= g.d / 2 && Math.abs(g.lon0 - 101.49) <= g.d / 2);
+  const g2 = F.fcGridFor(3.1, 101.5, 2.2, 1.1);
+  assert.strictEqual(g2.key, g.key, '移一点点：同一批点');
+  assert.ok(F.fcGridCovers(g, 3.2, 101.6, 2.2, 1.1));
+  assert.ok(!F.fcGridCovers(g, 5.5, 101.6, 2.2, 1.1), '移太远要重新问');
+  assert.ok(!F.fcGridCovers(g, 3.1, 101.5, 12, 8), '拉远很多要重新问');
+  const zoomedIn = F.fcGridFor(3.07, 101.49, 0.1, 0.1);
+  assert.strictEqual(zoomedIn.d, 0.15, '最密 0.15°');
+  const url = F.fcGridUrl('https://api.open-meteo.com/v1/forecast', g, 'ecmwf_ifs');
+  assert.ok(/hourly=precipitation&models=ecmwf_ifs&forecast_hours=14&timeformat=unixtime/.test(url));
+  assert.strictEqual(url.split('latitude=')[1].split('&')[0].split(',').length, 81);
+});
+
+test('十二小时：从正在进行的这一小时开始，共 13 个小时，每个点的雨量', () => {
+  const g = F.fcGridFor(3, 101.5, 1, 1, 3);
+  const base = Date.UTC(2026, 11, 12, 4) / 1000;   // 12:00 MYT
+  const time = Array.from({length:15}, (_, i) => base + i * 3600);
+  const json = g.lats.map((_, p) => ({hourly:{time, precipitation:time.map((x, i) => (p === 4 ? i * 0.5 : (i === 2 ? null : 0)))}}));
+  const now = base * 1000 + 10 * 60000;   // 12:10
+  const fr = F.fcGridFrames(json, g, now);
+  assert.strictEqual(fr.length, 13);
+  assert.strictEqual(fr[0].start, base * 1000, '12:00–13:00 这一小时');
+  assert.strictEqual(fr[0].end, base * 1000 + 3600000);
+  assert.strictEqual(fr[0].mm[4], 0.5);
+  assert.strictEqual(fr[1].mm[0], 0, '没有值当作没雨');
+  assert.deepStrictEqual(F.fcGridFrames(json.slice(1), g, now), [], '点数不对就不用');
+});
+
+test('网格画成图：中间下雨有颜色，四周淡出', () => {
+  const mm = new Float32Array(9); mm[4] = 10;
+  const img = F.fcGridRgba(mm, 3, 10);
+  assert.strictEqual(img.size, 30);
+  const a = (x, y) => img.px[(y * 30 + x) * 4 + 3];
+  assert.ok(a(15, 15) > 150, '中间有雨');
+  assert.strictEqual(a(0, 0), 0, '角落没雨');
+  assert.ok(a(15, 0) < a(15, 15), '边上淡出');
+});
+
+test('时间轴标签：第一个加平均分开的几个', () => {
+  assert.deepStrictEqual(F.fcTicks(13, 5), [0, 3, 6, 9, 12]);
+  assert.deepStrictEqual(F.fcTicks(7, 4), [0, 2, 4, 6]);
+  assert.deepStrictEqual(F.fcTicks(0, 4), []);
+});
+
+test('图例的颜色带跟颜色表一致', () => {
+  const g = F.fcLegendGradient();
+  assert.ok(g.startsWith('linear-gradient(90deg,'));
+  assert.strictEqual((g.match(/rgba\(/g) || []).length, F.FC_STOPS.length);
+  assert.strictEqual(F.fcLegendPos(0.1), 0);
+  assert.strictEqual(F.fcLegendPos(50), 1);
+});

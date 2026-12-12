@@ -1,6 +1,23 @@
 {
- "v": "3.36.0",
+ "v": "3.37.0",
  "releases": [
+  {
+   "v": "3.37.0",
+   "date": "2026-12-12",
+   "time": "12:40",
+   "zh": [
+    "地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。",
+    "1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。"
+   ],
+   "en": [
+    "New “Rain forecast” layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).",
+    "1 hour: the rain on MetMalaysia’s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there."
+   ],
+   "ms": [
+    "Lapisan baharu “Ramalan hujan” pada peta (butang lapisan di kiri bawah): ia memainkan pergerakan hujan seperti Apple Weather, dengan paparan 1 jam dan 12 jam, garis masa dengan butang main, dan petunjuk hujan ringan, sederhana, lebat dan sangat lebat (skala mm sejam yang sama seperti peringatan).",
+    "1 jam: hujan pada radar MetMalaysia digerakkan mengikut arah dan laju semasa, satu imej setiap 10 minit, untuk Malaysia, Singapura dan Brunei sahaja; hujan membesar atau reda tidak dapat ditunjukkan dengan cara ini. 12 jam: hujan setiap jam daripada model ECMWF 9 km, dilukis daripada grid titik di atas peta; alihkan peta ke tempat lain dan ramalan di situ akan dimuatkan."
+   ]
+  },
   {
    "v": "3.36.0",
    "date": "2026-12-12",
@@ -109,20 +126,6 @@
    ],
    "ms": [
     "Amaran kini dihantar pada keutamaan tertinggi supaya telefon yang menjimatkan bateri tidak menangguhkannya; jika masih tiba selepas amaran tamat, tajuknya menyatakan “Tamat”"
-   ]
-  },
-  {
-   "v": "3.32.0",
-   "date": "2026-11-13",
-   "time": "00:20",
-   "zh": [
-    "地点详情页右上角新增「分享」：一键把这块地的预报做成图片，直接发 WhatsApp。图片有今天和明天每 2 小时的天气、雨量和下雨机率，接下来 5 天，以及气象局的预报"
-   ],
-   "en": [
-    "New “Share” button at the top of each place’s page: turns its forecast into a picture to send on WhatsApp, with today and tomorrow in two-hour blocks (weather, rain, chance of rain), the next five days, and MetMalaysia’s forecast"
-   ],
-   "ms": [
-    "Butang “Kongsi” baharu di atas halaman setiap tempat: menjadikan ramalannya gambar untuk dihantar melalui WhatsApp, dengan hari ini dan esok setiap dua jam (cuaca, hujan, peluang hujan), lima hari seterusnya dan ramalan MetMalaysia"
    ]
   }
  ]
