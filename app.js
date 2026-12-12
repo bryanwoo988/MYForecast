@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.34.0';
+const APP_VERSION = '3.35.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.34.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.35.0', date:'2026-12-12', time:'11:30',
+   zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
+   en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier. \u201cRain chance\u201d stays as it was; switch it off if you want no reminder for a mere drizzle.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
+   ms:['Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.', 'Syarat baharu \u201cTahap hujan\u201d, aktif secara lalai pada hujan sederhana atau lebih lebat. \u201cPeluang hujan\u201d kekal seperti dahulu; matikannya jika anda tidak mahu peringatan untuk gerimis sahaja.', 'Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan \u201chujan ringan\u201d, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam.']},
   {v:'3.34.0', date:'2026-12-12', time:'09:05',
    zh:['打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。', '详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。'],
    en:['Opening the app now shows each place\u2019s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today\u2019s earlier figures (with the time they were updated).', 'The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it.'],
@@ -515,7 +519,7 @@ zh:{
   lyReset:'恢复默认排版', lyHidden:'已隐藏', lyAllHidden:'中间的区块全部藏起来了，详情页只剩顶部和底部。',
   lyOn:'显示', lyOff:'隐藏',
   lyDefault:'默认', lyCustom:'已自定义', lyHiddenN:n => `已自定义 · 藏了 ${n} 项`,
-  srcRain:'雨量柱来自所选模式；降雨机率来自 Best Match，因为只有它每个地点都有这一项。',
+  srcRain:'雨量柱来自所选模式；降雨机率来自 Best Match，因为只有它每个地点都有这一项。雨势按美国气象学会（AMS）标准：每小时不到 0.5 mm 是毛毛雨，到 2.5 mm 是小雨，2.6 到 7.6 mm 是中雨，超过 7.6 mm 是大雨。',
   cWind:'风', cPress:'气压', cSun:'日出日落', cUV:'紫外线', cHumid:'湿度', cVis:'能见度', cRain:'降雨',
   dewPoint:(v)=>`露点 ${v}`, visClear:'视野通透', visOk:'一般', visPoor:'有雾或霾',
   uvLow:'低', uvMid:'中等', uvHigh:'高', uvVeryHigh:'很高', uvExtreme:'极高',
@@ -553,6 +557,8 @@ zh:{
   saveFail:'保存失败：手机储存空间可能已满，刚才的更改可能没有存下来。',
   covNone:(s)=>`这天没有数据：${s}`, covPart:(s)=>`这天只有部分小时，不计入上面的差异：${s}`, covUntil:(d)=>`只到 ${d}`, covHours:(h)=>`${h} 小时`,
   ntDigest:'每天摘要', ntThreshold:'仅超阈值',
+  rRainLevel:'雨势', rainLvNames:['没雨', '毛毛雨', '小雨', '中雨', '大雨', '雷雨'],
+  ntLevelNote:'看时段里最湿的那一小时：毛毛雨每小时不到 0.5 mm，小雨到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm（美国气象学会标准）；预报有雷暴就算雷雨。',
   rRainProb:'降雨机率', rRainSum:'降雨量', rTMax:'最高温', rTMin:'最低温', rWind:'风速', rGust:'阵风',
   ntNoLoc:'还没有地点。先加一个，才能设定要提醒哪一块。',
   ntNoWin:'四个时段都关闭了。上面至少打开一个，才有东西可以勾。',
@@ -651,7 +657,7 @@ en:{
   lyReset:'Restore the default order', lyHidden:'Hidden', lyAllHidden:'Every middle section is hidden; the detail page is just the header and the footer.',
   lyOn:'Shown', lyOff:'Hidden',
   lyDefault:'Default', lyCustom:'Customised', lyHiddenN:n => `Customised · ${n} hidden`,
-  srcRain:'The bars are the selected model\u2019s amounts; the percentages come from Best Match, the one source that always has them.',
+  srcRain:'The bars are the selected model\u2019s amounts; the percentages come from Best Match, the one source that always has them. Rain levels follow the American Meteorological Society (AMS): under 0.5 mm an hour is drizzle, up to 2.5 mm light rain, 2.6 to 7.6 mm moderate, above 7.6 mm heavy.',
   cWind:'Wind', cPress:'Pressure', cSun:'Sun', cUV:'UV index', cHumid:'Humidity', cVis:'Visibility', cRain:'Rain',
   dewPoint:(v)=>`Dew point ${v}`, visClear:'Clear view', visOk:'Moderate', visPoor:'Haze or fog',
   uvLow:'Low', uvMid:'Moderate', uvHigh:'High', uvVeryHigh:'Very high', uvExtreme:'Extreme',
@@ -689,6 +695,8 @@ en:{
   saveFail:'Could not save: the phone\u2019s storage may be full, so the last change may not have been kept.',
   covNone:(s)=>`No data for this day: ${s}`, covPart:(s)=>`Only part of this day, left out of the spread above: ${s}`, covUntil:(d)=>`ends ${d}`, covHours:(h)=>`${h} h`,
   ntDigest:'Daily summary', ntThreshold:'Only when exceeded',
+  rRainLevel:'Rain level', rainLvNames:['No rain', 'Drizzle', 'Light rain', 'Moderate rain', 'Heavy rain', 'Thunderstorm'],
+  ntLevelNote:'From the wettest hour in the window: drizzle under 0.5 mm an hour, light rain up to 2.5 mm, moderate 2.6 to 7.6 mm, heavy above 7.6 mm (American Meteorological Society); a forecast thunderstorm counts as a thunderstorm.',
   rRainProb:'Rain chance', rRainSum:'Rainfall', rTMax:'High temp', rTMin:'Low temp', rWind:'Wind', rGust:'Gusts',
   ntNoLoc:'No locations yet. Add one first, then choose which ones to be reminded about.',
   ntNoWin:'All four windows are off. Turn at least one on above and it will appear here.',
@@ -787,7 +795,7 @@ ms:{
   lyReset:'Pulihkan susunan asal', lyHidden:'Disembunyikan', lyAllHidden:'Semua bahagian tengah disembunyikan; halaman butiran tinggal bahagian atas dan bawah.',
   lyOn:'Ditunjuk', lyOff:'Disembunyi',
   lyDefault:'Asal', lyCustom:'Diubah suai', lyHiddenN:n => `Diubah suai · ${n} disembunyikan`,
-  srcRain:'Bar ialah jumlah hujan model yang dipilih; peratusan datang dari Best Match, satu-satunya sumber yang sentiasa ada.',
+  srcRain:'Bar ialah jumlah hujan model yang dipilih; peratusan datang dari Best Match, satu-satunya sumber yang sentiasa ada. Tahap hujan mengikut American Meteorological Society (AMS): kurang 0.5 mm sejam ialah gerimis, sehingga 2.5 mm hujan ringan, 2.6 hingga 7.6 mm sederhana, melebihi 7.6 mm lebat.',
   cWind:'Angin', cPress:'Tekanan', cSun:'Matahari', cUV:'Indeks UV', cHumid:'Kelembapan', cVis:'Penglihatan', cRain:'Hujan',
   dewPoint:(v)=>`Takat embun ${v}`, visClear:'Pandangan jelas', visOk:'Sederhana', visPoor:'Jerebu atau kabus',
   uvLow:'Rendah', uvMid:'Sederhana', uvHigh:'Tinggi', uvVeryHigh:'Sangat tinggi', uvExtreme:'Ekstrem',
@@ -825,6 +833,8 @@ ms:{
   saveFail:'Gagal simpan: storan telefon mungkin penuh, jadi perubahan terakhir mungkin tidak disimpan.',
   covNone:(s)=>`Tiada data untuk hari ini: ${s}`, covPart:(s)=>`Hanya sebahagian hari ini, tidak dikira dalam perbezaan di atas: ${s}`, covUntil:(d)=>`hingga ${d}`, covHours:(h)=>`${h} jam`,
   ntDigest:'Ringkasan harian', ntThreshold:'Hanya bila melebihi',
+  rRainLevel:'Tahap hujan', rainLvNames:['Tiada hujan', 'Gerimis', 'Hujan ringan', 'Hujan sederhana', 'Hujan lebat', 'Ribut petir'],
+  ntLevelNote:'Daripada jam paling basah dalam tempoh itu: gerimis kurang 0.5 mm sejam, hujan ringan sehingga 2.5 mm, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm (American Meteorological Society); ribut petir dalam ramalan dikira sebagai ribut petir.',
   rRainProb:'Peluang hujan', rRainSum:'Jumlah hujan', rTMax:'Suhu tertinggi', rTMin:'Suhu terendah', rWind:'Angin', rGust:'Tiupan',
   ntNoLoc:'Belum ada lokasi. Tambah satu dahulu, kemudian pilih yang mana hendak diperingatkan.',
   ntNoWin:'Keempat-empat tempoh dimatikan. Hidupkan sekurang-kurangnya satu di atas.',
@@ -993,6 +1003,10 @@ const NOTIFY_DEFAULTS = {
     {id:'night',     on:false, from:'00:00', to:'06:00', at:'00:00', mode:'digest'}
   ],
   rules:{
+    /* how heavy, by the wettest hour: 1 drizzle … 3 moderate … 5 thunderstorm
+       (notifylogic.js rainLevelOf). Moderate and up by default: a chance of
+       rain said nothing about whether it was a drizzle or a downpour. */
+    rainLevel:{on:true, v:3},
     rainProb:{on:true,  v:60},
     rainSum: {on:false, v:5},
     tMax:    {on:false, v:35},
@@ -1007,7 +1021,7 @@ const NOTIFY_DEFAULTS = {
   /* a push when InfoBanjir puts up a new notice (all states) */
   board:true
 };
-const NOTIFY_RULES = ['rainProb','rainSum','tMax','tMin','wind','gust'];
+const NOTIFY_RULES = ['rainLevel', 'rainProb','rainSum','tMax','tMin','wind','gust'];
 const clone = o => JSON.parse(JSON.stringify(o));
 
 /* Repairs S.notify in place. The time inputs hand back '' when cleared and
@@ -1033,6 +1047,10 @@ function normalizeNotify(){
   });
 
   const r = (N.rules && typeof N.rules === 'object') ? N.rules : {};
+  /* The chance rule is left as it is. A push server older than 3.35.0
+     drops the rain level it does not know, so switching the chance off here
+     would have left such a server with no rain rule at all. Someone who
+     wants no reminder for a mere drizzle switches the chance off themselves. */
   N.rules = {};
   NOTIFY_RULES.forEach(k => {
     const def = NOTIFY_DEFAULTS.rules[k], got = r[k] || {};
@@ -1328,7 +1346,8 @@ function cardHTML(l){
   if(d && d._model && d._model !== m.id) d = undefined;
   let cls = 'loc', ico = 'cloud', temp, meta;
   if(d && d.current){
-    const c = d.current, code = pick(c,'weather_code',m.id,true), day = pick(c,'is_day',m.id,true);
+    const c = d.current, day = pick(c,'is_day',m.id,true);
+    const code = shownCode(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true));
     const w = wmo(code); ico = iconFor(code, day);
     cls += ' ' + (w.s === 'rain' ? 'rain' : day === 0 ? 'night' : w.s === 'cloud' ? 'cloud' : '');
     const rh = pick(c,'relative_humidity_2m',m.id,true);
@@ -2465,7 +2484,8 @@ function paintHead(){
   const page = $('#detail');
   page.classList.remove('rain','cloud','night','clear');
   if(sum && sum.current){
-    const c = sum.current, code = pick(c,'weather_code',m.id,true), day = pick(c,'is_day',m.id,true);
+    const c = sum.current, day = pick(c,'is_day',m.id,true);
+    const code = shownCode(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true));
     const w = wmo(code);
     $('#d-icon').innerHTML = icon(iconFor(code, day), 110);
     /* a model with no current temperature used to read as a confident 0° */
@@ -2983,7 +3003,7 @@ function renderHourStrip(){
     for(let k = 0; k < n; k++){
       const i = start + k;
       cols += `<div class="${cls(k)}">${head(k)}
-        <div class="hi">${icon(iconFor(C2 ? C2[i] : 3, Dy ? Dy[i] : 1), 30)}</div>
+        <div class="hi">${icon(iconFor(C2 ? shownCode(C2[i], R2 ? R2[i] : null) : 3, Dy ? Dy[i] : 1), 30)}</div>
         <div class="ht">${fT(T2 ? T2[i] : null)}</div></div>`;
     }
     sub = `${t('vTemp')} (${uT()})`;
@@ -3252,7 +3272,7 @@ function shareData(){
   const m = M(D.loc.model || S.defaultModel), g = (o, k) => pick(o, k, m.id, true);
   const ext = D.ext && D.ext !== 'fail' ? D.ext : null;
   const h = {time:d.hourly.time, temp:g(d.hourly, 'temperature_2m'), rain:g(d.hourly, 'precipitation'),
-    code:g(d.hourly, 'weather_code'), isDay:g(d.hourly, 'is_day'),
+    code:shownCodes(g(d.hourly, 'weather_code'), g(d.hourly, 'precipitation')), isDay:g(d.hourly, 'is_day'),
     prob:ext && ext.hourly ? probByTime(ext.hourly.time, ext.hourly.precipitation_probability) : null};
   const dd = d.daily, day = dd.time;
   const daily = {time:day, code:g(dd, 'weather_code'), min:g(dd, 'temperature_2m_min'), max:g(dd, 'temperature_2m_max'),
@@ -3625,7 +3645,7 @@ function seriesForDay(vari){
     const ms = sliceDay(mh.time, dayISO);
     if(ms.start >= 0){
       const mid = D.loc.model || S.defaultModel;
-      const c = pick(mh,'weather_code',mid,true), dy = pick(mh,'is_day',mid,true);
+      const c = shownCodes(pick(mh,'weather_code',mid,true), pick(mh,'precipitation',mid,true)), dy = pick(mh,'is_day',mid,true);
       if(c)  codes = c.slice(ms.start, ms.start + ms.n);
       if(dy) isDay = dy.slice(ms.start, ms.start + ms.n);
     }
@@ -3999,6 +4019,7 @@ async function runAccuracy(){
 const WIN_LABEL = {morning:'wMorning', afternoon:'wAfternoon', evening:'wEvening', night:'wNight'};
 /* rule -> which unit it is shown in, and how to convert to and from metric */
 const RULE_UNIT = {
+  rainLevel:{unit:() => '',   out:v => v,              back:v => v},
   rainProb:{unit:() => '%',   out:v => v,              back:v => v},
   rainSum: {unit:uR,          out:v => S.units.rain === 'inch' ? v / 25.4 : v,
                               back:v => S.units.rain === 'inch' ? v * 25.4 : v},
@@ -4255,12 +4276,21 @@ function renderWindows(){
 }
 
 function renderRules(){
-  const LBL = {rainProb:'rRainProb', rainSum:'rRainSum', tMax:'rTMax', tMin:'rTMin', wind:'rWind', gust:'rGust'};
+  const LBL = {rainLevel:'rRainLevel', rainProb:'rRainProb', rainSum:'rRainSum', tMax:'rTMax', tMin:'rTMin', wind:'rWind', gust:'rGust'};
   return NOTIFY_RULES.map(k => {
     const r = S.notify.rules[k];
     /* tMin is a floor warning, so it reads ≤ while everything else reads ≥.
        Showing the operator is the only thing stopping people filling it in backwards. */
     const op = k === 'tMin' ? '≤' : '≥';
+    /* the rain level is a choice of words, not a number to type */
+    if(k === 'rainLevel') return `<div class="nt-rule${r.on ? '' : ' off'}">
+      <span data-rsw="${k}">${sw(r.on)}</span>
+      <span class="rn">${t(LBL[k])}</span>
+      <span class="op">${op}</span>
+      <select data-rl="${k}">${[1, 2, 3, 4, 5].map(lv =>
+        `<option value="${lv}"${+r.v === lv ? ' selected' : ''}>${esc(t('rainLvNames')[lv])}</option>`).join('')}</select>
+    </div>
+    <p class="nt-note" style="margin:0 0 8px">${esc(t('ntLevelNote'))}</p>`;
     return `<div class="nt-rule${r.on ? '' : ' off'}">
       <span data-rsw="${k}">${sw(r.on)}</span>
       <span class="rn">${t(LBL[k])}</span>
@@ -4383,6 +4413,12 @@ function bindNotify(){
   $$('#nt-body [data-rsw]').forEach(el2 => el2.addEventListener('click', () => {
     const r = S.notify.rules[el2.dataset.rsw];
     if(r){ r.on = !r.on; redraw(); }
+  }));
+  $$('#nt-body [data-rl]').forEach(sel => sel.addEventListener('change', () => {
+    const n = parseInt(sel.value, 10);
+    if(!(n >= 1 && n <= 5)) return;
+    S.notify.rules[sel.dataset.rl].v = n;
+    save(); scheduleSync();
   }));
   $$('#nt-body [data-rv]').forEach(inp => inp.addEventListener('change', () => {
     const k = inp.dataset.rv, n = parseFloat(inp.value);

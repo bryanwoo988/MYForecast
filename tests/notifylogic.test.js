@@ -100,7 +100,7 @@ const HH = {
 };
 test('聚合取最大、求和与极值', () => {
   assert.deepStrictEqual(aggregate(HH, [0,1,2]),
-    {rainProb:80, rainSum:4, tMax:31, tMin:24, wind:18, gust:30});
+    {rainProb:80, rainSum:4, rainLevel:2, rainMax:2.5, rainMaxAt:null, stormAt:null, tMax:31, tMin:24, wind:18, gust:30});
 });
 test('只聚合给定的索引', () => {
   const a = aggregate(HH, [0]);
@@ -109,13 +109,13 @@ test('只聚合给定的索引', () => {
 });
 test('空索引集合每项为 null', () => {
   assert.deepStrictEqual(aggregate(HH, []),
-    {rainProb:null, rainSum:null, tMax:null, tMin:null, wind:null, gust:null});
+    {rainProb:null, rainSum:null, rainLevel:null, rainMax:null, rainMaxAt:null, stormAt:null, tMax:null, tMin:null, wind:null, gust:null});
 });
 test('全 null 的序列返回 null 而不是 0 或 Infinity', () => {
   const empty = {precipitation_probability:[null,null], precipitation:[null,null],
                  temperature_2m:[null,null], wind_speed_10m:[null,null], wind_gusts_10m:[null,null]};
   assert.deepStrictEqual(aggregate(empty, [0,1]),
-    {rainProb:null, rainSum:null, tMax:null, tMin:null, wind:null, gust:null});
+    {rainProb:null, rainSum:null, rainLevel:null, rainMax:null, rainMaxAt:null, stormAt:null, tMax:null, tMin:null, wind:null, gust:null});
 });
 test('缺失的字段不抛错', () => {
   assert.strictEqual(aggregate({temperature_2m:[20,25]}, [0,1]).tMax, 25);

@@ -9,19 +9,25 @@ const L = {
     morning:'早上', afternoon:'下午', evening:'晚上', night:'凌晨',
     rainProb:'降雨机率', rainSum:'降雨', tMax:'最高', tMin:'最低', wind:'风', gust:'阵风',
     noData:'暂时查不到预报', sep:' · ', colon:'：', list:'、', many:(w, n) => `${w} · ${n} 个地块`,
-    over:(w, n) => `${w} · ${n} 个地块超过门槛`, peak:p => `降雨最高 ${p}`
+    over:(w, n) => `${w} · ${n} 个地块超过门槛`, peak:p => `降雨最高 ${p}`,
+    lv:['没雨', '毛毛雨', '小雨', '中雨', '大雨', '雷雨'], lvAt:(lv, t) => `${lv}（约 ${t}）`, stormAt:(lv, t) => `${lv}（约 ${t} 起）`,
+    perHour:v => `每小时最多 ${v}`, worst:lv => `有${lv}`
   },
   en:{
     morning:'Morning', afternoon:'Afternoon', evening:'Evening', night:'Overnight',
     rainProb:'Rain', rainSum:'Rainfall', tMax:'High', tMin:'Low', wind:'Wind', gust:'Gusts',
     noData:'forecast unavailable right now', sep:' · ', colon:': ', list:', ', many:(w, n) => `${w} · ${n} locations`,
-    over:(w, n) => `${w} · ${n} locations over your limits`, peak:p => `rain up to ${p}`
+    over:(w, n) => `${w} · ${n} locations over your limits`, peak:p => `rain up to ${p}`,
+    lv:['No rain', 'Drizzle', 'Light rain', 'Moderate rain', 'Heavy rain', 'Thunderstorm'], lvAt:(lv, t) => `${lv} around ${t}`, stormAt:(lv, t) => `${lv} from about ${t}`,
+    perHour:v => `up to ${v}/h`, worst:lv => `up to ${lv.toLowerCase()}`
   },
   ms:{
     morning:'Pagi', afternoon:'Petang', evening:'Malam', night:'Dini hari',
     rainProb:'Hujan', rainSum:'Jumlah hujan', tMax:'Tertinggi', tMin:'Terendah', wind:'Angin', gust:'Tiupan',
     noData:'ramalan tidak dapat diperoleh buat masa ini', sep:' · ', colon:': ', list:', ', many:(w, n) => `${w} · ${n} lokasi`,
-    over:(w, n) => `${w} · ${n} lokasi melepasi had`, peak:p => `hujan sehingga ${p}`
+    over:(w, n) => `${w} · ${n} lokasi melepasi had`, peak:p => `hujan sehingga ${p}`,
+    lv:['Tiada hujan', 'Gerimis', 'Hujan ringan', 'Hujan sederhana', 'Hujan lebat', 'Ribut petir'], lvAt:(lv, t) => `${lv} kira-kira ${t}`, stormAt:(lv, t) => `${lv} mulai kira-kira ${t}`,
+    perHour:v => `sehingga ${v}/j`, worst:lv => `hingga ${lv.toLowerCase()}`
   }
 };
 
@@ -43,6 +49,33 @@ function fmt(key, v, units){
   return round(v * (WIND_PER_KMH[u] || 1), 0) + ' ' + WIND_LBL[u];
 }
 
+/* How heavy the rain is, said first: "⛈ 雷雨（约 15:00 起）", "中雨（约 15:00）",
+   "毛毛雨". The level comes from the wettest hour (notifylogic.js); the hour
+   is given from light rain up, since that is when it is worth planning
+   around, and drizzle or no rain needs no time. null when the forecast had
+   no rain figures at all, so the caller falls back to the chance alone. */
+const LV_ICON = ['', '', '', '🌧 ', '🌧 ', '⛈ '];
+function levelText(d, s){
+  const lv = s && s.rainLevel;
+  if(!num(lv) || !d.lv[lv]) return null;
+  const name = LV_ICON[lv] + d.lv[lv];
+  if(lv === 5) return s.stormAt && s.stormAt.length >= 16 ? d.stormAt(name, s.stormAt.slice(11, 16)) : name;
+  if(lv >= 2 && s.rainMaxAt && s.rainMaxAt.length >= 16) return d.lvAt(name, s.rainMaxAt.slice(11, 16));
+  return name;
+}
+/* the wettest hour's amount, from light rain up */
+function rateText(d, s, u){
+  if(!num(s && s.rainMax) || !(s.rainLevel >= 2) || s.rainMax < 0.1) return null;
+  return d.perHour(fmt('rainSum', s.rainMax, u));
+}
+/* the level line with the hourly amount after it, for one plot */
+function rainLine(d, s, u){
+  const lv = levelText(d, s);
+  if(lv === null) return null;
+  const r = rateText(d, s, u);
+  return r ? lv + d.sep + r : lv;
+}
+
 /* A plot whose forecast could not be fetched on any attempt within the
    grace hour. Said out loud, because in threshold mode silence would read
    as "nothing to worry about". */
@@ -54,17 +87,36 @@ function partsFor(d, win, stats, hits, rules, u){
   if(stats === NO_DATA) return d.noData;
   const parts = [];
   if(win.mode === 'threshold'){
-    (hits || []).forEach(k => {
+    /* a reminder set off by the chance or the amount still says what kind
+       of rain it is: "90%" alone left drizzle and downpour looking alike */
+    const h = hits || [];
+    if(!h.includes('rainLevel') && (h.includes('rainProb') || h.includes('rainSum'))){
+      const lv = levelText(d, stats);
+      if(lv !== null) parts.push(lv);
+    }
+    h.forEach(k => {
+      if(k === 'rainLevel'){
+        const line = rainLine(d, stats, u);
+        if(line !== null) parts.push(line);
+        return;
+      }
       const shown = fmt(k, stats[k], u);
       if(shown === null) return;
       const limit = rules && rules[k] ? fmt(k, rules[k].v, u) : null;
       parts.push(d[k] + ' ' + shown + (limit ? ` (${k === 'tMin' ? '≤' : '≥'}${limit})` : ''));
     });
   } else {
+    /* what kind of rain first; the chance and the amount after it. The
+       window's total is left out where the level is known: "90% · 2.4 mm"
+       said nothing about whether that was a drizzle or a downpour. */
+    const lv = levelText(d, stats);
+    if(lv !== null) parts.push(lv);
     const rp = fmt('rainProb', stats.rainProb, u);
     if(rp !== null) parts.push(d.rainProb + ' ' + rp);
+    const rt = rateText(d, stats, u);
+    if(rt !== null) parts.push(rt);
     const rs = fmt('rainSum', stats.rainSum, u);
-    if(rs !== null && num(stats.rainSum) && stats.rainSum > 0) parts.push(rs);
+    if(lv === null && rs !== null && num(stats.rainSum) && stats.rainSum > 0) parts.push(rs);
     const hi = fmt('tMax', stats.tMax, u), lo = fmt('tMin', stats.tMin, u);
     if(hi !== null && lo !== null) parts.push(lo + '–' + hi);
     else if(hi !== null) parts.push(d.tMax + ' ' + hi);
@@ -74,7 +126,7 @@ function partsFor(d, win, stats, hits, rules, u){
   return parts.length ? parts.join(d.sep) : null;
 }
 
-const RULE_ORDER = ['rainProb', 'rainSum', 'tMax', 'tMin', 'wind', 'gust'];
+const RULE_ORDER = ['rainLevel', 'rainProb', 'rainSum', 'tMax', 'tMin', 'wind', 'gust'];
 
 /* a figure without its unit, for lists whose heading already carries it */
 function bare(key, v, u){
@@ -83,8 +135,12 @@ function bare(key, v, u){
   if(key === 'rainSum') return String(u.rain === 'inch' ? round(v / 25.4, 2) : round(v, 1));
   return String(round(v * (WIND_PER_KMH[u.wind || 'kmh'] || 1), 0));
 }
-/* wettest first; plots without a rain chance keep their order, after them */
-const byRain = (a, b) => (num(b.stats.rainProb) ? b.stats.rainProb : -1) - (num(a.stats.rainProb) ? a.stats.rainProb : -1);
+/* wettest first: the heavier rain, then the wetter hour, then the higher
+   chance; plots with none of these keep their order, after them */
+const val = v => (num(v) ? v : -1);
+const byRain = (a, b) => (val(b.stats.rainLevel) - val(a.stats.rainLevel))
+  || (val(b.stats.rainMax) - val(a.stats.rainMax))
+  || (val(b.stats.rainProb) - val(a.stats.rainProb));
 
 /* One notification per window, however many plots it covers.
 
@@ -121,6 +177,19 @@ function messageForWindow(lang, win, entries, rules, units){
   let title;
   if(win.mode === 'threshold'){
     RULE_ORDER.forEach(k => {
+      if(k === 'rainLevel'){
+        /* one line per level, heaviest first: "⛈ 雷雨：A 15:00、B 16:00" */
+        for(let lv = 5; lv >= 1; lv--){
+          const hit = live.filter(x => x.hits.includes(k) && x.stats.rainLevel === lv);
+          if(!hit.length) continue;
+          const at = s => lv === 5 ? s.stormAt : (lv >= 2 ? s.rainMaxAt : null);
+          lines.push(LV_ICON[lv] + d.lv[lv] + d.colon + hit.map(x => {
+            const t = at(x.stats);
+            return t && t.length >= 16 ? `${x.name} ${t.slice(11, 16)}` : x.name;
+          }).join(d.list));
+        }
+        return;
+      }
       const down = k === 'tMin';
       const hit = live.filter(x => x.hits.includes(k) && num(x.stats[k]))
         .sort((a, b) => down ? a.stats[k] - b.stats[k] : b.stats[k] - a.stats[k]);
@@ -133,9 +202,11 @@ function messageForWindow(lang, win, entries, rules, units){
   } else {
     live.forEach(x => {
       const s = x.stats, parts = [];
+      const lv = levelText(d, s);
+      if(lv !== null) parts.push(lv);
       const rp = fmt('rainProb', s.rainProb, u);
       if(rp !== null) parts.push(rp);
-      if(num(s.rainSum) && s.rainSum > 0) parts.push(fmt('rainSum', s.rainSum, u));
+      if(lv === null && num(s.rainSum) && s.rainSum > 0) parts.push(fmt('rainSum', s.rainSum, u));
       const hi = fmt('tMax', s.tMax, u), lo = fmt('tMin', s.tMin, u);
       if(hi !== null && lo !== null) parts.push(lo + '–' + hi);
       else if(hi !== null) parts.push(d.tMax + ' ' + hi);
@@ -143,8 +214,12 @@ function messageForWindow(lang, win, entries, rules, units){
       if(w !== null) parts.push(w);
       lines.push(x.name + ' ' + parts.join(d.sep));
     });
+    /* the heaviest rain in the title where it is known, else the highest
+       chance as before */
+    const heavy = live.find(x => num(x.stats.rainLevel) && x.stats.rainLevel >= 1);
     const top = live.find(x => num(x.stats.rainProb));
-    title = d.many(label, rows.length) + (top ? d.sep + d.peak(fmt('rainProb', top.stats.rainProb, u)) : '');
+    title = d.many(label, rows.length) + (heavy ? d.sep + d.worst(d.lv[heavy.stats.rainLevel])
+      : (top ? d.sep + d.peak(fmt('rainProb', top.stats.rainProb, u)) : ''));
   }
   if(lost.length) lines.push(d.noData + d.colon + lost.map(x => x.name).join(d.list));
   return {title, body:lines.join('\n'), ids,

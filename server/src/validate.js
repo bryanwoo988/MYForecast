@@ -17,7 +17,7 @@ const LANGS = ['zh', 'en', 'ms'];
 const MAX_BLOCKS = 50;
 const WINDOW_IDS = ['morning', 'afternoon', 'evening', 'night'];
 const MODES = ['threshold', 'digest'];
-const RULE_KEYS = ['rainProb', 'rainSum', 'tMax', 'tMin', 'wind', 'gust'];
+const RULE_KEYS = ['rainLevel', 'rainProb', 'rainSum', 'tMax', 'tMin', 'wind', 'gust'];
 const UNITS = {temp:['celsius', 'fahrenheit'], wind:['kmh', 'mph', 'kn', 'ms'], rain:['mm', 'inch']};
 
 /* The cron POSTs to the stored endpoint with a JWT signed by this app's VAPID
