@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.40.0';
+const APP_VERSION = '3.40.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.40.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.40.1', date:'2026-12-12', time:'22:05',
+   zh:['「下一小时降雨」没有雨时不再画一张空的图，只写一句话。', '雷达没看到雨云、但预报说这个钟头机率很高时，卡片会直接写出来，例如「不过预报说这个钟头有 89% 机率下雨」，不会跟下面的每小时预报看起来互相矛盾。'],
+   en:['When no rain is coming in the next hour, the next-hour card now says so in one line instead of drawing an empty chart.', 'When radar sees no rain clouds but the forecast gives this hour a high chance, the card says so, such as “But the forecast gives this hour an 89% chance of rain”, so it no longer looks like it disagrees with the hourly forecast below.'],
+   ms:['Apabila tiada hujan dalam sejam akan datang, kad itu kini menyebutnya dalam satu ayat dan tidak lagi melukis carta kosong.', 'Apabila radar tidak nampak awan hujan tetapi ramalan memberi jam ini peluang yang tinggi, kad itu menyebutnya, seperti “Tetapi ramalan memberi jam ini 89% peluang hujan”, jadi ia tidak lagi nampak bercanggah dengan ramalan setiap jam di bawahnya.']},
   {v:'3.40.0', date:'2026-12-12', time:'21:55',
    zh:['「下一小时降雨」改成像苹果天气那样：一条平滑的蓝色雨量曲线，越高雨越大；背后三条虚线标出小雨、中雨、大雨。', '标题写出整个小时，例如「14:40 开始小雨，14:50 转大雨」或「现在小雨，14:20 停」。', '时间轴每 10 分钟一个刻度，并标出「现在」。资料来源的说明收进右上角的 ⓘ 按钮，图不再被挤小。'],
    en:['The next-hour rain chart now looks like Apple Weather’s: one smooth blue curve, higher for heavier rain, with dashed lines for light, moderate and heavy rain behind it.', 'The title says the whole hour, such as “Light rain from 14:40, heavy rain from 14:50” or “Light rain now, stopping around 14:20”.', 'The time axis has a mark every 10 minutes and shows Now. The note on the data source moved behind the ⓘ button at top right, so the chart has more room.'],
@@ -607,7 +611,7 @@ zh:{
   unavail:'这个地点没有该模式数据', avail:'可用',
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
   myTime:'马来西亚时间', hiLo:'最高/最低', modelWord:'模式', chanceBM:'机率 Best Match', lyNextHour:'下一小时降雨', lyAir:'空气质量',
-  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
+  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRadarDry:'雷达这一小时没看到雨云', nhButModel:p => '不过预报说这个钟头有 ' + p + '% 机率下雨。雷达只看得到已经形成的雨云，雷雨可能突然冒出来，出门最好带伞。', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
   nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
@@ -755,7 +759,7 @@ en:{
   unavail:'No data for this location', avail:'Available',
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
   myTime:'Malaysia time', hiLo:'High/Low', modelWord:'Model', chanceBM:'chance Best Match', lyNextHour:'Next-hour rain', lyAir:'Air quality',
-  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
+  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRadarDry:'Radar sees no rain clouds for the next hour', nhButModel:p => 'But the forecast gives this hour a ' + p + '% chance of rain. Radar only sees rain clouds that have already formed, and a storm can build quickly, so an umbrella is a good idea.', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
   nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
@@ -903,7 +907,7 @@ ms:{
   unavail:'Tiada data untuk lokasi ini', avail:'Ada',
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
   myTime:'waktu Malaysia', hiLo:'Tinggi/Rendah', modelWord:'Model', chanceBM:'peluang Best Match', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
-  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
+  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRadarDry:'Radar tidak nampak awan hujan untuk sejam akan datang', nhButModel:p => 'Tetapi ramalan memberi jam ini ' + p + '% peluang hujan. Radar hanya nampak awan hujan yang sudah terbentuk, dan ribut boleh terbentuk dengan cepat, jadi baik bawa payung.', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
   nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
@@ -3893,6 +3897,17 @@ function nhTitleText(steps){
    it, a tick every ten minutes and Now marked. The source note sits behind
    the info button so it does not squeeze the chart. */
 const NH_W = 300, NH_H = 84;
+/* the forecast's chance of rain for the hour we are in, from the same Best
+   Match numbers the hour strip shows under Now */
+const NH_HIGH = 50;
+function nhModelChance(){
+  const ex = (D.ext && D.ext !== 'fail') ? D.ext : null;
+  const cur = D.main && D.main.current && D.main.current.time;
+  if(!ex || !ex.hourly || !ex.hourly.precipitation_probability || !cur) return null;
+  const k = ex.hourly.time.indexOf(cur.slice(0, 13) + ':00');
+  const p = k < 0 ? null : ex.hourly.precipitation_probability[k];
+  return nz(p) ? Math.round(p) : null;
+}
 function renderNextHour(){
   if(D.day !== 0 || !D.nh || D.nh === 'out') return '';
   const head = `<h4>${t('nhTitle')}</h4>`;
@@ -3900,6 +3915,19 @@ function renderNextHour(){
   if(D.nh === 'fail') return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
   const {steps, tNewest} = D.nh;
   if(!steps.length) return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
+  const info = `<details class="nh-info"><summary aria-label="${esc(t('nhInfo'))}">i</summary>
+      <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></details>`;
+  /* A dry hour gets no chart: a flat line under three empty level lines read
+     as something to decode. And when the forecast still gives this hour a
+     high chance, say so here, or the card and the hour strip under it look
+     like they disagree (Bryan, 2026-12-12). */
+  const ev = fcNextHourEvents(steps, Date.now());
+  if(ev && !ev.now && !ev.events.length){
+    const p = nhModelChance();
+    return `<div class="glass nh">${head}${info}
+      <p class="nh-sum">${esc(t(p !== null && p >= NH_HIGH ? 'nhRadarDry' : 'nhDry'))}</p>
+      ${p !== null && p >= NH_HIGH ? `<p class="nh-but">${esc(t('nhButModel')(p))}</p>` : ''}</div>`;
+  }
   const x0 = steps[0].ms, x1 = steps[steps.length - 1].ms, span = Math.max(1, x1 - x0);
   const xOfMs = ms => (ms - x0) / span * NH_W;
   const yOf = mm => NH_H - fcChartPos(nz(mm) ? mm : 0) * (NH_H - 4);
@@ -3921,8 +3949,7 @@ function renderNextHour(){
     .map(o => `<span${edge(o.pct)} style="left:${o.pct.toFixed(1)}%">${hhmm(o.ms)}</span>`).join('')
     + `<span class="nh-now${nowPct < 8 ? ' l' : nowPct > 92 ? ' r' : ''}" style="left:${nowPct.toFixed(1)}%">${esc(t('ovNow'))}</span>`;
   return `<div class="glass nh">${head}
-    <details class="nh-info"><summary aria-label="${esc(t('nhInfo'))}">i</summary>
-      <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></details>
+    ${info}
     <p class="nh-sum">${esc(nhTitleText(steps))}</p>
     <div class="nh-chart">
       <svg viewBox="0 0 ${NH_W} ${NH_H}" preserveAspectRatio="none" aria-hidden="true">
