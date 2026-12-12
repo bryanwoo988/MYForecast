@@ -1,6 +1,20 @@
 {
- "v": "3.45.1",
+ "v": "3.45.2",
  "releases": [
+  {
+   "v": "3.45.2",
+   "date": "2026-12-13",
+   "time": "05:05",
+   "zh": [
+    "温度图和降雨机率图按住拖动时，也不会再跳出 iPhone 的放大镜。手指在这些图表上往上或往下滑，照样可以滑动页面，左右拖是看每个时间的数值。下一小时降雨的图表也一样可以上下滑页面了。"
+   ],
+   "en": [
+    "Holding and dragging on the temperature and rain-chance charts no longer brings up the iPhone magnifier. Swiping up or down on these charts still scrolls the page, and dragging sideways reads each time. The next-hour rain chart now scrolls the page the same way."
+   ],
+   "ms": [
+    "Menekan dan menyeret pada carta suhu dan peluang hujan tidak lagi memunculkan kanta pembesar iPhone. Meleret ke atas atau ke bawah pada carta ini masih menatal halaman, dan menyeret ke tepi membaca setiap masa. Carta hujan sejam akan datang kini menatal halaman dengan cara yang sama."
+   ]
+  },
   {
    "v": "3.45.1",
    "date": "2026-12-12",
@@ -118,23 +132,6 @@
    ],
    "ms": [
     "Kotak “Beberapa jam lagi” di bawah lokasi dibuang; hanya “＋ Tambah lokasi” kekal."
-   ]
-  },
-  {
-   "v": "3.43.0",
-   "date": "2026-12-12",
-   "time": "22:20",
-   "zh": [
-    "底部导航栏下面不会再出现一条白色，导航栏也放低了，贴近手机底部，像 iPhone 自己的 App 一样。",
-    "只存了一两个地点时，地点下面有「＋ 新增地点」。"
-   ],
-   "en": [
-    "No more white band under the bottom bar, and the bar now sits lower, close to the bottom of the phone, like iPhone apps do.",
-    "With one or two saved places, an “＋ Add a place” button now sits under them."
-   ],
-   "ms": [
-    "Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.",
-    "Dengan satu atau dua lokasi disimpan, butang “＋ Tambah lokasi” kini ada di bawahnya."
    ]
   }
  ]
