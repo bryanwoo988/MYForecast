@@ -74,8 +74,23 @@ function acctOnAuth(u){
   }
 }
 
+/* A promise that gives up after ms, with an error code the screen can show. */
+function acctTimed(p, ms, code){
+  let tm;
+  return Promise.race([p, new Promise((_, no) => { tm = setTimeout(() => no(Object.assign(new Error(code), {code})), ms); })])
+    .finally(() => clearTimeout(tm));
+}
+/* Opened from the home screen, an iPhone shows Google's page in a separate
+   sheet that cannot hand the result back to the app. */
+const acctStandalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+/* Load Firebase before the tap (as the Bible app does when Settings opens):
+   the Google window has to open inside the tap itself, and loading Firebase
+   first can take long enough that the phone blocks the window. */
+function acctWarm(){
+  if(!acctUser() && acctOnline()) acctFirebase().catch(() => {});
+}
 async function acctSignIn(){
-  const m = await acctFirebase();
+  const m = acctFb && acctAuth ? acctFb : await acctTimed(acctFirebase(), 15000, 'auth/load-timeout');
   const provider = new m.GoogleAuthProvider();
   provider.setCustomParameters({prompt:'select_account'});
   try{
@@ -84,6 +99,10 @@ async function acctSignIn(){
   }catch(e){
     const code = e && e.code;
     if(code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return false;
+    /* the old fallback, going to Google's page in place of a window, left a
+       home-screen app waiting for good on "Opening Google…"; Firebase is
+       loaded by now, so a second tap opens the window */
+    if(code === 'auth/popup-blocked' && acctStandalone()) throw e;
     if(code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment'){
       try{ sessionStorage.setItem(ACCT_REDIRECT, '1'); }catch(e2){}
       await m.signInWithRedirect(acctAuth, provider);

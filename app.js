@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.46.3';
+const APP_VERSION = '3.46.4';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.46.3';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.46.4', date:'2026-12-13', time:'06:05',
+   zh:['“用 Google 继续”不会再一直停在“正在打开 Google…”。打开设置或欢迎页时，app 会先把 Google 登录准备好，按下按钮就直接开登录窗口。', '如果登录没有成功，按钮下面会写出原因，按钮也会变回来，可以再按一次。最多等两分钟，不会一直卡住。'],
+   en:['Continue with Google no longer stays on \u201cOpening Google\u2026\u201d. The app now gets Google sign-in ready when Settings or the welcome page opens, so tapping the button opens the sign-in window straight away.', 'If sign-in doesn\u2019t work, the reason now shows under the button and the button comes back so you can tap it again. It waits two minutes at most and never stays stuck.'],
+   ms:['Teruskan dengan Google tidak lagi tersekat pada \u201cMembuka Google\u2026\u201d. Aplikasi kini menyediakan log masuk Google apabila Tetapan atau halaman alu-aluan dibuka, jadi mengetik butang terus membuka tetingkap log masuk.', 'Jika log masuk tidak berjaya, sebabnya kini dipaparkan di bawah butang dan butang kembali seperti biasa supaya anda boleh mengetiknya semula. Ia menunggu paling lama dua minit dan tidak akan tersekat.']},
   {v:'3.46.3', date:'2026-12-13', time:'05:57',
    zh:['Google 登录改用 CompareCast 自己的 Firebase 项目，不再借用 English app 的。已经登录的人会被登出一次，请在设置最上面再登录一次。手机上的地点不会不见，登录后会自动存到新的地方。'],
    en:['Sign in with Google now uses CompareCast\u2019s own Firebase project instead of the English app\u2019s. If you were signed in, you are signed out once: sign in again at the top of Settings. Your places stay on this phone and are saved to the new place once you sign in.'],
@@ -681,7 +685,7 @@ zh:{
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达实测（' + h + '）。往后一小时是本 App 按最近 20 分钟雨的移动往前推算的，不是气象局的预报，算不出雨变大或变小；图上的毫米数是按雷达颜色估的。首页卡片「几点起可能有雨」用的是模式预报，所以两者可能不同',
   acctTitle:'账户', acctSub:'用 Google 登录，换手机也能找回你存的地点。不登录也可以照常使用。', signInG:'使用 Google 登录', signOut:'登出', syncNow:'立即同步',
   syncing:'同步中…', synced:'地点已同步', syncOffline:'没有网络，联网后会同步', syncError:'这次没同步成功，稍后会再试', syncDenied:'云端还没开通，地点先存在这支手机', syncOn:'同步已开启',
-  signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInOffline:'要联网才能登录',
+  signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInSlow:'Google 太久没有回应。请再点一次按钮试试。', signInBlocked:'手机挡住了 Google 登录窗口。请再点一次按钮。', signInOffline:'要联网才能登录',
   wTag:'各家气象预报，并排比较', wB1:'换手机也找得回你存的地点', wB2:'每支手机自动同步', wB3:'不登录也能照常使用', wSkip:'先不登录', wWait:'正在打开 Google…',
   wFine:'登录只用来同步你存的地点，之后可以在「设置」里登出。',
   airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
@@ -835,7 +839,7 @@ en:{
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar, observed (' + h + '). The hour ahead is carried forward by this app along the rain\u2019s motion over the last 20 minutes; it is not MetMalaysia\u2019s forecast and cannot show rain growing or dying out. The mm on the chart are estimated from the radar colours. The home card\u2019s \u201cRain possible from\u201d comes from the model forecast, so the two can differ',
   acctTitle:'Account', acctSub:'Sign in with Google and your saved places come back on a new phone. Everything works the same without signing in.', signInG:'Continue with Google', signOut:'Sign out', syncNow:'Sync now',
   syncing:'Syncing…', synced:'Places in sync', syncOffline:'Offline; will sync when back online', syncError:'Couldn\u2019t sync this time; will try again', syncDenied:'Cloud sync isn\u2019t switched on yet; places stay on this phone', syncOn:'Sync is on',
-  signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInOffline:'You need a connection to sign in',
+  signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInSlow:'Google took too long to answer. Tap the button to try again.', signInBlocked:'Your phone blocked the Google sign-in window. Tap the button again.', signInOffline:'You need a connection to sign in',
   wTag:'Every forecast, side by side', wB1:'Your saved places come back on a new phone', wB2:'Kept in step on every phone you use', wB3:'Works just the same without signing in', wSkip:'Not now', wWait:'Opening Google…',
   wFine:'Signing in is only used to sync your saved places. You can sign out any time in Settings.',
   airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
@@ -989,7 +993,7 @@ ms:{
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia, cerapan (' + h + '). Sejam ke hadapan diunjurkan oleh aplikasi ini mengikut pergerakan hujan dalam 20 minit terakhir; ia bukan ramalan MetMalaysia dan tidak dapat menunjukkan hujan membesar atau reda. Nilai mm pada carta dianggarkan daripada warna radar. \u201cMungkin hujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
   acctTitle:'Akaun', acctSub:'Log masuk dengan Google dan lokasi simpanan anda kembali di telefon baharu. Semuanya berfungsi sama tanpa log masuk.', signInG:'Teruskan dengan Google', signOut:'Log keluar', syncNow:'Selaraskan',
   syncing:'Menyelaraskan…', synced:'Lokasi diselaraskan', syncOffline:'Tiada talian; akan diselaraskan apabila dalam talian', syncError:'Tidak dapat diselaraskan kali ini; akan cuba lagi', syncDenied:'Penyelarasan awan belum dihidupkan; lokasi kekal di telefon ini', syncOn:'Penyelarasan dihidupkan',
-  signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInOffline:'Perlu talian untuk log masuk',
+  signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInSlow:'Google terlalu lama menjawab. Ketik butang untuk cuba lagi.', signInBlocked:'Telefon anda menyekat tetingkap log masuk Google. Ketik butang sekali lagi.', signInOffline:'Perlu talian untuk log masuk',
   wTag:'Semua ramalan, sebelah-menyebelah', wB1:'Lokasi simpanan anda kembali di telefon baharu', wB2:'Diselaraskan di setiap telefon anda', wB3:'Berfungsi sama tanpa log masuk', wSkip:'Bukan sekarang', wWait:'Membuka Google…',
   wFine:'Log masuk hanya digunakan untuk menyelaraskan lokasi simpanan anda. Anda boleh log keluar bila-bila masa dalam Tetapan.',
   airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
@@ -6000,12 +6004,32 @@ function paintDockAvatar(){
   cur.insertAdjacentHTML('beforebegin', html); cur.remove();
   acctFixImgs(b);
 }
+/* Signing in never leaves the button stuck on "Opening Google…": after two
+   minutes it gives up, and every failure says why under the button, with
+   Firebase's own error code, so the next tap is the retry. */
+function acctErr(btn, msg){
+  let p = btn.nextElementSibling;
+  if(!p || !p.classList.contains('acct-err')){
+    if(!msg) return;
+    p = document.createElement('p'); p.className = 'acct-err'; p.setAttribute('role', 'alert');
+    btn.after(p);
+  }
+  if(msg) p.textContent = msg; else p.remove();
+}
 async function acctTapSignIn(btn){
-  if(!navigator.onLine){ toast(t('signInOffline')); return; }
+  if(!navigator.onLine){ acctErr(btn, t('signInOffline')); return; }
   const label = btn.querySelector('span'), was = label ? label.textContent : '';
   btn.disabled = true; if(label) label.textContent = t('wWait');
-  try{ await acctSignIn(); }
-  catch(e){ console.warn(e); toast(navigator.onLine ? t('signInFail') : t('signInOffline')); }
+  acctErr(btn, '');
+  try{ await acctTimed(acctSignIn(), 120000, 'auth/timeout'); }
+  catch(e){
+    console.warn(e);
+    const code = (e && e.code) || '';
+    acctErr(btn, !navigator.onLine ? t('signInOffline')
+      : code === 'auth/popup-blocked' ? t('signInBlocked')
+      : code === 'auth/timeout' || code === 'auth/load-timeout' ? t('signInSlow') + ' (' + code + ')'
+      : t('signInFail') + (code ? ' (' + code + ')' : ''));
+  }
   finally{ if(btn.isConnected){ btn.disabled = false; if(label) label.textContent = was; } }
 }
 function wireAcct(){
@@ -6026,7 +6050,7 @@ function wireAcct(){
   const now = $('#acct-now');
   if(now) now.addEventListener('click', () => { acctFirebase().then(() => acctSync()).catch(() => toast(t('syncOffline'))); });
   const inb = $('#acct-in');
-  if(inb) inb.addEventListener('click', () => acctTapSignIn(inb));
+  if(inb){ inb.addEventListener('click', () => acctTapSignIn(inb)); acctWarm(); }
 }
 /* the account's places arriving on this phone */
 function acctApplyPlaces(list){
@@ -6091,6 +6115,7 @@ function drawWelcome(){
   }));
   const inb = $('#wl-in');
   inb.addEventListener('click', () => acctTapSignIn(inb));
+  acctWarm();
   $('#wl-skip').addEventListener('click', closeWelcome);
 }
 function openWelcome(first){
