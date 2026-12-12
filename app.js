@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.45.0';
+const APP_VERSION = '3.45.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.45.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.45.1', date:'2026-12-12', time:'23:05',
+   zh:['在「下一小时降雨」图表上按住拖动，不会再跳出 iPhone 的放大镜。', '拖动时显示时间和雨量的小框改在图表里面，不再盖住上面那句总结。'],
+   en:['Holding and dragging on the Next-hour rain chart no longer brings up the iPhone magnifier.', 'The box with the time and rain while you drag now sits inside the chart, so it no longer covers the summary above it.'],
+   ms:['Menekan dan menyeret pada carta Hujan sejam akan datang tidak lagi memunculkan kanta pembesar iPhone.', 'Kotak masa dan hujan semasa menyeret kini berada di dalam carta, jadi ia tidak lagi menutup ringkasan di atasnya.']},
   {v:'3.45.0', date:'2026-12-12', time:'22:55',
    zh:['详情页新增「降雨地图」卡片，像苹果天气那样：显示这个地点附近最新一张 MetMalaysia 雷达图。点一下就打开地图，可以看过去的雷达和未来 1 小时，或切换到 12 小时（用这个地点选的模式）。可以在「排列卡片」里移动或关掉。', '地图的 1 小时降雨先播过去约 50 分钟的雷达实测，再接 App 往前推算的 1 小时。', '卡片的「13:00 起有雨」改成「13:00 起可能有雨」，因为那是模式预报。雷达没看到雨、但预报机率高时，只写出预报机率，不再叫你带伞。', '说明写清楚哪些是 App 自己定的规则：降雨机率 30% 以上才显示雨的图标；提醒的雨势分级是 App 自己的分法，不是气象局标准。毛毛雨每小时不到 0.5 mm 也是 App 定的，美国气象学会的毛毛雨是看雨滴大小。'],
    en:['New Rain map card on the place page, like Apple Weather: the newest MetMalaysia radar image around this place. Tap it to open the map with past radar and the next hour, or switch to 12 hours with this place\u2019s model. You can move it or turn it off under the card layout.', 'The map\u2019s 1-hour rain now plays about the last 50 minutes of observed radar first, then the hour the app carries forward.', 'The card\u2019s \u201cRain from 13:00\u201d now reads \u201cRain possible from 13:00\u201d, because it is a model forecast. When radar sees no rain but the forecast chance is high, the card gives only the chance and no longer tells you to bring an umbrella.', 'The notes now say which rules are the app\u2019s own: a rain icon only at a 30% chance or more, and the reminders\u2019 rain levels, which are not MetMalaysia\u2019s scale. The drizzle cut-off of 0.5 mm an hour is the app\u2019s too; the American Meteorological Society defines drizzle by drop size.'],
@@ -4138,9 +4142,19 @@ function bindNextHour(){
     const name = lv ? t('nhLv')[lv] : t('nhNoRain');
     tip.innerHTML = `<b>${hhmm(ms)}</b><span>${esc(name.charAt(0).toUpperCase() + name.slice(1))}${lv ? ' · ≈ ' + nhRate(mm) : ''}</span>`;
     tip.style.left = Math.max(16, Math.min(84, f * 100)).toFixed(2) + '%';
+    /* inside the chart, never over the headline above it; at the bottom
+       when the curve is high, so it does not hide the dot */
+    if(y < 0.55){ tip.style.top = 'auto'; tip.style.bottom = '2px'; }
+    else { tip.style.top = '2px'; tip.style.bottom = 'auto'; }
     box.classList.add('scrub');
   };
   const end = () => { down = false; box.classList.remove('scrub'); };
+  /* iOS opens its text magnifier on a held finger even where nothing can be
+     selected; only cancelling the touch itself stops it. The chart is short,
+     so the page still scrolls from everywhere around it (Bryan, 2026-12-12). */
+  const stop = ev => { if(ev.cancelable) ev.preventDefault(); };
+  box.addEventListener('touchstart', stop, {passive:false});
+  box.addEventListener('touchmove', stop, {passive:false});
   box.addEventListener('pointerdown', ev => {
     down = true;
     try{ box.setPointerCapture(ev.pointerId); }catch(e){}
