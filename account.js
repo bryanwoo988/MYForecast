@@ -1,21 +1,22 @@
 /* Sign in with Google, and the saved places kept in step across phones.
 
-   Firebase Authentication signs people in (project english-988, shared with
-   the English app, so the same Google account is the same person in both);
-   each person's places are one Firestore document, comparecast/{uid}, that
-   only they can read and write. Signing in is optional: the app works the
+   Firebase Authentication signs people in (CompareCast's own project,
+   comparecast-988, since v3.46.3; before that it borrowed the English app's
+   english-988, so everyone signs in once more after the switch). Each
+   person's places are one Firestore document, comparecast/{uid}, that only
+   they can read and write (firestore.rules). Signing in is optional: the app works the
    same without it, and places always live on this phone first, so sync
    catches up whenever the phone is online.
 
    Only the places sync. Language, units and reminders stay per phone. */
 
 const ACCT_CONFIG = {
-  apiKey:'AIzaSyD5qemrvgqnbTq-Ll8Vcw3If8OuU0sZBqs',
-  authDomain:'english-988.firebaseapp.com',
-  projectId:'english-988',
-  storageBucket:'english-988.firebasestorage.app',
-  messagingSenderId:'897413156924',
-  appId:'1:897413156924:web:e09bf4e9ca7600b9163339'
+  apiKey:'AIzaSyABJimuzamrz9QsIXr14rQQZtID0bwEodY',
+  authDomain:'comparecast-988.firebaseapp.com',
+  projectId:'comparecast-988',
+  storageBucket:'comparecast-988.firebasestorage.app',
+  messagingSenderId:'242664756873',
+  appId:'1:242664756873:web:06a847d6d95866bb61d858'
 };
 const ACCT_COLLECTION = 'comparecast';
 const ACCT_SDK = './vendor/firebase/firebase.mjs';

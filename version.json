@@ -1,6 +1,20 @@
 {
- "v": "3.46.2",
+ "v": "3.46.3",
  "releases": [
+  {
+   "v": "3.46.3",
+   "date": "2026-12-13",
+   "time": "05:57",
+   "zh": [
+    "Google 登录改用 CompareCast 自己的 Firebase 项目，不再借用 English app 的。已经登录的人会被登出一次，请在设置最上面再登录一次。手机上的地点不会不见，登录后会自动存到新的地方。"
+   ],
+   "en": [
+    "Sign in with Google now uses CompareCast’s own Firebase project instead of the English app’s. If you were signed in, you are signed out once: sign in again at the top of Settings. Your places stay on this phone and are saved to the new place once you sign in."
+   ],
+   "ms": [
+    "Log masuk dengan Google kini menggunakan projek Firebase CompareCast sendiri, bukan lagi projek aplikasi English. Jika anda sudah log masuk, anda akan dilog keluar sekali: log masuk semula di bahagian atas Tetapan. Tempat anda kekal di telefon ini dan disimpan ke tempat baharu selepas anda log masuk."
+   ]
+  },
   {
    "v": "3.46.2",
    "date": "2026-12-13",
@@ -121,23 +135,6 @@
    "ms": [
     "Perkataan cuaca mengikut sumber rasmi: dalam bahasa Inggeris Overcast kini Cloudy dan Thunderstorm kini Thunderstorms, nama yang digunakan data cuaca Apple.",
     "Masa radar kini berbunyi “kira-kira”: imej radar MetMalaysia tidak memberi masa setiap imej, jadi aplikasi mengiranya daripada masa imej dikemas kini."
-   ]
-  },
-  {
-   "v": "3.44.1",
-   "date": "2026-12-12",
-   "time": "22:45",
-   "zh": [
-    "资料来源写清楚了：雨图「过去」那几张标「雷达实测 · MetMalaysia」，「未来 1 小时」标「雷达推算（App 算的）」，因为往前推算是本 App 自己做的，不是气象局的预报；「未来 12 小时」写出用的模式和 Open-Meteo。",
-    "「下一小时降雨」的说明也改了：写明推算是 App 做的，图上的毫米数是按雷达颜色估的。设置里的「资料来源」写明卡片「现在」的温度、风、湿度是模式算出的值，不是气象站实测。"
-   ],
-   "en": [
-    "Sources are now stated plainly: the rain map’s past frames say “radar, observed · MetMalaysia”, the next hour says “radar carried forward by the app”, because this app does the carrying forward and it is not MetMalaysia’s forecast, and the next 12 hours name the model and Open-Meteo.",
-    "The next-hour rain note now says the app does the carrying forward and that the mm on the chart are estimated from the radar colours. Data sources in Settings say that Now on the cards (temperature, wind, humidity) is the model’s value, not a weather-station reading."
-   ],
-   "ms": [
-    "Sumber kini dinyatakan dengan jelas: imej lalu pada peta hujan berbunyi “radar, cerapan · MetMalaysia”, sejam akan datang berbunyi “radar diunjurkan oleh aplikasi”, kerana aplikasi ini yang mengunjurkannya dan ia bukan ramalan MetMalaysia, dan 12 jam akan datang menyebut model dan Open-Meteo.",
-    "Nota hujan sejam akan datang kini menyebut aplikasi yang mengunjurkan dan nilai mm pada carta dianggarkan daripada warna radar. Sumber data dalam Tetapan menyebut Kini pada kad (suhu, angin, kelembapan) ialah nilai model, bukan bacaan stesen cuaca."
    ]
   }
  ]
