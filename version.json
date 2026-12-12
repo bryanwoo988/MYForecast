@@ -1,6 +1,26 @@
 {
- "v": "3.39.1",
+ "v": "3.40.0",
  "releases": [
+  {
+   "v": "3.40.0",
+   "date": "2026-12-12",
+   "time": "21:55",
+   "zh": [
+    "「下一小时降雨」改成像苹果天气那样：一条平滑的蓝色雨量曲线，越高雨越大；背后三条虚线标出小雨、中雨、大雨。",
+    "标题写出整个小时，例如「14:40 开始小雨，14:50 转大雨」或「现在小雨，14:20 停」。",
+    "时间轴每 10 分钟一个刻度，并标出「现在」。资料来源的说明收进右上角的 ⓘ 按钮，图不再被挤小。"
+   ],
+   "en": [
+    "The next-hour rain chart now looks like Apple Weather’s: one smooth blue curve, higher for heavier rain, with dashed lines for light, moderate and heavy rain behind it.",
+    "The title says the whole hour, such as “Light rain from 14:40, heavy rain from 14:50” or “Light rain now, stopping around 14:20”.",
+    "The time axis has a mark every 10 minutes and shows Now. The note on the data source moved behind the ⓘ button at top right, so the chart has more room."
+   ],
+   "ms": [
+    "Carta hujan sejam akan datang kini seperti Apple Weather: satu lengkung biru yang licin, lebih tinggi bermakna hujan lebih lebat, dengan garis putus-putus untuk hujan ringan, sederhana dan lebat di belakangnya.",
+    "Tajuknya menyebut sepanjang jam, seperti “Hujan ringan dari 14:40, menjadi hujan lebat pada 14:50” atau “Hujan ringan sekarang, berhenti kira-kira 14:20”.",
+    "Paksi masa ada tanda setiap 10 minit dan menunjukkan Kini. Nota sumber data dipindahkan ke butang ⓘ di kanan atas, jadi carta lebih luas."
+   ]
+  },
   {
    "v": "3.39.1",
    "date": "2026-12-12",
@@ -139,23 +159,6 @@
     "Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.",
     "Syarat baharu “Tahap hujan”, aktif secara lalai pada hujan sederhana atau lebih lebat. “Peluang hujan” kekal seperti dahulu; matikannya jika anda tidak mahu peringatan untuk gerimis sahaja.",
     "Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan “hujan ringan”, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam."
-   ]
-  },
-  {
-   "v": "3.34.0",
-   "date": "2026-12-12",
-   "time": "09:05",
-   "zh": [
-    "打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。",
-    "详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。"
-   ],
-   "en": [
-    "Opening the app now shows each place’s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today’s earlier figures (with the time they were updated).",
-    "The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it."
-   ],
-   "ms": [
-    "Apabila aplikasi dibuka, setiap kad lokasi kini terus memaparkan cuaca terakhir tanpa menunggu rangkaian; angka baharu menggantikannya sebaik tiba. Jika dibuka tanpa internet, angka awal hari ini masih dipaparkan (dengan masa ia dikemas kini).",
-    "Halaman butiran dimuatkan lebih cepat: peluang hujan, carta perbandingan model dan ramalan MetMalaysia kini diambil serentak dengan ramalan utama, bukan selepasnya."
    ]
   }
  ]
