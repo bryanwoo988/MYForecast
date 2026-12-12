@@ -137,6 +137,30 @@ function occurrence(win, nowMin, dayISO){
 /* Aggregates for the hours named by `idx`. A series with nothing usable in it
    reports null rather than 0 — "no data" and "zero rain" are different claims
    and only one of them should be allowed to trip a threshold. */
+/* How heavy the rain is, from the wettest single hour, in mm per hour.
+
+   The bands are the American Meteorological Society's: light up to 2.5,
+   moderate 2.6 to 7.6, heavy above 7.6. Malaysia's own scale (JPS: light
+   up to 10, moderate 11 to 30, heavy 31 to 60) is for rain gauges; a
+   forecast averages a grid square over an hour and seldom reaches 31, so on
+   forecasts that scale would call nearly everything light rain. Below
+   0.5 mm an hour is drizzle, and under 0.1 (the forecast's own resolution)
+   is no rain. A thunderstorm code (95 and up) in any hour of the window
+   outranks every amount. The six-hour total is not used: 2.4 mm spread
+   over a morning is drizzle, the same 2.4 mm in one hour is light rain,
+   and only the hour tells them apart. */
+const RAIN_LEVELS = ['none', 'drizzle', 'light', 'moderate', 'heavy', 'storm'];
+const RAIN_STORM = 5;
+function rainLevelOf(mm, storm){
+  if(storm) return RAIN_STORM;
+  if(typeof mm !== 'number' || !Number.isFinite(mm)) return null;
+  if(mm < 0.1) return 0;
+  if(mm < 0.5) return 1;
+  if(mm <= 2.5) return 2;
+  if(mm <= 7.6) return 3;
+  return 4;
+}
+
 function aggregate(hourly, idx){
   const pick = name => {
     const arr = hourly && hourly[name];
@@ -147,9 +171,24 @@ function aggregate(hourly, idx){
   const min = a => a.length ? Math.min.apply(null, a) : null;
   const sum = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) * 100) / 100 : null;
   const temp = pick('temperature_2m');
+  /* the wettest hour and when it falls, and the first thunderstorm hour */
+  const times = hourly && Array.isArray(hourly.time) ? hourly.time : [];
+  const rain = hourly && Array.isArray(hourly.precipitation) ? hourly.precipitation : [];
+  const codes = hourly && Array.isArray(hourly.weather_code) ? hourly.weather_code : [];
+  const okNum = v => typeof v === 'number' && Number.isFinite(v);
+  let rainMax = null, rainMaxAt = null, stormAt = null;
+  idx.forEach(i => {
+    const at = times[i] == null ? null : String(times[i]).slice(0, 16);
+    if(okNum(rain[i]) && (rainMax === null || rain[i] > rainMax)){ rainMax = rain[i]; rainMaxAt = at; }
+    if(stormAt === null && okNum(codes[i]) && codes[i] >= 95) stormAt = at || '';
+  });
   return {
     rainProb:max(pick('precipitation_probability')),
     rainSum:sum(pick('precipitation')),
+    rainLevel:rainLevelOf(rainMax, stormAt !== null),
+    rainMax,
+    rainMaxAt,
+    stormAt,
     tMax:max(temp),
     tMin:min(temp),
     wind:max(pick('wind_speed_10m')),
@@ -225,4 +264,4 @@ function notesSince(releases, seen){
   return releases.filter(r => cmpVersion(r.v, seen) > 0);
 }
 
-if(typeof module !== 'undefined') module.exports = {minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
+if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};

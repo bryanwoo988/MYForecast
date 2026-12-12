@@ -58,7 +58,7 @@ function forecast(run, lat, lon, tz, model){
   if(run.cache.has(key)) return run.cache.get(key);
   const q = new URLSearchParams({
     latitude:String(lat), longitude:String(lon), timezone:tz, forecast_days:'3',
-    hourly:'temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m'
+    hourly:'temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m'
   });
   if(modelsParam(model) !== 'best_match') q.set('models', modelsParam(model));
   const p = Promise.resolve()

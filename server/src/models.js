@@ -25,6 +25,7 @@ function forModel(hourly, model){
     time:hourly.time,
     temperature_2m:s('temperature_2m'),
     precipitation:s('precipitation'),
+    weather_code:s('weather_code'),
     wind_speed_10m:s('wind_speed_10m'),
     wind_gusts_10m:s('wind_gusts_10m'),
     precipitation_probability:hourly.precipitation_probability_best_match

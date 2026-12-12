@@ -1,6 +1,23 @@
 {
- "v": "3.34.0",
+ "v": "3.35.0",
  "releases": [
+  {
+   "v": "3.35.0",
+   "date": "2026-12-12",
+   "time": "11:30",
+   "zh": [
+    "降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。",
+    "提醒条件新增「雨势」，默认中雨或以上才提醒；原本默认的「降雨机率 ≥60%」改为关闭（自己改过的设定不变），只有毛毛雨就不会吵你。"
+   ],
+   "en": [
+    "Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society’s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.",
+    "New “Rain level” condition, on by default at moderate rain or heavier; the old default “Rain chance ≥ 60%” is now off (settings you changed yourself stay as they are), so drizzle alone no longer sends a reminder."
+   ],
+   "ms": [
+    "Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.",
+    "Syarat baharu “Tahap hujan”, aktif secara lalai pada hujan sederhana atau lebih lebat; syarat lalai lama “Peluang hujan ≥ 60%” kini dimatikan (tetapan yang anda ubah sendiri kekal), jadi gerimis sahaja tidak lagi menghantar peringatan."
+   ]
+  },
   {
    "v": "3.34.0",
    "date": "2026-12-12",
@@ -106,20 +123,6 @@
    "ms": [
     "Jalur setiap jam tidak lagi melompat sendiri ke “sekarang”: menatalnya sejurus selepas membuka halaman dahulu dibatalkan apabila data lain tiba",
     "Ramalan MetMalaysia lebih stabil: carian daerah yang gagal semasa luar talian dicuba semula selepas seminit (dahulu enam jam); muat semula yang gagal mengekalkan ramalan sedia ada; di Sabah dan Sarawak, daerah yang tidak sepadan menggunakan ramalan bahagian"
-   ]
-  },
-  {
-   "v": "3.31.0",
-   "date": "2026-11-11",
-   "time": "15:04",
-   "zh": [
-    "地点详情页新增「气象局官方预报」：MetMalaysia 对这个县未来 7 天的早／午／晚预报和最高／最低温，可以跟各个模型对照"
-   ],
-   "en": [
-    "Each place’s page now shows MetMalaysia’s own 7-day forecast for its district: morning, afternoon and night, with the low and high, to compare with the models"
-   ],
-   "ms": [
-    "Halaman setiap tempat kini menunjukkan ramalan 7 hari MetMalaysia untuk daerahnya: pagi, petang dan malam, dengan suhu terendah dan tertinggi, untuk dibandingkan dengan model"
    ]
   }
  ]
