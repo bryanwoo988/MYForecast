@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.37.2';
+const APP_VERSION = '3.38.0';
 
 /* What changed, per release.
 
@@ -16,10 +16,10 @@ const APP_VERSION = '3.37.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
-  {v:'3.37.2', date:'2026-12-12', time:'13:00',
-   zh:['首页卡片的图标改回跟每小时一样，只看这一小时：这一小时降雨机率 30% 以上才是雨的图标。稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。以前 12:51 就因为 13:00 的雷雨显示雷雨图标。', '打开过详情页之后，卡片的降雨机率不见了，现在会保留。'],
-   en:['The home card icon is the hour now again, by the same rule as the hourly strip: a rain icon only when this hour\u2019s chance of rain is 30% or more. Rain later today is still named next to the temperature, such as \u201cRain from 13:00 \u00b7 70%\u201d. Before, a storm at 13:00 put a storm icon on the card at 12:51.', 'A card no longer loses its chance of rain after the place\u2019s detail page has been opened.'],
-   ms:['Ikon kad di skrin utama kembali mengikut jam sekarang, dengan peraturan yang sama seperti jalur setiap jam: ikon hujan hanya apabila peluang hujan jam ini 30% atau lebih. Hujan lewat hari ini masih disebut di sebelah suhu, seperti \u201cHujan dari 13:00 \u00b7 70%\u201d. Dahulu, ribut pada 13:00 meletakkan ikon ribut pada kad seawal 12:51.', 'Kad tidak lagi hilang peluang hujannya selepas halaman butiran tempat itu dibuka.']},
+  {v:'3.38.0', date:'2026-12-12', time:'13:05',
+   zh:['详情页新增「下一小时降雨」：像苹果天气那样，每 10 分钟一格，写出大约几点开始下或几点停。用气象局雷达按雨的移动往前推算，只限马来西亚、新加坡和汶莱一带，只在今天显示。', '详情页新增「空气质量」：美国 AQI 数值和等级、PM2.5、PM10 和今天最高，资料来自 Open-Meteo 的 CAMS 模式。', '首页卡片加上今天的最高和最低温，模式标签写成「模式 · Best Match」，一看就知道卡片用哪一个模式。', '地图的 12 小时降雨预报改用你设定的默认模式（跟卡片一样），上面写出模式名字。以前用 ECMWF，卡片用 Best Match，可能地图没雨卡片却说有雨。', '首页卡片的图标改回只看这一小时：这一小时降雨机率 30% 以上才是雨的图标，稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。打开过详情页之后卡片的降雨机率不再消失。'],
+   en:['New \u201cNext-hour rain\u201d on the detail page: like Apple Weather, a bar every 10 minutes and about when rain starts or stops. It carries MetMalaysia\u2019s radar forward along the rain\u2019s motion, so it covers Malaysia, Singapore and Brunei only, and shows on today only.', 'New \u201cAir quality\u201d on the detail page: the US AQI and its level, PM2.5, PM10 and today\u2019s high, from Open-Meteo\u2019s CAMS model.', 'Home cards show today\u2019s high and low, and the model badge now reads \u201cModel \u00b7 Best Match\u201d, so it is clear which model a card uses.', 'The map\u2019s 12-hour rain forecast now uses your default model, the same as the cards, and names it. It used to be ECMWF while the cards were Best Match, so the map could show no rain where a card said rain.', 'The home card icon is the hour now again: a rain icon only when this hour\u2019s chance is 30% or more; rain later today is still named next to the temperature, such as \u201cRain from 13:00 \u00b7 70%\u201d. A card no longer loses its chance of rain after the detail page has been opened.'],
+   ms:['Baharu \u201cHujan sejam akan datang\u201d pada halaman butiran: seperti Apple Weather, satu bar setiap 10 minit dan kira-kira bila hujan bermula atau berhenti. Ia mengunjurkan radar MetMalaysia mengikut pergerakan hujan, jadi hanya untuk Malaysia, Singapura dan Brunei, dan hanya untuk hari ini.', 'Baharu \u201cKualiti udara\u201d pada halaman butiran: AQI AS dan tahapnya, PM2.5, PM10 dan tertinggi hari ini, daripada model CAMS Open-Meteo.', 'Kad di skrin utama menunjukkan suhu tertinggi dan terendah hari ini, dan label model kini berbunyi \u201cModel \u00b7 Best Match\u201d, jadi jelas model mana yang digunakan kad.', 'Ramalan hujan 12 jam pada peta kini menggunakan model lalai anda, sama seperti kad, dan menamakannya. Dahulu ia ECMWF sedangkan kad Best Match, jadi peta boleh tunjuk tiada hujan di tempat kad kata hujan.', 'Ikon kad di skrin utama kembali mengikut jam sekarang: ikon hujan hanya apabila peluang jam ini 30% atau lebih; hujan lewat hari ini masih disebut di sebelah suhu, seperti \u201cHujan dari 13:00 \u00b7 70%\u201d. Kad tidak lagi hilang peluang hujannya selepas halaman butiran dibuka.']},
   {v:'3.37.1', date:'2026-12-12', time:'12:45',
    zh:['首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。', '地点名字下面的州和国家改成跟着 app 选的语言显示。以前是加地点那天 app 用什么语言就一直是那个语言，所以切到英文还写「雪兰莪, 马来西亚」；旧的地点会自动查一次换成新语言。'],
    en:['Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain\u2019s icon and \u201cRain from 15:00 \u00b7 80%\u201d. Before, a card looked only at the weather this moment, so it could say partly cloudy above \u201cRain today 23 mm\u201d.', 'The state and country under each place name now follow the language picked in the app. Before, they stayed in whatever language the app was in when the place was added, so an English app could still show \u201c雪兰莪, 马来西亚\u201d; places already saved are looked up once in the new language.'],
@@ -594,6 +594,11 @@ zh:{
   pickModel:'预报模式', pickModelD:'选择由哪个模式驱动这个地点。',
   unavail:'这个地点没有该模式数据', avail:'可用',
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
+  hiLo:'最高/最低', modelWord:'模式', lyNextHour:'下一小时降雨', lyAir:'空气质量',
+  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
+  nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小',
+  airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
+  airFail:'暂时读不到空气质量', airSrc:'Open-Meteo 空气质量 · CAMS 模式。用美国 AQI 标准，跟大马的 API 指数不完全一样',
   rainFrom:h => h + ' 起有雨', rainToday:'今日降雨', rainChance:'降雨机率', rainChanceMax:'最高降雨机率', uv:'紫外线', uvMax:'最高紫外线', dir:'风向', sunrise:'日出', sunset:'日落',
   probSrc:'降雨机率与紫外线来自 Best Match 混合模式，因为有几个模式不输出这两项。',
   now2:'现在',
@@ -619,9 +624,9 @@ zh:{
   about:'关于', version:'版本',
   relAll:'更新记录', relTitle:'这一版有什么变化', relDone:'知道了', dataSrc:'数据来源', savedOk:'已保存', deleted:'已删除',
   ovLayer:'天气图层', ovOff:'关', ovRadar:'雷达', ovIr:'卫星 · 红外', ovVis:'卫星 · 可见光', ovFc:'降雨预报',
-  ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari；12 小时预报 Open-Meteo（ECMWF）。1 小时预报是把雷达上的雨按它现在的方向和速度往前推，算不出雨变大或变小。',
+  ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari；12 小时预报 Open-Meteo（跟卡片一样，用你设定的默认模式）。1 小时预报是把雷达上的雨按它现在的方向和速度往前推，算不出雨变大或变小。',
   ovSub:{fc:'未来 1 小时和 12 小时', radar:'正在下的雨 · 过去 1 小时', ir:'云，日夜都看得到 · 过去 3 小时', vis:'云，只有白天 · 过去 3 小时'},
-  ovFcWhat:{'1h':'未来 1 小时 · 雷达往前推算', '12h':'未来 12 小时 · ECMWF 模式'},
+  ovFcWhat:{'1h':'未来 1 小时 · 雷达往前推算', '12h':m => '未来 12 小时 · ' + m + ' 模式'},
   ovObserved:'雷达实测', ovPredicted:'预测', ovNow:'现在', ovIn:m => `+${m} 分`,
   ovLv:['小雨', '中雨', '大雨', '暴雨'], ovFcOut:'这里在雷达范围外：雷达只看得到马来西亚、新加坡和汶莱一带。',
   ovWhat:{radar:'雷达：正在下的雨', ir:'卫星红外：云（越白越高越冷）', vis:'卫星可见光：云（只有白天）'}, ovNewest:'最新',
@@ -735,6 +740,11 @@ en:{
   pickModel:'Forecast model', pickModelD:'Choose which model powers this location.',
   unavail:'No data for this location', avail:'Available',
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
+  hiLo:'High/Low', modelWord:'Model', lyNextHour:'Next-hour rain', lyAir:'Air quality',
+  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
+  nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out',
+  airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
+  airFail:'Air quality not available right now', airSrc:'Open-Meteo air quality · CAMS model. US AQI scale, not quite the same as Malaysia\u2019s API',
   rainFrom:h => 'Rain from ' + h, rainToday:'Rain today', rainChance:'Rain chance', rainChanceMax:'Peak rain chance', uv:'UV index', uvMax:'Peak UV', dir:'Direction', sunrise:'Sunrise', sunset:'Sunset',
   probSrc:'Rain chance and UV come from the blended Best Match model, because several models do not produce them.',
   now2:'Now',
@@ -760,9 +770,9 @@ en:{
   about:'About', version:'Version',
   relAll:'What\'s new', relTitle:'What changed', relDone:'Got it', dataSrc:'Data sources', savedOk:'Saved', deleted:'Removed',
   ovLayer:'Weather layer', ovOff:'Off', ovRadar:'Radar', ovIr:'Satellite · infrared', ovVis:'Satellite · visible', ovFc:'Rain forecast',
-  ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari; the 12-hour forecast from Open-Meteo (ECMWF). The 1-hour forecast moves the rain on the radar along its current track and speed, so it cannot show rain growing or dying out.',
+  ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari; the 12-hour forecast from Open-Meteo (the same default model as your cards). The 1-hour forecast moves the rain on the radar along its current track and speed, so it cannot show rain growing or dying out.',
   ovSub:{fc:'next hour and next 12 hours', radar:'rain falling now · last hour', ir:'cloud, day and night · last 3 hours', vis:'cloud, daylight only · last 3 hours'},
-  ovFcWhat:{'1h':'Next hour · radar carried forward', '12h':'Next 12 hours · ECMWF model'},
+  ovFcWhat:{'1h':'Next hour · radar carried forward', '12h':m => 'Next 12 hours · ' + m + ' model'},
   ovObserved:'radar, observed', ovPredicted:'forecast', ovNow:'Now', ovIn:m => `+${m} min`,
   ovLv:['Light', 'Moderate', 'Heavy', 'Extreme'], ovFcOut:'This area is outside the radar: it covers only Malaysia, Singapore and Brunei.',
   ovWhat:{radar:'Radar: rain falling now', ir:'Satellite infrared: cloud (whiter = higher, colder)', vis:'Satellite visible: cloud (daylight only)'}, ovNewest:'latest',
@@ -876,6 +886,11 @@ ms:{
   pickModel:'Model ramalan', pickModelD:'Pilih model yang menjana lokasi ini.',
   unavail:'Tiada data untuk lokasi ini', avail:'Ada',
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
+  hiLo:'Tinggi/Rendah', modelWord:'Model', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
+  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
+  nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda',
+  airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
+  airFail:'Kualiti udara tidak dapat dibaca sekarang', airSrc:'Kualiti udara Open-Meteo · model CAMS. Skala AQI AS, tidak sama dengan IPU Malaysia',
   rainFrom:h => 'Hujan dari ' + h, rainToday:'Hujan hari ini', rainChance:'Peluang hujan', rainChanceMax:'Peluang hujan tertinggi', uv:'Indeks UV', uvMax:'UV tertinggi', dir:'Arah', sunrise:'Matahari naik', sunset:'Matahari turun',
   probSrc:'Peluang hujan dan UV datang dari model gabungan Best Match, kerana beberapa model tidak mengeluarkannya.',
   now2:'Sekarang',
@@ -901,9 +916,9 @@ ms:{
   about:'Perihal', version:'Versi',
   relAll:'Apa yang baharu', relTitle:'Apa yang berubah', relDone:'Faham', dataSrc:'Sumber data', savedOk:'Disimpan', deleted:'Dibuang',
   ovLayer:'Lapisan cuaca', ovOff:'Tutup', ovRadar:'Radar', ovIr:'Satelit · inframerah', ovVis:'Satelit · cahaya nampak', ovFc:'Ramalan hujan',
-  ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA; ramalan 12 jam dari Open-Meteo (ECMWF). Ramalan 1 jam menggerakkan hujan pada radar mengikut arah dan laju semasa, jadi ia tidak dapat menunjukkan hujan membesar atau reda.',
+  ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA; ramalan 12 jam dari Open-Meteo (model lalai yang sama seperti kad anda). Ramalan 1 jam menggerakkan hujan pada radar mengikut arah dan laju semasa, jadi ia tidak dapat menunjukkan hujan membesar atau reda.',
   ovSub:{fc:'sejam dan 12 jam akan datang', radar:'hujan yang sedang turun · sejam lepas', ir:'awan, siang dan malam · 3 jam lepas', vis:'awan, siang sahaja · 3 jam lepas'},
-  ovFcWhat:{'1h':'Sejam akan datang · radar diunjurkan', '12h':'12 jam akan datang · model ECMWF'},
+  ovFcWhat:{'1h':'Sejam akan datang · radar diunjurkan', '12h':m => '12 jam akan datang · model ' + m},
   ovObserved:'radar, cerapan', ovPredicted:'ramalan', ovNow:'Kini', ovIn:m => `+${m} min`,
   ovLv:['Ringan', 'Sederhana', 'Lebat', 'Sangat lebat'], ovFcOut:'Kawasan ini di luar radar: radar hanya meliputi Malaysia, Singapura dan Brunei.',
   ovWhat:{radar:'Radar: hujan yang sedang turun', ir:'Satelit inframerah: awan (lebih putih = lebih tinggi, lebih sejuk)', vis:'Satelit cahaya nampak: awan (siang sahaja)'}, ovNewest:'terkini',
@@ -1139,6 +1154,7 @@ const compass = deg => {
 
 /* ---------- 6. API (all endpoints are CORS-enabled for browsers) ---------- */
 const API     = 'https://api.open-meteo.com/v1/forecast';
+const AIR     = 'https://air-quality-api.open-meteo.com/v1/air-quality';
 const GEO     = 'https://geocoding-api.open-meteo.com/v1/search';
 const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
 
@@ -1244,6 +1260,13 @@ function getExtras(loc){
     hourly:'precipitation_probability,uv_index', daily:'precipitation_probability_max,uv_index_max'
   }, unitParams());
   return jget(API + '?' + new URLSearchParams(p), 15000);
+}
+
+/* air quality now and through today: Open-Meteo's CAMS forecast */
+function getAir(loc){
+  const p = {latitude:loc.lat, longitude:loc.lon, timezone:'auto', forecast_days:'1',
+    current:'us_aqi,pm2_5,pm10', hourly:'us_aqi'};
+  return jget(AIR + '?' + new URLSearchParams(p), 15000);
 }
 
 /* merge single-model responses into one suffixed payload, so one failing
@@ -1451,7 +1474,9 @@ function cardHTML(l){
     const ps = pick(d.daily,'precipitation_sum',m.id,true);
     const what = (o.from ? t('rainFrom')(o.from) : w[S.lang]) + (nz(o.p) ? ' · ' + Math.round(o.p) + '%' : '');
     temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}</span>`;
-    meta = `<span><i>${t('rainToday')}</i> ${ps && nz(ps[0]) ? fR(ps[0]) : '—'}</span>
+    const hi = pick(d.daily,'temperature_2m_max',m.id,true), lo = pick(d.daily,'temperature_2m_min',m.id,true);
+    meta = `<span><i>${t('hiLo')}</i> ${fT(hi && hi[0])} / ${fT(lo && lo[0])}</span>
+            <span><i>${t('rainToday')}</i> ${ps && nz(ps[0]) ? fR(ps[0]) : '—'}</span>
             <span><i>${t('wind')}</i> ${fW(pick(c,'wind_speed_10m',m.id,true))}</span>
             <span><i>${t('humid')}</i> ${nz(rh) ? Math.round(rh) + '%' : '—'}</span>`;
     if(isStale(d)) cls += ' stale';
@@ -1469,7 +1494,7 @@ function cardHTML(l){
       <div class="loc-temp">${temp}</div>
       <div class="loc-meta">${meta}</div>
       <div class="loc-foot">
-        <span class="badge"><span class="dot" style="background:${m.color}"></span>${m.short}</span>
+        <span class="badge"><span class="dot" style="background:${m.color}"></span>${t('modelWord')} · ${m.short}</span>
         <span class="upd">${d && d._at ? esc(updLabel(d._at)) : coordText(l)}</span>
       </div></button>`;
 }
@@ -1984,9 +2009,12 @@ const RADAR_ATTR = 'Radar © <a href="https://www.met.gov.my" target="_blank" re
 /* JMA asks for exactly this credit; nothing more is needed beside it */
 const SAT_ATTR = '<a href="https://www.jma.go.jp/bosai/map.html#contents=himawari" target="_blank" rel="noopener">出典：気象庁ホームページ</a>';
 /* Open-Meteo's data is CC BY 4.0; the map shows it blended between points */
-const FC_ATTR = 'Forecast © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ECMWF (CC BY 4.0)';
+const FC_ATTR = 'Forecast © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)';
 const FC_RADAR_MM = fcRadarBandMm(OVL_RAIN);
-const FC_MODEL = 'ecmwf_ifs';
+/* The 12-hour map uses the same model as the cards (the default model), so
+   the map and the cards no longer disagree about whether it will rain. It
+   used to be ECMWF while the cards were Best Match. */
+const fcModel = () => S.defaultModel || 'best_match';
 const FC_KEEP_MS = 20 * 60000;      // an area's model answer is reused this long
 
 function drawOvlButton(){
@@ -2063,7 +2091,7 @@ async function setOverlay(kind){
 /* the title line and the 1h / 12h switch, shown above the forecast bar */
 function fcHeadHtml(){
   if(OVL.kind !== 'fc') return '';
-  return `<div class="fc-head"><p class="ovl-what">${esc(t('ovFcWhat')[OVL.fcMode])}</p>
+  return `<div class="fc-head"><p class="ovl-what">${esc(OVL.fcMode === '12h' ? t('ovFcWhat')['12h'](M(fcModel()).short) : t('ovFcWhat')['1h'])}</p>
     <div class="fc-seg" role="group">${['1h', '12h'].map(m =>
       `<button data-fcm="${m}" class="${OVL.fcMode === m ? 'on' : ''}" aria-pressed="${OVL.fcMode === m}">${m}</button>`).join('')}</div></div>`;
 }
@@ -2092,31 +2120,45 @@ const fcYield = () => new Promise(res => setTimeout(res, 0));
 
 /* Next hour: the radar's newest frame and that frame carried forward. The
    motion comes from the newest frame and the one twenty minutes before it. */
+/* The radar's newest frame and how its rain is moving, shared by the map's
+   next-hour view and the detail page's next-hour bars; kept five minutes */
+let NC = null, ncLoading = null;
+function radarNowcast(){
+  if(NC && Date.now() - NC.at < 5 * 60000) return Promise.resolve(NC);
+  if(ncLoading) return ncLoading;
+  ncLoading = (async () => {
+    const r = await fetch(PUSH_API + '/radar', {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const lm = Date.parse(r.headers.get('Last-Modified') || '');
+    const maps = radarFrameMaps(new Uint8Array(await r.arrayBuffer()));
+    if(!maps || !maps.length) throw new Error('undecodable');
+    const times = radarFrameTimes(isFinite(lm) ? lm : Date.now(), maps.length);
+    const n = maps.length, k0 = Math.max(0, n - 3), newest = maps[n - 1];
+    const gap = n > 1 ? (times[n - 1] - times[k0]) / 60000 : 10;
+    await fcYield();
+    /* km a pixel at 4°N, the middle of the radar */
+    const field = fcMotionField(maps[k0], newest, OVL_MAP_W, OVL_MAP_H, gap || 10,
+      [111.32 * Math.cos(4 * Math.PI / 180) / OVL_PX_LON, 110.57 / OVL_PX_LAT]);
+    NC = {at:Date.now(), newest, field, tNewest:times[n - 1]};
+    return NC;
+  })();
+  ncLoading.then(() => { ncLoading = null; }, () => { ncLoading = null; });
+  return ncLoading;
+}
 async function loadNowcastFrames(token){
-  const r = await fetch(PUSH_API + '/radar', {cache:'no-store'});
-  if(!r.ok) throw new Error('HTTP ' + r.status);
-  const lm = Date.parse(r.headers.get('Last-Modified') || '');
-  const maps = radarFrameMaps(new Uint8Array(await r.arrayBuffer()));
+  const nc = await radarNowcast();
   if(token !== OVL.token) return;
-  if(!maps || !maps.length) throw new Error('undecodable');
-  const times = radarFrameTimes(isFinite(lm) ? lm : Date.now(), maps.length);
-  const n = maps.length, k0 = Math.max(0, n - 3), newest = maps[n - 1];
-  const gap = n > 1 ? (times[n - 1] - times[k0]) / 60000 : 10;
-  const lat = map ? map.getCenter().lat : 4;
-  await fcYield();
-  const field = fcMotionField(maps[k0], newest, OVL_MAP_W, OVL_MAP_H, gap || 10,
-    [111.32 * Math.cos(lat * Math.PI / 180) / 45.323, 110.57 / 53.471]);
   const frames = [];
-  for(const st of fcNowcastTimes(times[n - 1], Date.now())){
+  for(const st of fcNowcastTimes(nc.tNewest, Date.now())){
     if(token !== OVL.token) return;
-    const m = st.k ? fcAdvect(newest, OVL_MAP_W, OVL_MAP_H, field, st.k * 10) : newest;
+    const m = st.k ? fcAdvect(nc.newest, OVL_MAP_W, OVL_MAP_H, nc.field, st.k * 10) : nc.newest;
     frames.push({ms:st.ms, k:st.k, url:fcCanvasUrl(fcBandRgba(m, FC_RADAR_MM), OVL_MAP_W, OVL_MAP_H), bounds:OVL_BOUNDS});
     await fcYield();     // one frame at a time, so the page keeps answering
   }
   OVL.frames = frames;
 }
 
-/* Next twelve hours: ECMWF at a grid of points over the map, one request */
+/* Next twelve hours: the default model at a grid of points over the map, one request */
 function fcViewNow(){
   const b = map.getBounds(), c = map.getCenter();
   return {lat:c.lat, lon:c.lng, sLat:b.getNorth() - b.getSouth(), sLon:b.getEast() - b.getWest()};
@@ -2124,13 +2166,14 @@ function fcViewNow(){
 async function loadGridFrames(token){
   const v = fcViewNow();
   const grid = fcGridFor(v.lat, v.lon, v.sLat, v.sLon);
-  let hit = OVL.fcCache[grid.key];
+  const model = fcModel(), ckey = model + '|' + grid.key;
+  let hit = OVL.fcCache[ckey];
   if(!hit || Date.now() - hit.at > FC_KEEP_MS){
     let json;
-    try{ json = await jget(fcGridUrl(API, grid, FC_MODEL), 20000); }
+    try{ json = await jget(fcGridUrl(API, grid, model), 20000); }
     catch(e){ if(!isBadRequest(e)) throw e; json = await jget(fcGridUrl(API, grid, 'best_match'), 20000); }
     hit = {at:Date.now(), json};
-    OVL.fcCache[grid.key] = hit;
+    OVL.fcCache[ckey] = hit;
     /* a few areas at most: each holds 81 points × 14 hours */
     const keys = Object.keys(OVL.fcCache).sort((a, b) => OVL.fcCache[a].at - OVL.fcCache[b].at);
     while(keys.length > 4) delete OVL.fcCache[keys.shift()];
@@ -2716,7 +2759,7 @@ let detailSeq = 0;
 function openDetail(id){
   const loc = S.locations.find(x => x.id === id); if(!loc) return;
   /* a new location always opens on today; D.day survives everything else */
-  D = {loc, main:null, cmp:null, cmpIds:null, ext:null, acc:null, off:offNow(loc), day:0, hvar:'temp', busy:false, seq:++detailSeq};
+  D = {loc, main:null, cmp:null, cmpIds:null, ext:null, acc:null, off:offNow(loc), nh:null, air:null, day:0, hvar:'temp', busy:false, seq:++detailSeq};
   paintHead();
   const page = $('#detail');
   page.scrollTop = 0;
@@ -2802,6 +2845,9 @@ async function loadDetail(opts){
     if(r === 'fail' && D.off && typeof D.off === 'object') return;
     D.off = r; if(D.main) paintOfficial();
   });
+  loadNextHour(loc, current);
+  getAir(loc).then(r => { if(!current()) return; D.air = r; if(D.main) paintDetail(); })
+             .catch(() => { if(current() && !(D.air && typeof D.air === 'object')){ D.air = 'fail'; if(D.main) paintDetail(); } });
   getExtras(loc).then(r => {
     if(!current()) return;
     D.ext = r;
@@ -3740,12 +3786,74 @@ async function shareDetail(){
 }
 $('#d-share').addEventListener('click', shareDetail);
 
+/* ----- Next hour, from the radar (forecastlogic.js) -----
+   The rain at this place every ten minutes: the newest radar frame, then
+   that rain carried forward along its motion, as on the map's 1-hour view.
+   Only inside the MetMalaysia radar, and only on today. */
+function loadNextHour(loc, current){
+  const px = fcLatLonPx(loc.lat, loc.lon, OVL_LAT0, OVL_LON0, OVL_PX_LAT, OVL_PX_LON, OVL_MAP_W, OVL_MAP_H);
+  if(!px){ D.nh = 'out'; return; }
+  if(!(D.nh && typeof D.nh === 'object')) D.nh = 'loading';
+  radarNowcast().then(nc => {
+    if(!current()) return;
+    const steps = fcNowcastTimes(nc.tNewest, Date.now()).map(st => {
+      const v = fcPointRain(nc.newest, OVL_MAP_W, OVL_MAP_H, nc.field, px.x, px.y, st.k * 10, 2);
+      return {ms:st.ms, k:st.k, mm:v === null ? null : FC_RADAR_MM[v]};
+    });
+    D.nh = {steps, sum:fcNextHourSummary(steps, Date.now()), tNewest:nc.tNewest};
+    if(D.main) paintDetail();
+  }).catch(() => {
+    if(!current() || (D.nh && typeof D.nh === 'object')) return;
+    D.nh = 'fail'; if(D.main) paintDetail();
+  });
+}
+function renderNextHour(){
+  if(D.day !== 0 || !D.nh || D.nh === 'out') return '';
+  const head = `<h4>${t('nhTitle')}</h4>`;
+  if(D.nh === 'loading') return `<div class="glass nh">${head}<p class="nh-sum">${t('loading')}</p></div>`;
+  if(D.nh === 'fail') return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
+  const {steps, sum, tNewest} = D.nh;
+  const line = !sum ? t('nhFail') : sum.state === 'dry' ? t('nhDry') : sum.state === 'rain' ? t('nhRain')
+    : sum.state === 'starts' ? t('nhStarts')(hhmm(sum.ms)) : t('nhStops')(hhmm(sum.ms));
+  const bars = steps.map(st => {
+    const c = nz(st.mm) ? fcColor(st.mm) : null;
+    const h = c ? Math.round(14 + 86 * fcLegendPos(st.mm)) : 4;
+    const bg = c ? `rgb(${c[0]},${c[1]},${c[2]})` : 'rgba(255,255,255,.22)';
+    return `<i class="${st.ms > Date.now() ? 'fut' : ''}" style="height:${h}%;background:${bg}"></i>`;
+  }).join('');
+  const lab = [steps[0], steps[Math.floor(steps.length / 2)], steps[steps.length - 1]].map(st => `<span>${hhmm(st.ms)}</span>`).join('');
+  return `<div class="glass nh">${head}<p class="nh-sum">${esc(line)}</p>
+    <div class="nh-bars">${bars}</div><div class="nh-axis">${lab}</div>
+    <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></div>`;
+}
+
+/* ----- Air quality (US AQI, Open-Meteo CAMS) ----- */
+function renderAir(){
+  if(D.day !== 0 || !D.air) return '';
+  const head = `<h4>${t('airTitle')}</h4>`;
+  const c = D.air !== 'fail' && D.air.current;
+  if(!c || !nz(c.us_aqi)) return `<div class="glass air">${head}<p class="nh-sum">${t('airFail')}</p></div>`;
+  const v = Math.round(c.us_aqi), lv = aqiLevel(v);
+  const hh = D.air.hourly && Array.isArray(D.air.hourly.us_aqi) ? D.air.hourly.us_aqi.filter(nz) : [];
+  const mx = hh.length ? Math.round(Math.max.apply(null, hh)) : null;
+  const ug = x => nz(x) ? Math.round(x) + ' µg/m³' : '—';
+  const pos = Math.min(100, v / 300 * 100);
+  return `<div class="glass air">${head}
+    <div class="air-row"><b style="color:${AQI_COLORS[lv]}">${v}</b>
+      <div><span class="air-lv">${esc(t('airLv')[lv])}</span><small>US AQI</small></div></div>
+    <div class="air-scale"><i style="left:${pos.toFixed(1)}%"></i></div>
+    <p class="air-meta">PM2.5 ${ug(c.pm2_5)} · PM10 ${ug(c.pm10)}${mx !== null ? ' · ' + t('airMax')(mx) : ''}</p>
+    <p class="src-note">${esc(t('airSrc'))}</p></div>`;
+}
+
 const SECTIONS = [
   {id:'summary',  key:'lySummary',  render:renderSummary},
+  {id:'nexthour', key:'lyNextHour', render:renderNextHour},
   {id:'hourly',   key:'condT',      render:renderHourStrip},
   {id:'tenday',   key:'lyTenday',   render:renderTenDay},
   {id:'official', key:'lyOfficial', render:renderOfficial},
   {id:'cards',    key:'lyCards',    render:renderCardGrid},
+  {id:'air',      key:'lyAir',      render:renderAir},
   {id:'cells',    key:'lyCells',    render:renderCells},
   {id:'chartT',   key:'lyChartT',   render:renderTempChart},
   {id:'chartP',   key:'lyChartP',   render:renderProbChart},
@@ -5248,7 +5356,7 @@ ms:`<h4 class="info-h">Apa aplikasi ini buat</h4>
 <li>Aplikasi tidak menyimpan cache data cuaca. Jika sambungan terputus semasa ia dibuka, ia terus memaparkan data yang sudah dimuatkan berserta masa kemas kini; jika dibuka tanpa sambungan, tiada ramalan untuk dipaparkan.</li>
 </ul>`};
 const SOURCES = [
-  {n:'Open-Meteo', d:{zh:'预报 API · 8 个模式 · 城市地理编码 · 定时提醒和模式雷雨提醒用的预报 · 地图上的 12 小时降雨预报（ECMWF IFS 9 km，CC BY 4.0）',en:'Forecast API · 8 models · geocoding · the forecasts behind reminders and the model thunderstorm heads-up · the 12-hour rain forecast on the map (ECMWF IFS 9 km, CC BY 4.0)',ms:'API ramalan · 8 model · geokod · ramalan untuk peringatan dan isyarat ribut petir model · ramalan hujan 12 jam pada peta (ECMWF IFS 9 km, CC BY 4.0)'}, u:'https://open-meteo.com/'},
+  {n:'Open-Meteo', d:{zh:'预报 API · 8 个模式 · 城市地理编码 · 定时提醒和模式雷雨提醒用的预报 · 地图上的 12 小时降雨预报（用你设定的默认模式，CC BY 4.0）· 空气质量（CAMS 模式）',en:'Forecast API · 8 models · geocoding · the forecasts behind reminders and the model thunderstorm heads-up · the 12-hour rain forecast on the map (your default model, CC BY 4.0) · air quality (CAMS model)',ms:'API ramalan · 8 model · geokod · ramalan untuk peringatan dan isyarat ribut petir model · ramalan hujan 12 jam pada peta (model lalai anda, CC BY 4.0) · kualiti udara (model CAMS)'}, u:'https://open-meteo.com/'},
   {n:'ECMWF ERA5', d:{zh:'再分析资料 · 准度核对的对照基准',en:'Reanalysis · reference for the accuracy check',ms:'Analisis semula · rujukan semakan ketepatan'}, u:'https://climate.copernicus.eu/climate-reanalysis'},
   {n:'ECMWF IFS', d:{zh:'欧洲中期天气预报中心 · 开放数据 CC-BY 4.0',en:'ECMWF open data · CC-BY 4.0',ms:'Data terbuka ECMWF · CC-BY 4.0'}, u:'https://www.ecmwf.int/'},
   {n:'NOAA GFS', d:{zh:'美国国家海洋和大气管理局',en:'US National Oceanic and Atmospheric Administration',ms:'NOAA Amerika Syarikat'}, u:'https://www.noaa.gov/'},
