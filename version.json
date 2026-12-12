@@ -1,6 +1,23 @@
 {
- "v": "3.46.1",
+ "v": "3.46.2",
  "releases": [
+  {
+   "v": "3.46.2",
+   "date": "2026-12-13",
+   "time": "05:32",
+   "zh": [
+    "地点详情页最上面不再有一条深色的横线：页面在最上面时，天空一直连到屏幕顶端，像苹果天气。往下滑之后，按钮后面才会出现深色底，让内容看得清楚。",
+    "日期那一条改成半透明，云和天空会在后面继续，不再被切成上下两段。滑到顶部贴住时，才变回深色底，让下面滑过的卡片不会挡到日期。"
+   ],
+   "en": [
+    "No more dark band across the top of the place page: at the top of the page the sky now runs right up to the top of the screen, like Apple Weather. The dark backing behind the buttons only appears once you scroll, so content stays readable.",
+    "The date strip is now see-through, so the sky and clouds carry on behind it instead of being cut in two. It turns solid only when it sticks at the top, so cards scrolling under it don’t show through the dates."
+   ],
+   "ms": [
+    "Tiada lagi jalur gelap di bahagian atas halaman tempat: di atas halaman, langit kini sampai ke bahagian atas skrin, seperti Apple Weather. Latar gelap di belakang butang hanya muncul selepas anda menatal, supaya kandungan mudah dibaca.",
+    "Jalur tarikh kini lut sinar, jadi langit dan awan bersambung di belakangnya dan tidak lagi terbelah dua. Ia menjadi pekat hanya apabila melekat di atas, supaya kad yang ditatal di bawahnya tidak kelihatan menembusi tarikh."
+   ]
+  },
   {
    "v": "3.46.1",
    "date": "2026-12-13",
@@ -121,23 +138,6 @@
    "ms": [
     "Sumber kini dinyatakan dengan jelas: imej lalu pada peta hujan berbunyi “radar, cerapan · MetMalaysia”, sejam akan datang berbunyi “radar diunjurkan oleh aplikasi”, kerana aplikasi ini yang mengunjurkannya dan ia bukan ramalan MetMalaysia, dan 12 jam akan datang menyebut model dan Open-Meteo.",
     "Nota hujan sejam akan datang kini menyebut aplikasi yang mengunjurkan dan nilai mm pada carta dianggarkan daripada warna radar. Sumber data dalam Tetapan menyebut Kini pada kad (suhu, angin, kelembapan) ialah nilai model, bukan bacaan stesen cuaca."
-   ]
-  },
-  {
-   "v": "3.44.0",
-   "date": "2026-12-12",
-   "time": "22:40",
-   "zh": [
-    "雨的动画地图「未来 12 小时」现在用你那个地点选的预报模式：地点设成 ECMWF，地图就画 ECMWF。地图上没有存过的地点时，用设置里的默认模式。",
-    "改了模式，回到地图会自动换成新的模式重画；那个模式在这一区没有资料时，改用 Best Match，标题会写明用的是哪个。"
-   ],
-   "en": [
-    "The rain map’s Next 12 hours now uses the model chosen for the place you are looking at: a place set to ECMWF draws ECMWF. With no saved place in view it uses the default model from Settings.",
-    "After you change a model, the map redraws with it when you come back; if that model has no data for the area it uses Best Match, and the title says which one is shown."
-   ],
-   "ms": [
-    "12 jam akan datang pada peta hujan kini menggunakan model yang dipilih untuk lokasi yang anda lihat: lokasi yang ditetapkan ke ECMWF melukis ECMWF. Tanpa lokasi simpanan dalam paparan, ia menggunakan model lalai dalam Tetapan.",
-    "Selepas anda menukar model, peta dilukis semula dengannya apabila anda kembali; jika model itu tiada data bagi kawasan tersebut ia menggunakan Best Match, dan tajuk menyebut yang mana ditunjukkan."
    ]
   }
  ]
