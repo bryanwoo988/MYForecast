@@ -11,8 +11,9 @@
    Besides the places (each with its own reminder ticks), these settings
    follow the account since v3.47.0, the newer change winning
    (placesync.js psMergeSettings): the place page's card layout, the
-   reminder times and rules, and the units and models compared. Whether
-   reminders are on, the language and the map style stay per phone. */
+   reminder times and rules, and the units, default model and models
+   compared. Whether reminders are on, the language and the map style stay
+   per phone. */
 
 const ACCT_CONFIG = {
   apiKey:'AIzaSyABJimuzamrz9QsIXr14rQQZtID0bwEodY',
@@ -28,6 +29,7 @@ const ACCT_PROFILE = 'cc-account-v1';   // {uid, name, email, picture}
 const ACCT_META = 'cc-sync-v1';         // {uid, syncedAt, dirty, sig}
 const ACCT_DEL = 'cc-deleted-v1';       // {placeId: ms deleted}
 const ACCT_REDIRECT = 'cc-auth-redirect';
+const ACCT_LAST = 'cc-last-sync';      // ms of the last sync that went through, shown in Settings
 const ACCT_SET = 'cc-settings-v1';      // {group:{sig, at}}: when each synced setting last changed here
 
 function acctRead(k){ try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } }
@@ -35,6 +37,7 @@ function acctWrite(k, v){ try{ if(v) localStorage.setItem(k, JSON.stringify(v));
 function acctUser(){ const u = acctRead(ACCT_PROFILE); return u && u.uid ? u : null; }
 const acctMeta = () => acctRead(ACCT_META) || {};
 const acctOnline = () => navigator.onLine !== false;
+function acctLastSync(){ try{ return +localStorage.getItem(ACCT_LAST) || 0; }catch(e){ return 0; } }
 
 /* idle | syncing | synced | offline | error | denied */
 let acctState = 'idle';
@@ -74,6 +77,7 @@ function acctOnAuth(u){
     /* signed out, here or on Google's side: the places stay on this phone */
     acctWrite(ACCT_PROFILE, null);
     acctWrite(ACCT_META, null);
+    try{ localStorage.removeItem(ACCT_LAST); }catch(e){}
     acctSetState('idle');
     acctEmit('user');
   }
@@ -131,7 +135,7 @@ function acctSetValues(){
   if(typeof S === 'undefined') return null;
   let rem = null;
   if(S.notify && typeof S.notify === 'object'){ rem = Object.assign({}, S.notify); delete rem.enabled; }
-  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare}};
+  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare, defaultModel:S.defaultModel}};
 }
 const acctSetSig = v => { try{ return JSON.stringify(v === undefined ? null : v); }catch(e){ return ''; } };
 /* This phone's side, {group:{v, at}}, with a group that changed since the
@@ -233,6 +237,7 @@ async function acctRun(){
     }else{
       acctWrite(ACCT_META, {uid, syncedAt:at, dirty:false, sig:psSig(S.locations)});
     }
+    try{ localStorage.setItem(ACCT_LAST, String(Date.now())); }catch(e){}
     acctSetState('synced');
   }catch(e){
     console.warn('Sync:', e && (e.code || e));
