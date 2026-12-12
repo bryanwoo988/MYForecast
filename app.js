@@ -16,7 +16,7 @@ const APP_VERSION = '3.34.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
-  {v:'3.34.0', date:'2026-12-10', time:'18:59',
+  {v:'3.34.0', date:'2026-12-12', time:'09:05',
    zh:['打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。', '详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。'],
    en:['Opening the app now shows each place\u2019s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today\u2019s earlier figures (with the time they were updated).', 'The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it.'],
    ms:['Apabila aplikasi dibuka, setiap kad lokasi kini terus memaparkan cuaca terakhir tanpa menunggu rangkaian; angka baharu menggantikannya sebaik tiba. Jika dibuka tanpa internet, angka awal hari ini masih dipaparkan (dengan masa ia dikemas kini).', 'Halaman butiran dimuatkan lebih cepat: peluang hujan, carta perbandingan model dan ramalan MetMalaysia kini diambil serentak dengan ramalan utama, bukan selepasnya.']},
