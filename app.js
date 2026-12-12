@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.43.2';
+const APP_VERSION = '3.44.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.43.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.44.0', date:'2026-12-12', time:'22:40',
+   zh:['雨的动画地图「未来 12 小时」现在用你那个地点选的预报模式：地点设成 ECMWF，地图就画 ECMWF。地图上没有存过的地点时，用设置里的默认模式。', '改了模式，回到地图会自动换成新的模式重画；那个模式在这一区没有资料时，改用 Best Match，标题会写明用的是哪个。'],
+   en:['The rain map’s Next 12 hours now uses the model chosen for the place you are looking at: a place set to ECMWF draws ECMWF. With no saved place in view it uses the default model from Settings.', 'After you change a model, the map redraws with it when you come back; if that model has no data for the area it uses Best Match, and the title says which one is shown.'],
+   ms:['12 jam akan datang pada peta hujan kini menggunakan model yang dipilih untuk lokasi yang anda lihat: lokasi yang ditetapkan ke ECMWF melukis ECMWF. Tanpa lokasi simpanan dalam paparan, ia menggunakan model lalai dalam Tetapan.', 'Selepas anda menukar model, peta dilukis semula dengannya apabila anda kembali; jika model itu tiada data bagi kawasan tersebut ia menggunakan Best Match, dan tajuk menyebut yang mana ditunjukkan.']},
   {v:'3.43.2', date:'2026-12-12', time:'22:35',
    zh:['按住或拖动图表、卡片时，不会再选到文字或跳出「复制」，按住地点卡片上下移动时也一样；搜索框和输入地名的地方照常可以选字。'],
    en:['Holding or dragging on a chart or a card, including holding a place card to move it up or down, no longer selects text or brings up Copy; search and place-name boxes still let you select text.'],
@@ -2096,10 +2100,28 @@ const SAT_ATTR = '<a href="https://www.jma.go.jp/bosai/map.html#contents=himawar
 /* Open-Meteo's data is CC BY 4.0; the map shows it blended between points */
 const FC_ATTR = 'Forecast © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)';
 const FC_RADAR_MM = fcRadarBandMm(OVL_RAIN);
-/* The 12-hour map uses the same model as the cards (the default model), so
-   the map and the cards no longer disagree about whether it will rain. It
-   used to be ECMWF while the cards were Best Match. */
-const fcModel = () => S.defaultModel || 'best_match';
+/* The 12-hour map uses the model of the place it is looking at: the saved
+   place in view nearest the middle of the map, with that place's own model
+   (a place set to ECMWF on its page shows ECMWF here). With no saved place in
+   view it is the app's default model. It used to be the default model only,
+   so a place switched to ECMWF still drew Best Match on the map. */
+function fcModel(){
+  let best = null, bd = Infinity;
+  if(map && map.getBounds){
+    const b = map.getBounds(), c = map.getCenter();
+    S.locations.forEach(l => {
+      if(!(l.lat <= b.getNorth() && l.lat >= b.getSouth() && l.lon <= b.getEast() && l.lon >= b.getWest())) return;
+      const d = (l.lat - c.lat) ** 2 + (l.lon - c.lng) ** 2;
+      if(d < bd){ bd = d; best = l; }
+    });
+  }
+  const id = (best && best.model) || S.defaultModel || 'best_match';
+  return MODELS.some(m => m.id === id) ? id : 'best_match';
+}
+/* true when an answer holds at least one rain value: a model with no data
+   for this area answers with nothing but nulls, which would draw as dry */
+const fcHasData = json => (Array.isArray(json) ? json : [json]).some(p =>
+  p && p.hourly && Array.isArray(p.hourly.precipitation) && p.hourly.precipitation.some(v => v !== null && v !== undefined));
 const FC_KEEP_MS = 20 * 60000;      // an area's model answer is reused this long
 
 function drawOvlButton(){
@@ -2176,7 +2198,7 @@ async function setOverlay(kind){
 /* the title line and the 1h / 12h switch, shown above the forecast bar */
 function fcHeadHtml(){
   if(OVL.kind !== 'fc') return '';
-  return `<div class="fc-head"><p class="ovl-what">${esc(OVL.fcMode === '12h' ? t('ovFcWhat')['12h'](M(fcModel()).short) : t('ovFcWhat')['1h'])}</p>
+  return `<div class="fc-head"><p class="ovl-what">${esc(OVL.fcMode === '12h' ? t('ovFcWhat')['12h'](M(OVL.fcUsed || fcModel()).short) : t('ovFcWhat')['1h'])}</p>
     <div class="fc-seg" role="group">${['1h', '12h'].map(m =>
       `<button data-fcm="${m}" class="${OVL.fcMode === m ? 'on' : ''}" aria-pressed="${OVL.fcMode === m}">${m}</button>`).join('')}</div></div>`;
 }
@@ -2252,12 +2274,19 @@ async function loadGridFrames(token){
   const v = fcViewNow();
   const grid = fcGridFor(v.lat, v.lon, v.sLat, v.sLon);
   const model = fcModel(), ckey = model + '|' + grid.key;
+  OVL.fcAsked = model;
   let hit = OVL.fcCache[ckey];
   if(!hit || Date.now() - hit.at > FC_KEEP_MS){
-    let json;
+    /* a model that refuses this request, or has no data here, falls back to
+       Best Match, and the title says which one is drawn */
+    let json = null, used = model;
     try{ json = await jget(fcGridUrl(API, grid, model), 20000); }
-    catch(e){ if(!isBadRequest(e)) throw e; json = await jget(fcGridUrl(API, grid, 'best_match'), 20000); }
-    hit = {at:Date.now(), json};
+    catch(e){ if(!isBadRequest(e)) throw e; }
+    if(model !== 'best_match' && (!json || !fcHasData(json))){
+      used = 'best_match';
+      json = await jget(fcGridUrl(API, grid, 'best_match'), 20000);
+    }
+    hit = {at:Date.now(), json, used};
     OVL.fcCache[ckey] = hit;
     /* a few areas at most: each holds 81 points × 14 hours */
     const keys = Object.keys(OVL.fcCache).sort((a, b) => OVL.fcCache[a].at - OVL.fcCache[b].at);
@@ -2271,6 +2300,7 @@ async function loadGridFrames(token){
     frames.push({ms:h.start, end:h.end, url:fcCanvasUrl(img.px, img.size, img.size), bounds:grid.bounds});
   }
   OVL.grid = grid;
+  OVL.fcUsed = hit.used || model;
   OVL.frames = frames;
 }
 
@@ -2279,7 +2309,16 @@ async function loadGridFrames(token){
 function fcOnMove(){
   if(OVL.kind !== 'fc' || OVL.fcMode !== '12h' || !OVL.grid || !map) return;
   const v = fcViewNow();
-  if(fcGridCovers(OVL.grid, v.lat, v.lon, v.sLat, v.sLon)) return;
+  if(fcGridCovers(OVL.grid, v.lat, v.lon, v.sLat, v.sLon) && fcModel() === OVL.fcAsked) return;
+  fcReloadGrid(700);
+}
+/* the model on the map is out of date (a place's or the default model was
+   changed, or the map moved to another place): redraw with the right one */
+function fcCheckModel(){
+  if(OVL.kind !== 'fc' || OVL.fcMode !== '12h' || !OVL.grid || !map) return;
+  if(fcModel() !== OVL.fcAsked) fcReloadGrid(0);
+}
+function fcReloadGrid(wait){
   clearTimeout(OVL.fcMove);
   OVL.fcMove = setTimeout(async () => {
     if(OVL.kind !== 'fc' || OVL.fcMode !== '12h') return;
@@ -2292,7 +2331,7 @@ function fcOnMove(){
       drawOvlBar();      // the hour labels may have moved on
       if(playing) ovlPlay();
     }catch(e){ /* the old area stays on screen; the next move tries again */ }
-  }, 700);
+  }, wait);
 }
 
 /* MetMalaysia's GIF, through the push worker (it does not let other sites
@@ -5439,9 +5478,9 @@ function drawModelPicker(){
          the refetch then failed (finding B3) */
       D.acc = null; D.ext = null; D.main = null; delete cache[D.loc.id];
       paintHead(); updateCard(D.loc.id); updatePin(D.loc.id);
-      loadDetail();
+      loadDetail(); fcCheckModel();
     } else {
-      S.defaultModel = id; save(); hide(); drawSettings(); resyncReminders();
+      S.defaultModel = id; save(); hide(); drawSettings(); resyncReminders(); fcCheckModel();
     }
   }));
 }
@@ -5525,7 +5564,7 @@ function drawSettings(){
     if(D.loc && $('#detail').classList.contains('on')){ D.acc = null; D.ext = null; loadDetail(); }
   }));
   body.querySelectorAll('[data-def]').forEach(b => b.addEventListener('click', () => {
-    S.defaultModel = b.dataset.def; save(); drawSettings(); resyncReminders();
+    S.defaultModel = b.dataset.def; save(); drawSettings(); resyncReminders(); fcCheckModel();
   }));
   body.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.cmp;
@@ -5867,7 +5906,7 @@ function setTab(which){
   updateSub();
   if(s && P.on) exitPlace();
   if(s) ovlPause();
-  if(!s) openMap();
+  if(!s){ openMap(); fcCheckModel(); }
 }
 $('#tab-saved').addEventListener('click', () => setTab('saved'));
 $('#tab-map').addEventListener('click', () => setTab('map'));

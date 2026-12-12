@@ -1,6 +1,23 @@
 {
- "v": "3.43.2",
+ "v": "3.44.0",
  "releases": [
+  {
+   "v": "3.44.0",
+   "date": "2026-12-12",
+   "time": "22:40",
+   "zh": [
+    "雨的动画地图「未来 12 小时」现在用你那个地点选的预报模式：地点设成 ECMWF，地图就画 ECMWF。地图上没有存过的地点时，用设置里的默认模式。",
+    "改了模式，回到地图会自动换成新的模式重画；那个模式在这一区没有资料时，改用 Best Match，标题会写明用的是哪个。"
+   ],
+   "en": [
+    "The rain map’s Next 12 hours now uses the model chosen for the place you are looking at: a place set to ECMWF draws ECMWF. With no saved place in view it uses the default model from Settings.",
+    "After you change a model, the map redraws with it when you come back; if that model has no data for the area it uses Best Match, and the title says which one is shown."
+   ],
+   "ms": [
+    "12 jam akan datang pada peta hujan kini menggunakan model yang dipilih untuk lokasi yang anda lihat: lokasi yang ditetapkan ke ECMWF melukis ECMWF. Tanpa lokasi simpanan dalam paparan, ia menggunakan model lalai dalam Tetapan.",
+    "Selepas anda menukar model, peta dilukis semula dengannya apabila anda kembali; jika model itu tiada data bagi kawasan tersebut ia menggunakan Best Match, dan tajuk menyebut yang mana ditunjukkan."
+   ]
+  },
   {
    "v": "3.43.2",
    "date": "2026-12-12",
@@ -118,26 +135,6 @@
    "ms": [
     "Apabila tiada hujan dalam sejam akan datang, kad itu kini menyebutnya dalam satu ayat dan tidak lagi melukis carta kosong.",
     "Apabila radar tidak nampak awan hujan tetapi ramalan memberi jam ini peluang yang tinggi, kad itu menyebutnya, seperti “Tetapi ramalan memberi jam ini 89% peluang hujan”, jadi ia tidak lagi nampak bercanggah dengan ramalan setiap jam di bawahnya."
-   ]
-  },
-  {
-   "v": "3.40.0",
-   "date": "2026-12-12",
-   "time": "21:55",
-   "zh": [
-    "「下一小时降雨」改成像苹果天气那样：一条平滑的蓝色雨量曲线，越高雨越大；背后三条虚线标出小雨、中雨、大雨。",
-    "标题写出整个小时，例如「14:40 开始小雨，14:50 转大雨」或「现在小雨，14:20 停」。",
-    "时间轴每 10 分钟一个刻度，并标出「现在」。资料来源的说明收进右上角的 ⓘ 按钮，图不再被挤小。"
-   ],
-   "en": [
-    "The next-hour rain chart now looks like Apple Weather’s: one smooth blue curve, higher for heavier rain, with dashed lines for light, moderate and heavy rain behind it.",
-    "The title says the whole hour, such as “Light rain from 14:40, heavy rain from 14:50” or “Light rain now, stopping around 14:20”.",
-    "The time axis has a mark every 10 minutes and shows Now. The note on the data source moved behind the ⓘ button at top right, so the chart has more room."
-   ],
-   "ms": [
-    "Carta hujan sejam akan datang kini seperti Apple Weather: satu lengkung biru yang licin, lebih tinggi bermakna hujan lebih lebat, dengan garis putus-putus untuk hujan ringan, sederhana dan lebat di belakangnya.",
-    "Tajuknya menyebut sepanjang jam, seperti “Hujan ringan dari 14:40, menjadi hujan lebat pada 14:50” atau “Hujan ringan sekarang, berhenti kira-kira 14:20”.",
-    "Paksi masa ada tanda setiap 10 minit dan menunjukkan Kini. Nota sumber data dipindahkan ke butang ⓘ di kanan atas, jadi carta lebih luas."
    ]
   }
  ]
