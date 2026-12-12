@@ -1,6 +1,6 @@
 {
-  "name": "天气预测 · Predict Weather · Ramalan Cuaca",
-  "short_name": "天气预测",
+  "name": "MYForecast",
+  "short_name": "MYForecast",
   "description": "Compare ECMWF, GFS, ICON, GEM, ARPEGE, JMA and UKMO forecasts side by side for any field or plantation block.",
   "start_url": "./index.html",
   "scope": "./",

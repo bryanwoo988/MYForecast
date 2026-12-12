@@ -28,7 +28,7 @@ function inboxEntry(d, nowMs, rand){
   return {
     id:String(nowMs) + '-' + String(rand === undefined ? Math.random() : rand).slice(2, 8),
     at:nowMs,
-    title:str(d.title, 200) || 'CompareCast',
+    title:str(d.title, 200) || 'MYForecast',
     body:str(d.body, 2000),
     loc:str(d.loc, 64),
     detail:Array.isArray(d.detail) ? d.detail.slice(0, 60) : null,

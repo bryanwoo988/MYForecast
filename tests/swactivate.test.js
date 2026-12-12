@@ -12,7 +12,7 @@ function worker(names){
   const store = new Set(names), handlers = {};
   const self = {
     addEventListener: (t, h) => { handlers[t] = h; },
-    location: new URL('https://bryanwoo988.github.io/CompareCast/sw.js'),
+    location: new URL('https://bryanwoo988.github.io/MYForecast/sw.js'),
     clients: {claim: async () => {}},
     skipWaiting: () => {},
   };

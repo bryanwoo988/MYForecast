@@ -1,4 +1,5 @@
-/* CompareCast push worker.
+/* MYForecast push worker. The Cloudflare Worker keeps its old name,
+   "comparecast-push", so phones that already subscribed keep working.
 
    Two jobs: hold each device's subscription and reminder settings, and every
    quarter hour send the reminders that have come due (cron.js). Request bodies

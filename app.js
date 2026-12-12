@@ -1,5 +1,5 @@
 /* =====================================================================
-   天气预测 · Predict Weather · Ramalan Cuaca
+   MYForecast (repository renamed from CompareCast in v3.49.0)
    Data: Open-Meteo forecast, geocoding and ERA5 archive APIs (CORS-enabled)
    ===================================================================== */
 'use strict';
@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.48.0';
+const APP_VERSION = '3.49.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.48.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.49.0', date:'2026-12-13', time:'06:36',
+   zh:['App 改名叫 MYForecast。标题、主屏幕名字、通知、分享和设置里的版本卡片都换成新名字。', '网址也换成 bryanwoo988.github.io/MYForecast/，设置最下面的二维码和分享链接都是新网址。', '主屏幕上的旧图标请删掉，用新网址重新加到主屏幕。新图标要重新允许通知，然后登录 Google，你的地点和设定会自动回来。'],
+   en:['The app is now called MYForecast. The title, home screen name, notifications, sharing and the version card in Settings all use the new name.', 'The address is now bryanwoo988.github.io/MYForecast/, and the QR code and share link at the bottom of Settings point to it.', 'Remove the old home screen icon and add the new address to your home screen. In the new icon, allow notifications again and sign in with Google, and your places and settings come back by themselves.'],
+   ms:['Aplikasi ini kini bernama MYForecast. Tajuk, nama di skrin utama, pemberitahuan, perkongsian dan kad versi dalam Tetapan semuanya menggunakan nama baharu.', 'Alamatnya kini bryanwoo988.github.io/MYForecast/, dan kod QR serta pautan kongsi di bahagian bawah Tetapan menghala ke situ.', 'Buang ikon lama di skrin utama dan tambah alamat baharu ke skrin utama. Dalam ikon baharu, benarkan pemberitahuan semula dan log masuk dengan Google, dan tempat serta tetapan anda kembali dengan sendirinya.']},
   {v:'3.48.0', date:'2026-12-13', time:'06:27',
    zh:['设置页重新整理，学 Bible app：每一区的标题放在卡片上面，顺序是 账户、版本、提醒和排版、天气模式、单位、语言、关于、分享。常用的提醒和排版放到前面，两个模式设定合成一张卡。没有拿掉任何设定。', '设置最上面的账户改成和 Bible app 一样：头像、名字和电邮旁边显示“已同步”；“立即同步”下面写着上次同步的日期和时间，以及同步哪些东西；登出前会先问你一次。', '版本也改成一张卡片：CompareCast 的图标、版本号、发布的日期和时间，右边显示“已是最新”或“更新”。点一下会马上检查有没有新版本。下面的“更新内容”可以看每一版改了什么。', '设置最下面加了“分享这个 App”：二维码、网址和“分享 App 链接”按钮，别人用手机相机扫一下就能打开。', '你选的默认模型现在也会跟着帐号同步。'],
    en:['Settings is reorganised like the Bible app: each section\u2019s title sits above its card, in this order: account, version, reminders and layout, weather models, units, language, about, share. Reminders and layout, the ones changed most, come first, and the two model settings share one card. No setting was removed.', 'The account at the top of Settings now looks like the Bible app\u2019s: your picture, name and email with \u201cSynced\u201d beside them; under \u201cSync now\u201d, the date and time of the last sync and what syncs; and signing out asks you first.', 'The version is now a card too: the CompareCast icon, the version number, the date and time it was published, and \u201cUp to date\u201d or \u201cUpdate\u201d on the right. Tap it to check for a new version straight away. \u201cWhat\u2019s new\u201d below it shows what changed in each version.', 'Settings now ends with \u201cShare this app\u201d: a QR code, the address and a \u201cShare the app link\u201d button, so others can open it by scanning with a phone camera.', 'The default model you choose now syncs with your account too.'],
@@ -590,7 +594,7 @@ const M = id => MODELS.find(m => m.id === id) || MODELS[0];
 /* ---------- 2. Language ---------- */
 const T = {
 zh:{
-  app:'天气预测', subSaved:'我的地点', subMap:'天气地图', tabSaved:'地点', tabMap:'地图',
+  app:'MYForecast', subSaved:'我的地点', subMap:'天气地图', tabSaved:'地点', tabMap:'地图',
   addLoc:'添加地点', done:'完成', settings:'设置', info:'使用说明', loading:'读取中…',
   empty:'还没有地点。<br>加一个园区或田块，开始比对各家预报。',
   mGps:'当前位置', mSearch:'搜索城市', mManual:'经纬度',
@@ -672,7 +676,7 @@ zh:{
   ntNoLoc:'还没有地点。先加一个，才能设定要提醒哪一块。',
   ntNoWin:'四个时段都关闭了。上面至少打开一个，才有东西可以勾。',
   ntPermOn:'已允许通知', ntPermAsk:'允许通知', ntPermDenied:'通知被系统拒绝了。要改的话，去手机设置里找到这个网站或应用，重新允许。',
-  ntTest:'发一条测试通知', ntTestTitle:'天气预测', ntTestBody:'通知通路正常。定时提醒会按你的设定由服务器送出。',
+  ntTest:'发一条测试通知', ntTestTitle:'MYForecast', ntTestBody:'通知通路正常。定时提醒会按你的设定由服务器送出。',
   ntTestFail:'这个浏览器发不出通知。',
   ntSynced:'已登记，提醒会按上面的设定送达。',
   ntSyncing:'正在登记…', ntSyncFail:'登记失败，稍后会自动重试。检查一下网络。',
@@ -746,7 +750,7 @@ zh:{
   langSection:'语言', aboutEntry:'使用说明与关于', yesterday:'昨天'
 },
 en:{
-  app:'Predict Weather', subSaved:'My Locations', subMap:'Weather Map', tabSaved:'Saved', tabMap:'Map',
+  app:'MYForecast', subSaved:'My Locations', subMap:'Weather Map', tabSaved:'Saved', tabMap:'Map',
   addLoc:'Add Location', done:'Done', settings:'Settings', info:'How it works', loading:'Loading…',
   empty:'No locations yet.<br>Add a field or estate to start comparing forecasts.',
   mGps:'Current', mSearch:'Search city', mManual:'Coordinates',
@@ -828,7 +832,7 @@ en:{
   ntNoLoc:'No locations yet. Add one first, then choose which ones to be reminded about.',
   ntNoWin:'All four windows are off. Turn at least one on above and it will appear here.',
   ntPermOn:'Notifications allowed', ntPermAsk:'Allow notifications', ntPermDenied:'Notifications are blocked by the system. To change it, find this site or app in your phone settings and allow them again.',
-  ntTest:'Send a test notification', ntTestTitle:'Predict Weather', ntTestBody:'The notification path works. Scheduled reminders are sent by the server on the times you set.',
+  ntTest:'Send a test notification', ntTestTitle:'MYForecast', ntTestBody:'The notification path works. Scheduled reminders are sent by the server on the times you set.',
   ntTestFail:'This browser cannot show notifications.',
   ntSynced:'Registered — reminders will arrive as configured above.',
   ntSyncing:'Registering…', ntSyncFail:'Registration failed; it will retry. Check your connection.',
@@ -902,7 +906,7 @@ en:{
   langSection:'Language', aboutEntry:'Help & about', yesterday:'Yesterday'
 },
 ms:{
-  app:'Ramalan Cuaca', subSaved:'Lokasi Saya', subMap:'Peta Cuaca', tabSaved:'Lokasi', tabMap:'Peta',
+  app:'MYForecast', subSaved:'Lokasi Saya', subMap:'Peta Cuaca', tabSaved:'Lokasi', tabMap:'Peta',
   addLoc:'Tambah Lokasi', done:'Selesai', settings:'Tetapan', info:'Panduan', loading:'Memuatkan…',
   empty:'Belum ada lokasi.<br>Tambah ladang atau petak untuk mula banding ramalan.',
   mGps:'Lokasi semasa', mSearch:'Cari bandar', mManual:'Koordinat',
@@ -984,7 +988,7 @@ ms:{
   ntNoLoc:'Belum ada lokasi. Tambah satu dahulu, kemudian pilih yang mana hendak diperingatkan.',
   ntNoWin:'Keempat-empat tempoh dimatikan. Hidupkan sekurang-kurangnya satu di atas.',
   ntPermOn:'Pemberitahuan dibenarkan', ntPermAsk:'Benarkan pemberitahuan', ntPermDenied:'Pemberitahuan disekat oleh sistem. Cari tapak atau aplikasi ini dalam tetapan telefon dan benarkan semula.',
-  ntTest:'Hantar pemberitahuan ujian', ntTestTitle:'Ramalan Cuaca', ntTestBody:'Laluan pemberitahuan berfungsi. Peringatan berjadual dihantar oleh pelayan pada masa yang anda tetapkan.',
+  ntTest:'Hantar pemberitahuan ujian', ntTestTitle:'MYForecast', ntTestBody:'Laluan pemberitahuan berfungsi. Peringatan berjadual dihantar oleh pelayan pada masa yang anda tetapkan.',
   ntTestFail:'Pelayar ini tidak boleh memaparkan pemberitahuan.',
   ntSynced:'Didaftarkan — peringatan akan sampai mengikut tetapan di atas.',
   ntSyncing:'Mendaftar…', ntSyncFail:'Pendaftaran gagal; ia akan cuba lagi. Semak sambungan anda.',
@@ -1966,7 +1970,7 @@ function verCard(){
     : verChecking ? `<span class="v-chk">${t('updChecking')}</span>`
     : `<span class="v-ok">\u2713 ${t('updLatest')}</span>`;
   return `<button class="verc" id="verc"><img src="icon-192.png" alt="">
-    <span class="v-t"><b>CompareCast v${esc(APP_VERSION)}</b><small>${esc(t('published')((r.date || '') + (r.time ? ' ' + r.time : '')))}</small></span>${pill}</button>`;
+    <span class="v-t"><b>MYForecast v${esc(APP_VERSION)}</b><small>${esc(t('published')((r.date || '') + (r.time ? ' ' + r.time : '')))}</small></span>${pill}</button>`;
 }
 function paintVer(){ const el = $('#verc'); if(el) el.outerHTML = verCard(); }
 async function verCheckNow(){
@@ -6388,7 +6392,7 @@ function drawInfo(){
 
 /* Where the app lives. qr.svg encodes exactly this address — regenerate it
    (README) if the address ever changes. */
-const APP_URL = 'https://bryanwoo988.github.io/CompareCast/';
+const APP_URL = 'https://bryanwoo988.github.io/MYForecast/';
 /* for someone who is not standing next to you: the phone's own share sheet,
    or the link copied where there is none */
 async function shareApp(){
@@ -6456,7 +6460,7 @@ $('#btn-inbox').addEventListener('click', openInbox);
 function applyLang(){
   document.documentElement.lang = S.lang;
   $('#app-name').textContent = t('app');
-  document.title = `${t('app')} · Predict Weather`;
+  document.title = t('app');
   $('#app-sub').textContent = $('#pane-saved').classList.contains('on') ? t('subSaved') : t('subMap');
   $$('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
   $('#q').placeholder = t('searchPh');

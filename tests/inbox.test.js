@@ -18,7 +18,7 @@ test('一条推送变成一笔记录：只留 App 会显示的栏位，标成未
   const e = inboxEntry({title:'🌊 River at Warning level · Setia Alam', body:'Sg. Binjai …', loc:'s', tag:'x', junk:{a:1}}, NOW, 0.123456789);
   assert.deepStrictEqual(e, {id:NOW + '-123456', at:NOW, title:'🌊 River at Warning level · Setia Alam', body:'Sg. Binjai …',
                              loc:'s', detail:null, more:0, read:false});
-  assert.strictEqual(inboxEntry(null, NOW, 0.5).title, 'CompareCast', '坏掉的推送也要有标题');
+  assert.strictEqual(inboxEntry(null, NOW, 0.5).title, 'MYForecast', '坏掉的推送也要有标题');
 });
 
 test('未读数', () => {
@@ -34,7 +34,7 @@ test('Service Worker：收到推送时同时显示和存档，并通知打开着
   const handlers = {}, shown = [], filed = [], told = [];
   const self = {
     addEventListener:(t, h) => { handlers[t] = h; },
-    location:new URL('https://bryanwoo988.github.io/CompareCast/sw.js'),
+    location:new URL('https://bryanwoo988.github.io/MYForecast/sw.js'),
     registration:{showNotification:async (title, opts) => { shown.push({title, opts}); }},
     clients:{matchAll:async () => [{postMessage:m => told.push(m)}]}
   };

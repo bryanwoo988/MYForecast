@@ -1,4 +1,4 @@
-# 天气预测 · Predict Weather · Ramalan Cuaca
+# MYForecast
 
 多模式天气对比 PWA。同一个位置，把 ECMWF、GFS、ICON、GEM、ARPEGE、JMA、UKMO 的预报画在一张图上比较，并按地块发定时提醒。
 
@@ -106,7 +106,7 @@ node --test tests/*.test.js
 | 雷达提醒 | `api.met.gov.my/static/images/radar-latest.gif` | MetMalaysia 12 雷达拼图，每 10 分钟一帧，服务器每 5 分钟检查一次 |
 | 地图雷达图层 | 经推送服务器 `/radar` 转送 `api.met.gov.my/static/images/radar-latest.gif` | MetMalaysia 不允许其他网站直接读取，所以由服务器原样转送（Cloudflare 缓存 2 分钟）；手机解码，只留下雨区 |
 | 地图卫星图层 | `www.jma.go.jp/bosai/himawari/data/satimg/...` | 日本气象厅 Himawari-9 图块，手机直接读取；JMA 网站内容按「公共数据利用规约 1.0」开放，注明「出典：気象庁ホームページ」 |
-| 新版本通知 | `bryanwoo988.github.io/CompareCast/version.json` | 由 `tools/version-json.js` 从 `app.js` 的更新说明生成，服务器每 15 分钟读一次 |
+| 新版本通知 | `bryanwoo988.github.io/MYForecast/version.json` | 由 `tools/version-json.js` 从 `app.js` 的更新说明生成，服务器每 15 分钟读一次 |
 | 河水提醒 | `publicinfobanjir.water.gov.my/.../latestreadingstrendabc.json` | JPS 全国水位站（JPS 地图本身用的数据），服务器每 15 分钟读一次 |
 | 雷暴提醒：地块所在的区 | `nominatim.openstreetmap.org/reverse` | 由 App 查，每块地一次，用马来文（跟 MetMalaysia 的拼法一致） |
 

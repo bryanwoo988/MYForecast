@@ -68,7 +68,7 @@ test('关掉新版本通知、读不到 version.json、或推送失败：都不�
 /* the real sw.js: tapping a new-version notice opens the app, nothing else */
 test('Service Worker：点「新版本」通知只打开 App，不弹出通知详情', async () => {
   const handlers = {}, opened = [];
-  const self = {addEventListener:(t, h) => { handlers[t] = h; }, location:new URL('https://bryanwoo988.github.io/CompareCast/sw.js'),
+  const self = {addEventListener:(t, h) => { handlers[t] = h; }, location:new URL('https://bryanwoo988.github.io/MYForecast/sw.js'),
     clients:{matchAll:async () => [], openWindow:async u => { opened.push(u); }}};
   const ctx = {self, caches:{open:async () => ({put:async () => { opened.push('parked a notice'); }})}, URL, console, importScripts:() => {}};
   vm.createContext(ctx);

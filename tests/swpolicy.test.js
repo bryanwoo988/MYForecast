@@ -46,11 +46,11 @@ test('本地开发的 origin 同样算自己的文件', () => {
    would add another copy of every file, and an offline start could only find
    the copy for exactly its own revision. */
 test('脚本的修订标记不进缓存键', () => {
-  assert.strictEqual(cacheKey('https://a.github.io/CompareCast/app.js?r=09%2F30%2F2026'), 'https://a.github.io/CompareCast/app.js');
+  assert.strictEqual(cacheKey('https://a.github.io/MYForecast/app.js?r=09%2F30%2F2026'), 'https://a.github.io/MYForecast/app.js');
 });
 test('页面的查询参数也不进缓存键', () => {
-  assert.strictEqual(cacheKey('https://a.github.io/CompareCast/index.html?loc=kl'), 'https://a.github.io/CompareCast/index.html');
+  assert.strictEqual(cacheKey('https://a.github.io/MYForecast/index.html?loc=kl'), 'https://a.github.io/MYForecast/index.html');
 });
 test('没有查询参数的原样', () => {
-  assert.strictEqual(cacheKey('https://a.github.io/CompareCast/sw.js'), 'https://a.github.io/CompareCast/sw.js');
+  assert.strictEqual(cacheKey('https://a.github.io/MYForecast/sw.js'), 'https://a.github.io/MYForecast/sw.js');
 });

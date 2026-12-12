@@ -7,7 +7,7 @@
 <meta name="description" content="Compare ECMWF, GFS, ICON, GEM, ARPEGE, JMA and UKMO forecasts side by side for any field or plantation block.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="天气预测">
+<meta name="apple-mobile-web-app-title" content="MYForecast">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- iPhone launch images: the same navy and centred icon as the in-page splash,
@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/apple-splash-640x1136.png">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
-<title>天气预测 · Predict Weather · Ramalan Cuaca</title>
+<title>MYForecast</title>
 <style>
 :root{
   --bg-top:#0e1430; --bg-bot:#232f66; --header:#141b3d; --ink:14,22,52; --card:22,34,66;
@@ -994,13 +994,13 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
 <body>
 <div id="splash" aria-hidden="true">
   <img src="icon-512.png" alt="">
-  <div class="sp-name" id="sp-name">天气预测</div>
+  <div class="sp-name" id="sp-name">MYForecast</div>
 </div>
 <script>
 /* before anything else paints: the splash speaks the language already chosen
    (or the phone's, on a first launch) */
 (function(){
-  var N = {zh:'天气预测', en:'Predict Weather', ms:'Ramalan Cuaca'}, lang = '';
+  var N = {zh:'MYForecast', en:'MYForecast', ms:'MYForecast'}, lang = '';
   try{ lang = (JSON.parse(localStorage.getItem('predictweather:v2') || '{}') || {}).lang || ''; }catch(e){}
   if(!N[lang]){ var p = String(navigator.language || '').toLowerCase(); lang = p.indexOf('zh') === 0 ? 'zh' : p.indexOf('ms') === 0 ? 'ms' : p.indexOf('en') === 0 ? 'en' : 'zh'; }
   document.getElementById('sp-name').textContent = N[lang];
@@ -1010,7 +1010,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
 <header class="hdr">
   <div class="hdr-row">
     <img class="mark" src="icon-192.png" alt="" aria-hidden="true">
-    <div class="brand"><h1 id="app-name">天气预测</h1><p id="app-sub">我的地点</p></div>
+    <div class="brand"><h1 id="app-name">MYForecast</h1><p id="app-sub">我的地点</p></div>
   </div>
 </header>
 

@@ -10,7 +10,7 @@ async function push(payload){
   const handlers = {}, shown = [];
   const self = {
     addEventListener: (t, h) => { handlers[t] = h; },
-    location: new URL('https://bryanwoo988.github.io/CompareCast/sw.js'),
+    location: new URL('https://bryanwoo988.github.io/MYForecast/sw.js'),
     clients: {claim: async () => {}, matchAll: async () => []},
     skipWaiting: () => {},
     registration: {showNotification: async (title, opts) => { shown.push({title, opts}); }}
