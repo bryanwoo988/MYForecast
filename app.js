@@ -17,9 +17,9 @@ const APP_VERSION = '3.35.0';
    telling the user what it did. */
 const RELEASES = [
   {v:'3.35.0', date:'2026-12-12', time:'11:30',
-   zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上才提醒；原本默认的「降雨机率 ≥60%」改为关闭（自己改过的设定不变），只有毛毛雨就不会吵你。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
-   en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier; the old default \u201cRain chance \u2265 60%\u201d is now off (settings you changed yourself stay as they are), so drizzle alone no longer sends a reminder.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
-   ms:['Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.', 'Syarat baharu \u201cTahap hujan\u201d, aktif secara lalai pada hujan sederhana atau lebih lebat; syarat lalai lama \u201cPeluang hujan \u2265 60%\u201d kini dimatikan (tetapan yang anda ubah sendiri kekal), jadi gerimis sahaja tidak lagi menghantar peringatan.', 'Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan \u201chujan ringan\u201d, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam.']},
+   zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
+   en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier. \u201cRain chance\u201d stays as it was; switch it off if you want no reminder for a mere drizzle.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
+   ms:['Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.', 'Syarat baharu \u201cTahap hujan\u201d, aktif secara lalai pada hujan sederhana atau lebih lebat. \u201cPeluang hujan\u201d kekal seperti dahulu; matikannya jika anda tidak mahu peringatan untuk gerimis sahaja.', 'Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan \u201chujan ringan\u201d, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam.']},
   {v:'3.34.0', date:'2026-12-12', time:'09:05',
    zh:['打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。', '详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。'],
    en:['Opening the app now shows each place\u2019s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today\u2019s earlier figures (with the time they were updated).', 'The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it.'],
@@ -519,7 +519,7 @@ zh:{
   lyReset:'恢复默认排版', lyHidden:'已隐藏', lyAllHidden:'中间的区块全部藏起来了，详情页只剩顶部和底部。',
   lyOn:'显示', lyOff:'隐藏',
   lyDefault:'默认', lyCustom:'已自定义', lyHiddenN:n => `已自定义 · 藏了 ${n} 项`,
-  srcRain:'雨量柱来自所选模式；降雨机率来自 Best Match，因为只有它每个地点都有这一项。',
+  srcRain:'雨量柱来自所选模式；降雨机率来自 Best Match，因为只有它每个地点都有这一项。雨势按美国气象学会（AMS）标准：每小时不到 0.5 mm 是毛毛雨，到 2.5 mm 是小雨，2.6 到 7.6 mm 是中雨，超过 7.6 mm 是大雨。',
   cWind:'风', cPress:'气压', cSun:'日出日落', cUV:'紫外线', cHumid:'湿度', cVis:'能见度', cRain:'降雨',
   dewPoint:(v)=>`露点 ${v}`, visClear:'视野通透', visOk:'一般', visPoor:'有雾或霾',
   uvLow:'低', uvMid:'中等', uvHigh:'高', uvVeryHigh:'很高', uvExtreme:'极高',
@@ -657,7 +657,7 @@ en:{
   lyReset:'Restore the default order', lyHidden:'Hidden', lyAllHidden:'Every middle section is hidden; the detail page is just the header and the footer.',
   lyOn:'Shown', lyOff:'Hidden',
   lyDefault:'Default', lyCustom:'Customised', lyHiddenN:n => `Customised · ${n} hidden`,
-  srcRain:'The bars are the selected model\u2019s amounts; the percentages come from Best Match, the one source that always has them.',
+  srcRain:'The bars are the selected model\u2019s amounts; the percentages come from Best Match, the one source that always has them. Rain levels follow the American Meteorological Society (AMS): under 0.5 mm an hour is drizzle, up to 2.5 mm light rain, 2.6 to 7.6 mm moderate, above 7.6 mm heavy.',
   cWind:'Wind', cPress:'Pressure', cSun:'Sun', cUV:'UV index', cHumid:'Humidity', cVis:'Visibility', cRain:'Rain',
   dewPoint:(v)=>`Dew point ${v}`, visClear:'Clear view', visOk:'Moderate', visPoor:'Haze or fog',
   uvLow:'Low', uvMid:'Moderate', uvHigh:'High', uvVeryHigh:'Very high', uvExtreme:'Extreme',
@@ -795,7 +795,7 @@ ms:{
   lyReset:'Pulihkan susunan asal', lyHidden:'Disembunyikan', lyAllHidden:'Semua bahagian tengah disembunyikan; halaman butiran tinggal bahagian atas dan bawah.',
   lyOn:'Ditunjuk', lyOff:'Disembunyi',
   lyDefault:'Asal', lyCustom:'Diubah suai', lyHiddenN:n => `Diubah suai · ${n} disembunyikan`,
-  srcRain:'Bar ialah jumlah hujan model yang dipilih; peratusan datang dari Best Match, satu-satunya sumber yang sentiasa ada.',
+  srcRain:'Bar ialah jumlah hujan model yang dipilih; peratusan datang dari Best Match, satu-satunya sumber yang sentiasa ada. Tahap hujan mengikut American Meteorological Society (AMS): kurang 0.5 mm sejam ialah gerimis, sehingga 2.5 mm hujan ringan, 2.6 hingga 7.6 mm sederhana, melebihi 7.6 mm lebat.',
   cWind:'Angin', cPress:'Tekanan', cSun:'Matahari', cUV:'Indeks UV', cHumid:'Kelembapan', cVis:'Penglihatan', cRain:'Hujan',
   dewPoint:(v)=>`Takat embun ${v}`, visClear:'Pandangan jelas', visOk:'Sederhana', visPoor:'Jerebu atau kabus',
   uvLow:'Rendah', uvMid:'Sederhana', uvHigh:'Tinggi', uvVeryHigh:'Sangat tinggi', uvExtreme:'Ekstrem',
@@ -1007,7 +1007,7 @@ const NOTIFY_DEFAULTS = {
        (notifylogic.js rainLevelOf). Moderate and up by default: a chance of
        rain said nothing about whether it was a drizzle or a downpour. */
     rainLevel:{on:true, v:3},
-    rainProb:{on:false, v:60},
+    rainProb:{on:true,  v:60},
     rainSum: {on:false, v:5},
     tMax:    {on:false, v:35},
     tMin:    {on:false, v:22},
@@ -1047,12 +1047,10 @@ function normalizeNotify(){
   });
 
   const r = (N.rules && typeof N.rules === 'object') ? N.rules : {};
-  /* settings saved before 3.35.0 have no rain level. They get it switched
-     on, and the old default "chance ≥ 60%" off — only if it is still that
-     untouched default, so a limit someone chose themselves is kept. Left on,
-     it would go on sending a reminder for every drizzle. */
-  if(!r.rainLevel && r.rainProb && r.rainProb.on === true && +r.rainProb.v === 60)
-    r.rainProb = {on:false, v:60};
+  /* The chance rule is left as it is. A push server older than 3.35.0
+     drops the rain level it does not know, so switching the chance off here
+     would have left such a server with no rain rule at all. Someone who
+     wants no reminder for a mere drizzle switches the chance off themselves. */
   N.rules = {};
   NOTIFY_RULES.forEach(k => {
     const def = NOTIFY_DEFAULTS.rules[k], got = r[k] || {};

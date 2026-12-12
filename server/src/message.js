@@ -87,7 +87,14 @@ function partsFor(d, win, stats, hits, rules, u){
   if(stats === NO_DATA) return d.noData;
   const parts = [];
   if(win.mode === 'threshold'){
-    (hits || []).forEach(k => {
+    /* a reminder set off by the chance or the amount still says what kind
+       of rain it is: "90%" alone left drizzle and downpour looking alike */
+    const h = hits || [];
+    if(!h.includes('rainLevel') && (h.includes('rainProb') || h.includes('rainSum'))){
+      const lv = levelText(d, stats);
+      if(lv !== null) parts.push(lv);
+    }
+    h.forEach(k => {
       if(k === 'rainLevel'){
         const line = rainLine(d, stats, u);
         if(line !== null) parts.push(line);

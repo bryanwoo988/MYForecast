@@ -7,17 +7,17 @@
    "time": "11:30",
    "zh": [
     "降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。",
-    "提醒条件新增「雨势」，默认中雨或以上才提醒；原本默认的「降雨机率 ≥60%」改为关闭（自己改过的设定不变），只有毛毛雨就不会吵你。",
+    "提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。",
     "每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。"
    ],
    "en": [
     "Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society’s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.",
-    "New “Rain level” condition, on by default at moderate rain or heavier; the old default “Rain chance ≥ 60%” is now off (settings you changed yourself stay as they are), so drizzle alone no longer sends a reminder.",
+    "New “Rain level” condition, on by default at moderate rain or heavier. “Rain chance” stays as it was; switch it off if you want no reminder for a mere drizzle.",
     "Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows “light rain”, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour."
    ],
    "ms": [
     "Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.",
-    "Syarat baharu “Tahap hujan”, aktif secara lalai pada hujan sederhana atau lebih lebat; syarat lalai lama “Peluang hujan ≥ 60%” kini dimatikan (tetapan yang anda ubah sendiri kekal), jadi gerimis sahaja tidak lagi menghantar peringatan.",
+    "Syarat baharu “Tahap hujan”, aktif secara lalai pada hujan sederhana atau lebih lebat. “Peluang hujan” kekal seperti dahulu; matikannya jika anda tidak mahu peringatan untuk gerimis sahaja.",
     "Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan “hujan ringan”, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam."
    ]
   },

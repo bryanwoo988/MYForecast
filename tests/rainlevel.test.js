@@ -102,3 +102,9 @@ test('雷雨和非雨代码不变；没有雨量时照原样', () => {
   assert.deepStrictEqual(shownCodes([61, 61, 95], [0, 3, 0]), [2, 63, 95]);
   assert.deepStrictEqual(shownCodes([61], null), [61]);
 });
+
+test('机率触发的提醒也先讲雨势', () => {
+  const s = Object.assign({}, MOD, {rainLevel:1, rainMax:0.3});
+  const b = messageFor('zh', TH, s, ['rainProb'], {rainProb:{on:true, v:60}}, METRIC, 'A').body;
+  assert.strictEqual(b, '下午 · 毛毛雨 · 降雨机率 90% (≥60%)');
+});
