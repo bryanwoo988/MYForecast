@@ -60,3 +60,41 @@ test('没有时间戳：当作要刷新、而且是旧的', () => {
   assert.strictEqual(f.refresh, true);
   assert.strictEqual(f.stale, true);
 });
+
+/* ---- cards kept between launches ----
+   A launch used to draw a page of grey placeholders and wait on the network
+   for every card; offline it showed "no connection" on all of them. */
+const {cardSnapshot, usableSnapshots, CARD_DAYS} = require('../reqlogic.js');
+const T0 = Date.UTC(2026, 11, 10, 4, 0);   // 12:00 in Malaysia
+const reply = () => ({
+  current:{temperature_2m:29, weather_code:2}, _at:T0 - 60e3, _model:'best_match', timezone:'Asia/Kuala_Lumpur',
+  hourly:{time:new Array(240).fill('x'), temperature_2m:new Array(240).fill(1)},
+  daily:{time:['a','b','c','d'], precipitation_sum:[1,2,3,4], temperature_2m_max:[30,31,32,33]}
+});
+test('快照只留卡片要的部分：现况和前两天，不留逐时数据', () => {
+  const s = cardSnapshot(reply(), 'best_match|celsius|kmh|mm');
+  assert.strictEqual(s.hourly, undefined);
+  assert.deepStrictEqual(s.daily.precipitation_sum, [1, 2].slice(0, CARD_DAYS));
+  assert.strictEqual(s.current.temperature_2m, 29);
+  assert.strictEqual(s._model, 'best_match');
+  assert.strictEqual(s._sig, 'best_match|celsius|kmh|mm');
+  assert.strictEqual(s.timezone, 'Asia/Kuala_Lumpur');
+});
+test('没有现况或没有时间戳的回复不存', () => {
+  assert.strictEqual(cardSnapshot(null, 's'), null);
+  assert.strictEqual(cardSnapshot({daily:{}}, 's'), null);
+  const r = reply(); delete r._at;
+  assert.strictEqual(cardSnapshot(r, 's'), null);
+});
+test('只用模式和单位都对、今天抓的、地点还在的快照', () => {
+  const sig = 'best_match|celsius|kmh|mm';
+  const ok = cardSnapshot(reply(), sig);
+  const old = Object.assign({}, ok, {_at:T0 - 24 * 3600e3});
+  const saved = {a:ok, b:Object.assign({}, ok, {_sig:'best_match|fahrenheit|kmh|mm'}), c:old, gone:ok, d:{_sig:sig}};
+  const sigFor = id => id === 'gone' ? '' : sig;
+  assert.deepStrictEqual(Object.keys(usableSnapshots(saved, sigFor, T0, 480)), ['a']);
+});
+test('存储里的垃圾不会出错', () => {
+  for(const bad of [null, 'x', 42, [], {a:null}, {a:'x'}, {a:{current:5}}])
+    assert.deepStrictEqual(usableSnapshots(bad, () => 's', T0, 480), {});
+});

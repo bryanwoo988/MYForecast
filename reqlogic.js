@@ -44,4 +44,48 @@ function freshness(at, now, offsetMin){
   };
 }
 
-if(typeof module !== 'undefined') module.exports = {makeLatest, freshness, REFRESH_MIN, STALE_H};
+/* What a plot card needs from a forecast reply, kept on the phone so the next
+   launch draws every card at once instead of a page of grey placeholders
+   waiting on the network — and an offline launch shows the last figures,
+   greyed with their age, instead of "no connection" on every card.
+
+   Only the card's part is kept: the current conditions and the first two
+   days. A detail-page reply holds ten days of hourly data and would fill the
+   storage for nothing. `sig` is the model and units the reply was asked in;
+   one asked in other units is never drawn. */
+const CARD_DAYS = 2;
+function cardSnapshot(d, sig){
+  if(!d || typeof d !== 'object' || !d.current || typeof d.current !== 'object') return null;
+  if(typeof d._at !== 'number' || !isFinite(d._at)) return null;
+  const out = {current:d.current, _at:d._at, _sig:sig};
+  if(d._model) out._model = d._model;
+  if(typeof d.timezone === 'string') out.timezone = d.timezone;
+  if(typeof d.utc_offset_seconds === 'number') out.utc_offset_seconds = d.utc_offset_seconds;
+  if(d.daily && typeof d.daily === 'object'){
+    out.daily = {};
+    for(const k of Object.keys(d.daily)){
+      const v = d.daily[k];
+      out.daily[k] = Array.isArray(v) ? v.slice(0, CARD_DAYS) : v;
+    }
+  }
+  return out;
+}
+/* The saved snapshots worth drawing: of a plot still in the list, asked in
+   the model and units now in use, and fetched today — yesterday's "rain
+   today" is not today's. `sigFor(id)` gives the current signature of a plot,
+   or nothing for a plot that is gone. */
+function usableSnapshots(saved, sigFor, now, offsetMin){
+  const out = {};
+  if(!saved || typeof saved !== 'object' || Array.isArray(saved)) return out;
+  for(const id of Object.keys(saved)){
+    const d = saved[id];
+    if(!d || typeof d !== 'object' || !d.current || typeof d.current !== 'object') continue;
+    const sig = sigFor(id);
+    if(!sig || d._sig !== sig) continue;
+    if(freshness(d._at, now, offsetMin).otherDay) continue;
+    out[id] = d;
+  }
+  return out;
+}
+
+if(typeof module !== 'undefined') module.exports = {makeLatest, freshness, REFRESH_MIN, STALE_H, cardSnapshot, usableSnapshots, CARD_DAYS};
