@@ -1,0 +1,60 @@
+# Deploy the push worker (server/, Cloudflare Worker "comparecast-push")
+# after every change to it on main, and by hand from the Actions tab.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   a token made from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  the Account ID shown on the Workers overview page
+#
+# The worker's own secrets (VAPID_PRIVATE_KEY and the rest) stay in Cloudflare:
+# `wrangler deploy` never removes them. --keep-vars also keeps any variable
+# that was added in the Cloudflare dashboard and is not in wrangler.toml.
+name: Deploy push worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server/**
+      - notifylogic.js
+      - .github/workflows/deploy-push.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-push
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Cloudflare secrets are set
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install the worker's packages
+        run: npm ci
+        working-directory: server
+      - name: Run the tests
+        run: node --test tests/*.test.js
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          wranglerVersion: "4"
+          command: deploy --keep-vars
