@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.40.2';
+const APP_VERSION = '3.41.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.40.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.41.0', date:'2026-12-12', time:'22:45',
+   zh:['可以用 Google 登录了（不登录也照常使用）。登录后，你存的地点会在每支手机自动同步，换新手机登录就找得回来。', '第一次登录时，这支手机上已经存的地点会合并上去，不会不见；在一支手机删掉的地点，其他手机也会删掉。', '登录后，右下角「设置」的图标会变成你的 Google 头像。', '开 App 时，开场画面之后会有一个欢迎页，可以选语言、用 Google 登录，或按「先不登录」。'],
+   en:['You can now sign in with Google (everything still works without it). Once signed in, your saved places stay in step on every phone, and come back when you sign in on a new one.', 'On your first sign-in, the places already on this phone are added to your account, not lost; a place deleted on one phone is deleted on the others too.', 'When you are signed in, the Settings button at bottom right shows your Google picture.', 'After the splash screen there is now a welcome page where you can pick the language, sign in with Google, or choose Not now.'],
+   ms:['Kini anda boleh log masuk dengan Google (semuanya masih berfungsi tanpanya). Selepas log masuk, lokasi simpanan anda diselaraskan di setiap telefon, dan kembali apabila anda log masuk di telefon baharu.', 'Pada log masuk pertama, lokasi yang sudah ada di telefon ini ditambah ke akaun anda, tidak hilang; lokasi yang dipadam di satu telefon dipadam di telefon lain juga.', 'Semasa log masuk, butang Tetapan di kanan bawah menunjukkan gambar Google anda.', 'Selepas skrin pembuka kini ada halaman alu-aluan untuk memilih bahasa, log masuk dengan Google, atau pilih Bukan sekarang.']},
   {v:'3.40.2', date:'2026-12-12', time:'22:20',
    zh:['「下一小时降雨」现在写明是几点到几点，例如「21:55 到 22:55 不会下雨」或「22:10 开始小雨，22:30 停」。', '图从「现在」开始，画到一小时后，不再从过去的时间开始。', '卡片下面写着雷达是几点更新的；App 开着的时候，每 10 分钟自动读一次最新雷达，打开 App 时也会更新。'],
    en:['Next-hour rain now names the exact times, such as “No rain from 21:55 to 22:55” or “Light rain from 22:10, stopping around 22:30”.', 'The chart starts at Now and runs one hour ahead, instead of starting in the past.', 'The card shows when the radar was last updated, and while the app is open it reads the newest radar every 10 minutes, and again when you come back to the app.'],
@@ -619,6 +623,11 @@ zh:{
   nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
+  acctTitle:'账户', acctSub:'用 Google 登录，换手机也能找回你存的地点。不登录也可以照常使用。', signInG:'使用 Google 登录', signOut:'登出', syncNow:'立即同步',
+  syncing:'同步中…', synced:'地点已同步', syncOffline:'没有网络，联网后会同步', syncError:'这次没同步成功，稍后会再试', syncDenied:'云端还没开通，地点先存在这支手机', syncOn:'同步已开启',
+  signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInOffline:'要联网才能登录',
+  wTag:'各家气象预报，并排比较', wB1:'换手机也找得回你存的地点', wB2:'每支手机自动同步', wB3:'不登录也能照常使用', wSkip:'先不登录', wWait:'正在打开 Google…',
+  wFine:'登录只用来同步你存的地点，之后可以在「设置」里登出。',
   airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
   airFail:'暂时读不到空气质量', airSrc:'Open-Meteo 空气质量 · CAMS 模式。用美国 AQI 标准，跟大马的 API 指数不完全一样',
   rainFrom:h => h + ' 起有雨', rainToday:'今日降雨', rainChance:'降雨机率', rainChanceMax:'最高降雨机率', uv:'紫外线', uvMax:'最高紫外线', dir:'风向', sunrise:'日出', sunset:'日落',
@@ -767,6 +776,11 @@ en:{
   nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
+  acctTitle:'Account', acctSub:'Sign in with Google and your saved places come back on a new phone. Everything works the same without signing in.', signInG:'Continue with Google', signOut:'Sign out', syncNow:'Sync now',
+  syncing:'Syncing…', synced:'Places in sync', syncOffline:'Offline; will sync when back online', syncError:'Couldn\u2019t sync this time; will try again', syncDenied:'Cloud sync isn\u2019t switched on yet; places stay on this phone', syncOn:'Sync is on',
+  signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInOffline:'You need a connection to sign in',
+  wTag:'Every forecast, side by side', wB1:'Your saved places come back on a new phone', wB2:'Kept in step on every phone you use', wB3:'Works just the same without signing in', wSkip:'Not now', wWait:'Opening Google…',
+  wFine:'Signing in is only used to sync your saved places. You can sign out any time in Settings.',
   airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
   airFail:'Air quality not available right now', airSrc:'Open-Meteo air quality · CAMS model. US AQI scale, not quite the same as Malaysia\u2019s API',
   rainFrom:h => 'Rain from ' + h, rainToday:'Rain today', rainChance:'Rain chance', rainChanceMax:'Peak rain chance', uv:'UV index', uvMax:'Peak UV', dir:'Direction', sunrise:'Sunrise', sunset:'Sunset',
@@ -915,6 +929,11 @@ ms:{
   nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
+  acctTitle:'Akaun', acctSub:'Log masuk dengan Google dan lokasi simpanan anda kembali di telefon baharu. Semuanya berfungsi sama tanpa log masuk.', signInG:'Teruskan dengan Google', signOut:'Log keluar', syncNow:'Selaraskan',
+  syncing:'Menyelaraskan…', synced:'Lokasi diselaraskan', syncOffline:'Tiada talian; akan diselaraskan apabila dalam talian', syncError:'Tidak dapat diselaraskan kali ini; akan cuba lagi', syncDenied:'Penyelarasan awan belum dihidupkan; lokasi kekal di telefon ini', syncOn:'Penyelarasan dihidupkan',
+  signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInOffline:'Perlu talian untuk log masuk',
+  wTag:'Semua ramalan, sebelah-menyebelah', wB1:'Lokasi simpanan anda kembali di telefon baharu', wB2:'Diselaraskan di setiap telefon anda', wB3:'Berfungsi sama tanpa log masuk', wSkip:'Bukan sekarang', wWait:'Membuka Google…',
+  wFine:'Log masuk hanya digunakan untuk menyelaraskan lokasi simpanan anda. Anda boleh log keluar bila-bila masa dalam Tetapan.',
   airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
   airFail:'Kualiti udara tidak dapat dibaca sekarang', airSrc:'Kualiti udara Open-Meteo · model CAMS. Skala AQI AS, tidak sama dengan IPU Malaysia',
   rainFrom:h => 'Hujan dari ' + h, rainToday:'Hujan hari ini', rainChance:'Peluang hujan', rainChanceMax:'Peluang hujan tertinggi', uv:'Indeks UV', uvMax:'UV tertinggi', dir:'Arah', sunrise:'Matahari naik', sunset:'Matahari turun',
@@ -1049,7 +1068,12 @@ let S = {
 /* said once per session: a failed save means the change is gone on the next
    launch, and the user would otherwise find out only then */
 let saveWarned = false;
-const save = () => store.set(KEY, S).then(ok => {
+const save = () => {
+  /* tells the sign-in sync (account.js) when the places list changed */
+  if(typeof acctNoteSave === 'function') acctNoteSave();
+  return saveNow();
+};
+const saveNow = () => store.set(KEY, S).then(ok => {
   if(ok || saveWarned) return;
   saveWarned = true;
   toast(t('saveFail'));
@@ -5355,6 +5379,7 @@ function unitBlock(kind, label){
 function drawSettings(){
   const body = $('#set-body');
   body.innerHTML = `
+    <div class="group" id="acct-box"></div>
     <div class="group">
       <h4>${t('langSection')}</h4>
       <div class="lang-row">${[['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']].map(([k, n]) =>
@@ -5393,6 +5418,7 @@ function drawSettings(){
       <button class="nt-row" id="set-about"><b>${t('aboutEntry')}</b>
         <span class="val">${t('version')} ${APP_VERSION}</span><span class="chev">›</span></button>
     </div>`;
+  wireAcct();
   $$('#set-body [data-setlang]').forEach(b => b.addEventListener('click', () => {
     if(S.lang === b.dataset.setlang) return;
     S.lang = b.dataset.setlang; save(); applyLang(); resyncReminders();
@@ -5429,6 +5455,145 @@ function drawSettings(){
     }
   }));
 }
+
+/* ---------- 13b. Account: Sign in with Google (account.js) ---------- */
+const GOOGLE_G = `<svg class="g-logo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+/* the person's Google picture, or their first letter while it cannot load */
+function acctAvatar(u, cls){
+  const initial = esc((u.name || u.email || '?').trim().charAt(0).toUpperCase());
+  return `<span class="${cls}"><b>${initial}</b>${u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : ''}</span>`;
+}
+function acctFixImgs(root){
+  (root || document).querySelectorAll('.acct-av img, .dock-av img').forEach(img => {
+    img.onerror = () => img.remove();
+    if(img.complete && !img.naturalWidth) img.remove();
+  });
+}
+function acctStatusText(){
+  return {syncing:t('syncing'), synced:t('synced'), offline:t('syncOffline'), error:t('syncError'), denied:t('syncDenied')}[acctState] || t('syncOn');
+}
+/* Signed in, the Settings button shows the Google picture instead of the
+   gear, as the Bible app does. */
+let dockGear = null;
+function paintDockAvatar(){
+  const b = $('#btn-set'); if(!b) return;
+  const cur = b.querySelector('svg, .dock-av');
+  if(dockGear === null && cur && cur.tagName.toLowerCase() === 'svg') dockGear = cur.outerHTML;
+  const u = acctUser();
+  const html = u ? acctAvatar(u, 'dock-av') : dockGear;
+  if(!html || !cur) return;
+  cur.insertAdjacentHTML('beforebegin', html); cur.remove();
+  acctFixImgs(b);
+}
+async function acctTapSignIn(btn){
+  if(!navigator.onLine){ toast(t('signInOffline')); return; }
+  const label = btn.querySelector('span'), was = label ? label.textContent : '';
+  btn.disabled = true; if(label) label.textContent = t('wWait');
+  try{ await acctSignIn(); }
+  catch(e){ console.warn(e); toast(navigator.onLine ? t('signInFail') : t('signInOffline')); }
+  finally{ if(btn.isConnected){ btn.disabled = false; if(label) label.textContent = was; } }
+}
+function wireAcct(){
+  const box = $('#acct-box'); if(!box) return;
+  const u = acctUser();
+  box.innerHTML = u
+    ? `<h4>${t('acctTitle')}</h4>
+       <div class="acct-row">${acctAvatar(u, 'acct-av')}
+         <div class="acct-main"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div>
+         <button class="acct-btn" id="acct-out">${t('signOut')}</button></div>
+       <div class="acct-sync"><span id="acct-st">${esc(acctStatusText())}</span>
+         <button class="acct-btn ghost" id="acct-now">${t('syncNow')}</button></div>`
+    : `<h4>${t('acctTitle')}</h4><p>${t('acctSub')}</p>
+       <button class="g-btn" id="acct-in">${GOOGLE_G}<span>${t('signInG')}</span></button>`;
+  acctFixImgs(box);
+  const out = $('#acct-out');
+  if(out) out.addEventListener('click', async () => { out.disabled = true; await acctSignOut(); toast(t('signedOut')); });
+  const now = $('#acct-now');
+  if(now) now.addEventListener('click', () => { acctFirebase().then(() => acctSync()).catch(() => toast(t('syncOffline'))); });
+  const inb = $('#acct-in');
+  if(inb) inb.addEventListener('click', () => acctTapSignIn(inb));
+}
+/* the account's places arriving on this phone */
+function acctApplyPlaces(list){
+  const before = new Set(S.locations.map(l => l.id));
+  S.locations = list; saveNow();
+  renderList(); refreshPins();
+  list.filter(l => !before.has(l.id)).forEach(loadCard);
+  if(D.loc){
+    const still = list.find(l => l.id === D.loc.id);
+    if(!still && $('#detail').classList.contains('on')) exitDetail();
+    else if(still) D.loc = still;
+  }
+  if(S.notify && S.notify.enabled) scheduleSync();
+}
+acctListen(kind => {
+  if(kind === 'status'){ const st = $('#acct-st'); if(st) st.textContent = acctStatusText(); return; }
+  if(kind === 'signedin' || kind === 'user'){
+    paintDockAvatar();
+    if(openSheetId === '#sheet-set') wireAcct();
+  }
+  if(kind === 'signedin'){
+    const u = acctUser();
+    if($('#welcome')) closeWelcome();
+    if(u) toast(t('signedIn')(u.name || u.email));
+  }
+});
+
+/* The welcome page: after the splash on a first launch (and once for
+   people who already use the app), Sign in with Google or carry on
+   without it. Laid out like the Bible app's: the app's mark and name on
+   top, what signing in gets you, one big Google button and a quiet way
+   past it. The language can be chosen here too, so a first launch asks
+   nothing else. */
+let welcomeFirst = false;
+function drawWelcome(){
+  const w = $('#welcome'); if(!w) return;
+  const off = navigator.onLine === false;
+  const ic = {
+    phone:'<path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/>',
+    sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/>',
+    ok:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>'
+  };
+  const row = (k, txt) => `<li><span class="wl-ic"><svg viewBox="0 0 24 24">${ic[k]}</svg></span><span>${esc(txt)}</span></li>`;
+  w.innerHTML = `
+    <div class="wl-lang">${[['zh', '中文'], ['en', 'English'], ['ms', 'Melayu']].map(([k, n]) =>
+      `<button data-wlang="${k}" class="${S.lang === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="wl-hero">
+      <img src="icon-512.png" alt="">
+      <h2>${esc(t('app'))}</h2>
+      <p>${esc(t('wTag'))}</p>
+    </div>
+    <ul class="wl-list">${row('phone', t('wB1'))}${row('sync', t('wB2'))}${row('ok', t('wB3'))}</ul>
+    <div class="wl-act">
+      <button class="g-btn wl-g" id="wl-in" ${off ? 'disabled' : ''}>${GOOGLE_G}<span>${esc(t('signInG'))}</span></button>
+      ${off ? `<p class="wl-off">${esc(t('signInOffline'))}</p>` : ''}
+      <button class="wl-skip" id="wl-skip">${esc(t('wSkip'))}</button>
+      <p class="wl-fine">${esc(t('wFine'))}</p>
+    </div>`;
+  w.querySelectorAll('[data-wlang]').forEach(b => b.addEventListener('click', () => {
+    if(S.lang === b.dataset.wlang) return;
+    S.lang = b.dataset.wlang; save(); applyLang(); drawWelcome();
+  }));
+  const inb = $('#wl-in');
+  inb.addEventListener('click', () => acctTapSignIn(inb));
+  $('#wl-skip').addEventListener('click', closeWelcome);
+}
+function openWelcome(first){
+  if($('#welcome')) return;
+  welcomeFirst = !!first;
+  document.body.insertAdjacentHTML('beforeend', '<div id="welcome" class="wl" role="dialog" aria-modal="true"></div>');
+  drawWelcome();
+  requestAnimationFrame(() => { const w = $('#welcome'); if(w) w.classList.add('on'); });
+}
+function closeWelcome(){
+  const w = $('#welcome'); if(!w) return;
+  S.welcomed = APP_VERSION; save();
+  w.classList.remove('on'); w.classList.add('away');
+  setTimeout(() => w.remove(), 320);
+  if(!welcomeFirst) setTimeout(maybeShowReleaseNotes, 360);
+}
+window.addEventListener('online', () => { if($('#welcome')) drawWelcome(); });
+window.addEventListener('offline', () => { if($('#welcome')) drawWelcome(); });
 
 /* ---------- 14. Info ---------- */
 const INFO = {
@@ -5959,23 +6124,6 @@ function guessLang(){
   }
   return 'zh';
 }
-/* Asked once, on a first launch — with nothing saved at all, so nobody who
-   already uses the app is asked. Closing it without choosing keeps the
-   phone's language, and the choice is saved either way. */
-function askFirstLanguage(){
-  /* a new install has no release notes to catch up on, but the next update
-     must know where to start from, or it would list every release there is */
-  S.seenVersion = APP_VERSION;
-  S.lang = guessLang(); applyLang(); save();
-  const mark = () => $$('#sheet-firstlang [data-firstlang]').forEach(b => b.classList.toggle('on', b.dataset.firstlang === S.lang));
-  mark();
-  $$('#sheet-firstlang [data-firstlang]').forEach(b => b.addEventListener('click', () => {
-    S.lang = b.dataset.firstlang; save(); applyLang(); renderList(); mark();
-    hide();
-  }));
-  setTimeout(() => show('#sheet-firstlang'), 300);
-}
-
 /* The splash goes once the plot list has drawn — held for a moment at least,
    so a fast start does not flash it, and removed after its fade. */
 const SPLASH_MIN_MS = 700;
@@ -5993,6 +6141,8 @@ function hideSplash(){
   const firstLaunch = !saved;
   if(saved && typeof saved === 'object') S = Object.assign(S, saved);
   sanitizeState();
+  acctStart();
+  paintDockAvatar();
   /* last launch's figures, drawn at once and replaced as replies land */
   restoreCards();
   applyLang();
@@ -6004,7 +6154,13 @@ function hideSplash(){
   if(S.notify && S.notify.enabled){ scheduleSync(4000); lookupGeo(); }
   refreshInboxBadge();
   hideSplash();
-  if(firstLaunch) askFirstLanguage();
+  /* a first launch goes from the splash to the welcome page, which also
+     asks the language; people who already use the app see it once */
+  if(firstLaunch){
+    S.seenVersion = APP_VERSION;
+    S.lang = guessLang(); applyLang(); save();
+    openWelcome(true);
+  }else if(!S.welcomed && !acctUser()) openWelcome(false);
   else maybeShowReleaseNotes();
   /* a page served from the offline copy may be older than the live build */
   setTimeout(checkForUpdate, 1500);

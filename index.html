@@ -269,9 +269,48 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
    sheet opened from the map (reminders, settings, a plot's detail) */
 .map-wrap{position:relative;isolation:isolate;height:calc(100dvh - 182px - var(--safe-t))}
 #map{width:100%;height:100%;background:#0d1330;overflow:hidden;overscroll-behavior:contain}
-.fl-opt{display:block;width:100%;min-height:54px;margin:0 0 10px;border-radius:16px;background:rgba(255,255,255,.08);font-size:18px;font-weight:600;color:#fff}
-.fl-opt.on{background:#fff;color:#141b3d}
-.fl-note{margin:6px 2px 4px;font-size:13px;line-height:1.6;color:var(--dim);text-align:center}
+/* Sign in with Google: the welcome page, the Settings account group and
+   the picture on the Settings button */
+.g-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;padding:0 18px;
+  border-radius:26px;background:#fff;color:#1f1f1f;font-size:16.5px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.g-btn:disabled{opacity:.55}
+.g-btn:active{transform:scale(.98)}
+.g-logo{flex:0 0 auto}
+.wl{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;overflow-y:auto;
+  padding:calc(14px + env(safe-area-inset-top)) 26px calc(22px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% 18%,#2a3a86 0%,rgba(42,58,134,0) 62%),linear-gradient(180deg,#0e1430 0%,#151d45 55%,#1b2658 100%);
+  color:#fff;opacity:0;transition:opacity .3s ease,transform .3s ease}
+.wl.on{opacity:1}
+.wl.away{opacity:0;transform:translateY(18px)}
+.wl-lang{display:flex;justify-content:flex-end;gap:6px}
+.wl-lang button{padding:7px 12px;border-radius:16px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}
+.wl-lang button.on{background:rgba(255,255,255,.92);color:#141b3d}
+.wl-hero{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 0 18px}
+.wl-hero img{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:sp-in .6s cubic-bezier(.2,.8,.3,1) both}
+.wl-hero h2{margin:22px 0 6px;font-size:30px;font-weight:700;letter-spacing:.3px;animation:sp-up .6s .08s cubic-bezier(.2,.8,.3,1) both}
+.wl-hero p{margin:0;font-size:16.5px;color:rgba(255,255,255,.72);animation:sp-up .6s .14s cubic-bezier(.2,.8,.3,1) both}
+.wl-list{list-style:none;margin:0 auto 26px;padding:0;width:100%;max-width:360px;animation:sp-up .6s .2s cubic-bezier(.2,.8,.3,1) both}
+.wl-list li{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16px;line-height:1.35}
+.wl-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.wl-ic svg{width:22px;height:22px;fill:none;stroke:#9fd4ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wl-act{width:100%;max-width:360px;margin:0 auto;animation:sp-up .6s .26s cubic-bezier(.2,.8,.3,1) both}
+.wl-skip{display:block;width:100%;min-height:48px;margin-top:10px;font-size:16px;font-weight:600;color:rgba(255,255,255,.82)}
+.wl-off{margin:10px 0 0;font-size:13.5px;color:#ffd27a;text-align:center}
+.wl-fine{margin:12px 4px 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.5);text-align:center}
+.acct-row{display:flex;align-items:center;gap:12px;padding:4px 0 10px}
+.acct-av,.dock-av{position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#3a4a9a;color:#fff;font-weight:700}
+.acct-av{flex:0 0 46px;width:46px;height:46px;font-size:19px}
+.acct-av img,.dock-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acct-main{flex:1;min-width:0}
+.acct-main b,.acct-main small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-main b{font-size:16px;font-weight:600}
+.acct-main small{margin-top:2px;font-size:13px;color:var(--dim)}
+.acct-btn{flex:0 0 auto;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600;color:#fff}
+.acct-btn.ghost{background:transparent;color:#9fd4ff;padding-right:0}
+.acct-sync{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 6px;font-size:13.5px;color:var(--dim)}
+#acct-box p{margin:0 0 12px}
+.dock-av{width:26px;height:26px;font-size:12.5px;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.dock button.on .dock-av{box-shadow:0 0 0 2px #fff}
 .nt-when{margin:0 2px 12px;font-size:13px;color:var(--dim)}
 .nrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.07);min-height:44px}
 .nrow .nt{flex:1;min-width:0}
@@ -952,17 +991,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
   <svg viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 1 2.6 6.1"/><path d="M3.2 6.4v5.2h5.2"/></svg>
 </div></div>
 
-<!-- first launch only: the app used to start in Chinese without asking -->
-<div class="sheet" id="sheet-firstlang">
-  <div class="grab"></div>
-  <div class="sheet-hdr"><div class="sp"></div><h3>语言 · Language · Bahasa</h3><div class="sp"></div></div>
-  <div class="sheet-body">
-    <button class="fl-opt" data-firstlang="zh">中文</button>
-    <button class="fl-opt" data-firstlang="en">English</button>
-    <button class="fl-opt" data-firstlang="ms">Bahasa Melayu</button>
-    <p class="fl-note">之后可在「设置」里更改 · Change it later in Settings · Boleh ditukar kemudian dalam Tetapan</p>
-  </div>
-</div>
+
 
 <!-- a tapped reminder about several plots, shown in full -->
 <div class="sheet" id="sheet-notice">
@@ -1070,7 +1099,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
    seen, so every file always matches the page, and nothing needs a version
    number bumped by hand. Loaded in order, app.js last. */
 (function(){
-  const APP_SCRIPTS = ['daylogic.js', 'maplogic.js', 'listlogic.js', 'notifylogic.js', 'inbox.js', 'overlaylogic.js', 'forecastlogic.js', 'metlogic.js', 'sharelogic.js', 'summary.js',
+  const APP_SCRIPTS = ['daylogic.js', 'maplogic.js', 'listlogic.js', 'notifylogic.js', 'inbox.js', 'overlaylogic.js', 'forecastlogic.js', 'metlogic.js', 'sharelogic.js', 'summary.js', 'placesync.js', 'account.js',
                      'layout.js', 'reqlogic.js', 'updatelogic.js', 'app.js'];
   var r = encodeURIComponent(document.lastModified || '');
   APP_SCRIPTS.forEach(function(src){
