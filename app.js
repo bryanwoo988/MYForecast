@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.35.0';
+const APP_VERSION = '3.35.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.35.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.35.1', date:'2026-12-12', time:'11:50',
+   zh:['「降雨机率」提醒默认关掉了，现在只在中雨或更大时提醒，不会再因为机率高的毛毛雨或小雨响。如果你自己改过降雨机率的门槛，或本来就关掉了，设定保持不变。想要的话可以在提醒设定里再打开。'],
+   en:['The \u201cRain chance\u201d reminder is now off by default, so reminders come only for moderate rain or heavier, not for a likely drizzle or light shower. If you had changed its threshold or already switched it off, your setting stays as it was. You can switch it back on in reminder settings.'],
+   ms:['Peringatan \u201cPeluang hujan\u201d kini dimatikan secara lalai, jadi peringatan hanya datang untuk hujan sederhana atau lebih lebat, bukan untuk gerimis atau hujan ringan yang mungkin turun. Jika anda pernah menukar ambangnya atau sudah mematikannya, tetapan anda kekal. Anda boleh menghidupkannya semula dalam tetapan peringatan.']},
   {v:'3.35.0', date:'2026-12-12', time:'11:30',
    zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
    en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier. \u201cRain chance\u201d stays as it was; switch it off if you want no reminder for a mere drizzle.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
@@ -1007,7 +1011,8 @@ const NOTIFY_DEFAULTS = {
        (notifylogic.js rainLevelOf). Moderate and up by default: a chance of
        rain said nothing about whether it was a drizzle or a downpour. */
     rainLevel:{on:true, v:3},
-    rainProb:{on:true,  v:60},
+    /* off by default since 3.35.1: a likely drizzle is not worth a reminder */
+    rainProb:{on:false, v:60},
     rainSum: {on:false, v:5},
     tMax:    {on:false, v:35},
     tMin:    {on:false, v:22},
@@ -1026,6 +1031,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 
 /* Repairs S.notify in place. The time inputs hand back '' when cleared and
    localStorage can hold anything at all, so nothing here is trusted. */
+let notifyMigrated = false;
 function normalizeNotify(){
   if(!S.notify || typeof S.notify !== 'object') S.notify = clone(NOTIFY_DEFAULTS);
   const N = S.notify;
@@ -1047,10 +1053,20 @@ function normalizeNotify(){
   });
 
   const r = (N.rules && typeof N.rules === 'object') ? N.rules : {};
-  /* The chance rule is left as it is. A push server older than 3.35.0
-     drops the rain level it does not know, so switching the chance off here
-     would have left such a server with no rain rule at all. Someone who
-     wants no reminder for a mere drizzle switches the chance off themselves. */
+  /* 3.35.1: the chance rule is off by default, now that the push server
+     knows the rain level. A phone still on the old default (on, 60%) has it
+     switched off once, so a likely drizzle stops sending reminders; a
+     threshold someone changed, or a rule already off, stays as it was.
+     Only while the rain level is on, so no phone is left with no rain rule.
+     rulesRev records that this ran, so switching it back on later sticks. */
+  const old = r.rainProb, lvl = r.rainLevel;
+  if(!(N.rulesRev >= 1)){
+    if(old && old.on === true && +old.v === 60 && !(lvl && lvl.on === false)){
+      r.rainProb = {on:false, v:60};
+      notifyMigrated = true;
+    }
+    N.rulesRev = 1;
+  }
   N.rules = {};
   NOTIFY_RULES.forEach(k => {
     const def = NOTIFY_DEFAULTS.rules[k], got = r[k] || {};
@@ -5411,6 +5427,7 @@ function hideSplash(){
   const firstLaunch = !saved;
   if(saved && typeof saved === 'object') S = Object.assign(S, saved);
   sanitizeState();
+  if(notifyMigrated) save();
   /* last launch's figures, drawn at once and replaced as replies land */
   restoreCards();
   applyLang();

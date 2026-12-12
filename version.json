@@ -1,6 +1,20 @@
 {
- "v": "3.35.0",
+ "v": "3.35.1",
  "releases": [
+  {
+   "v": "3.35.1",
+   "date": "2026-12-12",
+   "time": "11:50",
+   "zh": [
+    "「降雨机率」提醒默认关掉了，现在只在中雨或更大时提醒，不会再因为机率高的毛毛雨或小雨响。如果你自己改过降雨机率的门槛，或本来就关掉了，设定保持不变。想要的话可以在提醒设定里再打开。"
+   ],
+   "en": [
+    "The “Rain chance” reminder is now off by default, so reminders come only for moderate rain or heavier, not for a likely drizzle or light shower. If you had changed its threshold or already switched it off, your setting stays as it was. You can switch it back on in reminder settings."
+   ],
+   "ms": [
+    "Peringatan “Peluang hujan” kini dimatikan secara lalai, jadi peringatan hanya datang untuk hujan sederhana atau lebih lebat, bukan untuk gerimis atau hujan ringan yang mungkin turun. Jika anda pernah menukar ambangnya atau sudah mematikannya, tetapan anda kekal. Anda boleh menghidupkannya semula dalam tetapan peringatan."
+   ]
+  },
   {
    "v": "3.35.0",
    "date": "2026-12-12",
@@ -109,23 +123,6 @@
    ],
    "ms": [
     "Butang “Kongsi” baharu di atas halaman setiap tempat: menjadikan ramalannya gambar untuk dihantar melalui WhatsApp, dengan hari ini dan esok setiap dua jam (cuaca, hujan, peluang hujan), lima hari seterusnya dan ramalan MetMalaysia"
-   ]
-  },
-  {
-   "v": "3.31.1",
-   "date": "2026-11-12",
-   "time": "07:42",
-   "zh": [
-    "逐小时列表不再自己跳回「现在」：打开页面后马上滑动，之前会被后到的数据拉回去",
-    "气象局官方预报更稳：没网络时查不到县，恢复网络后 1 分钟就会重试（之前要等 6 小时）；刷新失败时保留原来的预报；沙巴、砂拉越对不上县时改用省（Bahagian）预报"
-   ],
-   "en": [
-    "The hourly strip no longer jumps back to “now” by itself: scrolling it right after opening a page used to be undone when more data arrived",
-    "MetMalaysia forecast is steadier: a district lookup that failed offline is retried after a minute (it used to wait six hours); a failed refresh keeps the forecast already shown; in Sabah and Sarawak an unmatched district falls back to the division forecast"
-   ],
-   "ms": [
-    "Jalur setiap jam tidak lagi melompat sendiri ke “sekarang”: menatalnya sejurus selepas membuka halaman dahulu dibatalkan apabila data lain tiba",
-    "Ramalan MetMalaysia lebih stabil: carian daerah yang gagal semasa luar talian dicuba semula selepas seminit (dahulu enam jam); muat semula yang gagal mengekalkan ramalan sedia ada; di Sabah dan Sarawak, daerah yang tidak sepadan menggunakan ramalan bahagian"
    ]
   }
  ]
