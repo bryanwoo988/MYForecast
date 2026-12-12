@@ -81,7 +81,7 @@ function psMergePlaces(local, remote, del, localFirst){
    - reminders: the reminder times (morning, afternoon, evening, night) and
      their rules; whether reminders are switched on stays per phone, since
      each phone needs its own permission to show them
-   - prefs: units and the models compared
+   - prefs: units, the default model and the models compared
    Each side is {group:{v, at}}, at being ms of the last change (0 for a
    value set before changes were timed). The newer side wins, and the
    account wins a tie, so phones that never changed a setting since this

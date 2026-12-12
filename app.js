@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.47.0';
+const APP_VERSION = '3.48.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.47.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.48.0', date:'2026-12-13', time:'06:27',
+   zh:['设置页重新整理，学 Bible app：每一区的标题放在卡片上面，顺序是 账户、版本、提醒和排版、天气模式、单位、语言、关于、分享。常用的提醒和排版放到前面，两个模式设定合成一张卡。没有拿掉任何设定。', '设置最上面的账户改成和 Bible app 一样：头像、名字和电邮旁边显示“已同步”；“立即同步”下面写着上次同步的日期和时间，以及同步哪些东西；登出前会先问你一次。', '版本也改成一张卡片：CompareCast 的图标、版本号、发布的日期和时间，右边显示“已是最新”或“更新”。点一下会马上检查有没有新版本。下面的“更新内容”可以看每一版改了什么。', '设置最下面加了“分享这个 App”：二维码、网址和“分享 App 链接”按钮，别人用手机相机扫一下就能打开。', '你选的默认模型现在也会跟着帐号同步。'],
+   en:['Settings is reorganised like the Bible app: each section\u2019s title sits above its card, in this order: account, version, reminders and layout, weather models, units, language, about, share. Reminders and layout, the ones changed most, come first, and the two model settings share one card. No setting was removed.', 'The account at the top of Settings now looks like the Bible app\u2019s: your picture, name and email with \u201cSynced\u201d beside them; under \u201cSync now\u201d, the date and time of the last sync and what syncs; and signing out asks you first.', 'The version is now a card too: the CompareCast icon, the version number, the date and time it was published, and \u201cUp to date\u201d or \u201cUpdate\u201d on the right. Tap it to check for a new version straight away. \u201cWhat\u2019s new\u201d below it shows what changed in each version.', 'Settings now ends with \u201cShare this app\u201d: a QR code, the address and a \u201cShare the app link\u201d button, so others can open it by scanning with a phone camera.', 'The default model you choose now syncs with your account too.'],
+   ms:['Tetapan disusun semula seperti aplikasi Bible: tajuk setiap bahagian di atas kadnya, mengikut susunan ini: akaun, versi, peringatan dan susun atur, model cuaca, unit, bahasa, perihal, kongsi. Peringatan dan susun atur, yang paling kerap ditukar, didahulukan, dan dua tetapan model berkongsi satu kad. Tiada tetapan dibuang.', 'Akaun di bahagian atas Tetapan kini seperti dalam aplikasi Bible: gambar, nama dan e-mel anda dengan \u201cDiselaraskan\u201d di sebelahnya; di bawah \u201cSelaraskan\u201d, tarikh dan masa penyelarasan terakhir dan apa yang diselaraskan; dan log keluar bertanya dahulu.', 'Versi kini juga sekeping kad: ikon CompareCast, nombor versi, tarikh dan masa ia diterbitkan, dan \u201cTerkini\u201d atau \u201cKemas kini\u201d di sebelah kanan. Ketik untuk menyemak versi baharu dengan segera. \u201cApa yang baharu\u201d di bawahnya menunjukkan apa yang berubah dalam setiap versi.', 'Tetapan kini diakhiri dengan \u201cKongsi aplikasi ini\u201d: kod QR, alamat dan butang \u201cKongsi pautan aplikasi\u201d, supaya orang lain boleh membukanya dengan mengimbas menggunakan kamera telefon.', 'Model lalai yang anda pilih kini turut diselaraskan dengan akaun anda.']},
   {v:'3.47.0', date:'2026-12-13', time:'06:17',
    zh:['登录 Google 后，除了地点，这些设定也会跟着你的帐号：地点页面卡片的排序和隐藏、提醒的时段（早上、下午、晚上、凌晨）和条件，还有单位和对比的模型。换新手机登录后，会自动用回你的设定。', '两支手机改了不同的设定时，用最后改的那一个。每个地点勾选的提醒时段本来就跟着地点同步。', '提醒开不开、语言和地图样式还是每支手机自己选，因为每支手机都要自己允许通知。'],
    en:['Once you sign in with Google, these settings now follow your account as well as your places: the order and hiding of the cards on the place page, the reminder times (morning, afternoon, evening, overnight) and their conditions, and the units and models compared. Sign in on a new phone and your settings come back by themselves.', 'If two phones change a setting differently, the latest change wins. The reminder times ticked for each place already synced with the place.', 'Whether reminders are on, the language and the map style are still chosen on each phone, since each phone has to allow notifications itself.'],
@@ -654,6 +658,7 @@ zh:{
   stPlots:'要提醒的地块', stLooking:'正在查询所在的区…', stNotMy:'不在马来西亚：只有模式提醒',
   stGeoFail:'查不到所在的区，稍后再试；暂时只有模式提醒', stOsm:'区名来自 OpenStreetMap',
   qrCap:'扫描二维码，就能用手机浏览器直接打开这个 App', qrAlt:'打开这个 App 的二维码', shareApp:'分享 App 链接', shareText:'多模式天气对比，按地块发提醒', linkCopied:'链接已复制',
+  shareSec:'分享这个 App', secShow:'提醒和排版', secModels:'天气模式', updLatest:'已是最新', updChecking:'检查中…', updGet:'更新', updNone:'已经是最新版本', updOffline:'没有网络，联网后再检查', published:w => '发布于 ' + w, whatsNew:'更新内容',
   updReady:'新版本已准备好', updNow:'立即更新', updLater:'稍后',
   noticeAt:(w)=>`提醒送达于 ${w}`, noticeMore:(n)=>`还有 ${n} 个地块放不进这条通知，请到地块列表查看。`, noticeGone:'这个地块已经删除',
   mapLoading:'正在载入地图…', mapFail:'地图没载入成功。',
@@ -687,7 +692,8 @@ zh:{
   nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达实测（' + h + '）。往后一小时是本 App 按最近 20 分钟雨的移动往前推算的，不是气象局的预报，算不出雨变大或变小；图上的毫米数是按雷达颜色估的。首页卡片「几点起可能有雨」用的是模式预报，所以两者可能不同',
-  acctTitle:'账户', acctSub:'用 Google 登录，换手机也能找回你存的地点。不登录也可以照常使用。', signInG:'使用 Google 登录', signOut:'登出', syncNow:'立即同步',
+  acctTitle:'账户', acctSub:'用 Google 登录，换手机也能找回你存的地点、提醒和排版。不登录也可以照常使用。', signInG:'使用 Google 登录', signOut:'登出', syncNow:'立即同步',
+  syncWhat:'地点、提醒、排版、单位、模型', lastSync:w => '上次同步 ' + w, notSynced:'还没同步', stOk:'已同步', stBusy:'同步中', stOff:'离线', stErr:'未同步', stDenied:'未开通', outAskT:'要登出吗？', outAsk:'这支手机上的地点和设定会留着。用同一个 Google 帐号再登录，就会继续同步。', outNo:'取消',
   syncing:'同步中…', synced:'地点已同步', syncOffline:'没有网络，联网后会同步', syncError:'这次没同步成功，稍后会再试', syncDenied:'云端还没开通，地点先存在这支手机', syncOn:'同步已开启',
   signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInSlow:'Google 太久没有回应。请再点一次按钮试试。', signInBlocked:'手机挡住了 Google 登录窗口。请再点一次按钮。', signInOffline:'要联网才能登录',
   wTag:'各家气象预报，并排比较', wB1:'换手机也找得回你存的地点', wB2:'每支手机自动同步', wB3:'不登录也能照常使用', wSkip:'先不登录', wWait:'正在打开 Google…',
@@ -808,6 +814,7 @@ en:{
   stPlots:'Locations to alert', stLooking:'Looking up the district\u2026', stNotMy:'Outside Malaysia: model heads-up only',
   stGeoFail:'Could not look up the district, will retry later; model heads-up only for now', stOsm:'District names from OpenStreetMap',
   qrCap:'Scan to open this app straight in a phone browser', qrAlt:'QR code that opens this app', shareApp:'Share the app link', shareText:'Multi-model weather comparison with per-plot reminders', linkCopied:'Link copied',
+  shareSec:'Share this app', secShow:'Reminders & layout', secModels:'Weather models', updLatest:'Up to date', updChecking:'Checking…', updGet:'Update', updNone:'You have the latest version', updOffline:'You\u2019re offline. Check again once you\u2019re connected', published:w => 'Published ' + w, whatsNew:'What\u2019s new',
   updReady:'A new version is ready', updNow:'Update now', updLater:'Later',
   noticeAt:(w)=>`Delivered ${w}`, noticeMore:(n)=>`${n} more locations did not fit in this notification; see them in the location list.`, noticeGone:'This location has been deleted',
   mapLoading:'Loading the map\u2026', mapFail:'The map did not load.',
@@ -841,7 +848,8 @@ en:{
   nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar, observed (' + h + '). The hour ahead is carried forward by this app along the rain\u2019s motion over the last 20 minutes; it is not MetMalaysia\u2019s forecast and cannot show rain growing or dying out. The mm on the chart are estimated from the radar colours. The home card\u2019s \u201cRain possible from\u201d comes from the model forecast, so the two can differ',
-  acctTitle:'Account', acctSub:'Sign in with Google and your saved places come back on a new phone. Everything works the same without signing in.', signInG:'Continue with Google', signOut:'Sign out', syncNow:'Sync now',
+  acctTitle:'Account', acctSub:'Sign in with Google and your saved places, reminders and layout come back on a new phone. Everything works the same without signing in.', signInG:'Continue with Google', signOut:'Sign out', syncNow:'Sync now',
+  syncWhat:'places, reminders, layout, units, models', lastSync:w => 'Last synced ' + w, notSynced:'Not synced yet', stOk:'Synced', stBusy:'Syncing', stOff:'Offline', stErr:'Not synced', stDenied:'Not set up', outAskT:'Sign out?', outAsk:'Your places and settings stay on this phone. Sign in again with the same Google account to sync again.', outNo:'Cancel',
   syncing:'Syncing…', synced:'Places in sync', syncOffline:'Offline; will sync when back online', syncError:'Couldn\u2019t sync this time; will try again', syncDenied:'Cloud sync isn\u2019t switched on yet; places stay on this phone', syncOn:'Sync is on',
   signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInSlow:'Google took too long to answer. Tap the button to try again.', signInBlocked:'Your phone blocked the Google sign-in window. Tap the button again.', signInOffline:'You need a connection to sign in',
   wTag:'Every forecast, side by side', wB1:'Your saved places come back on a new phone', wB2:'Kept in step on every phone you use', wB3:'Works just the same without signing in', wSkip:'Not now', wWait:'Opening Google…',
@@ -962,6 +970,7 @@ ms:{
   stPlots:'Lokasi untuk diberi amaran', stLooking:'Mencari daerah\u2026', stNotMy:'Di luar Malaysia: isyarat model sahaja',
   stGeoFail:'Daerah tidak dapat dicari, akan dicuba lagi; buat masa ini isyarat model sahaja', stOsm:'Nama daerah daripada OpenStreetMap',
   qrCap:'Imbas untuk membuka aplikasi ini terus dalam pelayar telefon', qrAlt:'Kod QR untuk membuka aplikasi ini', shareApp:'Kongsi pautan aplikasi', shareText:'Perbandingan cuaca pelbagai model dengan peringatan setiap petak', linkCopied:'Pautan disalin',
+  shareSec:'Kongsi aplikasi ini', secShow:'Peringatan & susun atur', secModels:'Model cuaca', updLatest:'Terkini', updChecking:'Menyemak…', updGet:'Kemas kini', updNone:'Anda sudah ada versi terkini', updOffline:'Tiada talian. Semak semula apabila dalam talian', published:w => 'Diterbitkan ' + w, whatsNew:'Apa yang baharu',
   updReady:'Versi baharu sudah sedia', updNow:'Kemas kini', updLater:'Nanti',
   noticeAt:(w)=>`Dihantar ${w}`, noticeMore:(n)=>`${n} lagi lokasi tidak muat dalam pemberitahuan ini; lihat dalam senarai lokasi.`, noticeGone:'Lokasi ini telah dipadam',
   mapLoading:'Memuatkan peta\u2026', mapFail:'Peta gagal dimuatkan.',
@@ -995,7 +1004,8 @@ ms:{
   nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia, cerapan (' + h + '). Sejam ke hadapan diunjurkan oleh aplikasi ini mengikut pergerakan hujan dalam 20 minit terakhir; ia bukan ramalan MetMalaysia dan tidak dapat menunjukkan hujan membesar atau reda. Nilai mm pada carta dianggarkan daripada warna radar. \u201cMungkin hujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
-  acctTitle:'Akaun', acctSub:'Log masuk dengan Google dan lokasi simpanan anda kembali di telefon baharu. Semuanya berfungsi sama tanpa log masuk.', signInG:'Teruskan dengan Google', signOut:'Log keluar', syncNow:'Selaraskan',
+  acctTitle:'Akaun', acctSub:'Log masuk dengan Google dan lokasi simpanan, peringatan dan susun atur anda kembali di telefon baharu. Semuanya berfungsi sama tanpa log masuk.', signInG:'Teruskan dengan Google', signOut:'Log keluar', syncNow:'Selaraskan',
+  syncWhat:'lokasi, peringatan, susun atur, unit, model', lastSync:w => 'Terakhir diselaraskan ' + w, notSynced:'Belum diselaraskan', stOk:'Diselaraskan', stBusy:'Menyelaraskan', stOff:'Luar talian', stErr:'Tidak diselaraskan', stDenied:'Belum disediakan', outAskT:'Log keluar?', outAsk:'Lokasi dan tetapan anda kekal di telefon ini. Log masuk semula dengan akaun Google yang sama untuk menyelaraskan lagi.', outNo:'Batal',
   syncing:'Menyelaraskan…', synced:'Lokasi diselaraskan', syncOffline:'Tiada talian; akan diselaraskan apabila dalam talian', syncError:'Tidak dapat diselaraskan kali ini; akan cuba lagi', syncDenied:'Penyelarasan awan belum dihidupkan; lokasi kekal di telefon ini', syncOn:'Penyelarasan dihidupkan',
   signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInSlow:'Google terlalu lama menjawab. Ketik butang untuk cuba lagi.', signInBlocked:'Telefon anda menyekat tetingkap log masuk Google. Ketik butang sekali lagi.', signInOffline:'Perlu talian untuk log masuk',
   wTag:'Semua ramalan, sebelah-menyebelah', wB1:'Lokasi simpanan anda kembali di telefon baharu', wB2:'Diselaraskan di setiap telefon anda', wB3:'Berfungsi sama tanpa log masuk', wSkip:'Bukan sekarang', wWait:'Membuka Google…',
@@ -1912,6 +1922,7 @@ async function checkForUpdate(opts){
   const live = await liveRevision();
   if(!newerRevision(document.lastModified, live)) return false;
   updateReady = live;
+  paintVer();
   actOnUpdate(asked);
   return true;
 }
@@ -1945,6 +1956,30 @@ function applyUpdate(byUser){
   }catch(e){}
   location.reload();
 }
+/* Settings card, as in the Bible app: the version, when it was published
+   (the release's own date and time, Malaysian time), and whether it is the
+   newest. A tap checks again, or puts the update in when one is waiting. */
+let verChecking = false;
+function verCard(){
+  const r = RELEASES[0] || {};
+  const pill = updateReady ? `<span class="v-up">${t('updGet')}</span>`
+    : verChecking ? `<span class="v-chk">${t('updChecking')}</span>`
+    : `<span class="v-ok">\u2713 ${t('updLatest')}</span>`;
+  return `<button class="verc" id="verc"><img src="icon-192.png" alt="">
+    <span class="v-t"><b>CompareCast v${esc(APP_VERSION)}</b><small>${esc(t('published')((r.date || '') + (r.time ? ' ' + r.time : '')))}</small></span>${pill}</button>`;
+}
+function paintVer(){ const el = $('#verc'); if(el) el.outerHTML = verCard(); }
+async function verCheckNow(){
+  if(updateReady) return applyUpdate(true);
+  if(verChecking) return;
+  if(!navigator.onLine){ toast(t('updOffline')); return; }
+  verChecking = true; paintVer();
+  let found = false;
+  try{ found = await Promise.race([checkForUpdate({asked:true}), new Promise(r => setTimeout(() => r(false), 8000))]); }catch(e){}
+  verChecking = false; paintVer();
+  if(!found && !updateReady) toast(t('updNone'));
+}
+document.addEventListener('click', e => { if(e.target.closest('#verc')) verCheckNow(); });
 function showUpdateBar(){
   const bar = $('#upd-bar');
   if(!bar || bar.classList.contains('on')) return;
@@ -5899,47 +5934,61 @@ function unitBlock(kind, label){
     <div class="useg">${set.opts.map(([v,l]) =>
       `<button class="${S.units[kind] === v ? 'on' : ''}" data-unit="${kind}" data-val="${v}">${l}</button>`).join('')}</div>`;
 }
+/* row icons in Settings, drawn like the Bible app's: a tinted tile, a label,
+   the current value under it, and a chevron */
+const SET_IC = {
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  layout:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="7" height="6" rx="1.5"/><rect x="13" y="14" width="7" height="6" rx="1.5"/></svg>',
+  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>'
+};
+const setRow = (id, ic, label, val) => `<button class="lrow" id="${id}"><span class="mi">${SET_IC[ic]}</span>
+  <span class="lbl">${label}${val ? `<small>${esc(val)}</small>` : ''}</span><span class="chev">›</span></button>`;
+/* Settings, top to bottom: the account and the version (as in the Bible
+   app), then what is changed most (reminders and layout), the models, units,
+   language, help, and sharing. Each section's title sits above its card. */
 function drawSettings(){
   const body = $('#set-body');
   body.innerHTML = `
+    <h4 class="set-h">${t('acctTitle')}</h4>
     <div class="group" id="acct-box"></div>
-    <div class="group">
-      <h4>${t('langSection')}</h4>
-      <div class="lang-row">${[['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']].map(([k, n]) =>
-        `<button data-setlang="${k}" class="${S.lang === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    ${verCard()}
+    <div class="ver-links"><a href="#" id="set-whatsnew">${t('whatsNew')}</a></div>
+    <h4 class="set-h">${t('secShow')}</h4>
+    <div class="group list">
+      ${setRow('set-notify', 'bell', t('ntEntry'), notifySummary())}
+      ${setRow('set-layout', 'layout', t('lyEntry'), layoutSummary())}
     </div>
+    <h4 class="set-h">${t('secModels')}</h4>
     <div class="group">
-      <h4>${t('unitSection')}</h4>
-      ${unitBlock('temp', t('tempU'))}${unitBlock('wind', t('windU'))}${unitBlock('rain', t('rainU'))}
-      <div style="height:6px"></div>
-    </div>
-    <div class="group">
-      <h4>${t('defModel')}</h4><p>${t('defModelD')}</p>
-      <div class="chiprow" style="margin-bottom:8px">
-        ${MODELS.map(m => `<button class="${m.id === S.defaultModel ? 'on' : ''}" data-def="${m.id}"
-          style="display:inline-flex;align-items:center;gap:7px;background:${m.id === S.defaultModel ? '#fff' : 'rgba(255,255,255,.08)'};color:${m.id === S.defaultModel ? '#141b3d' : '#9aa4c8'}">
+      <div class="sub"><b>${t('defModel')}</b><p>${t('defModelD')}</p></div>
+      <div class="chiprow mchips">
+        ${MODELS.map(m => `<button class="${m.id === S.defaultModel ? 'on' : ''}" data-def="${m.id}">
           <span class="mdot" style="background:${m.color}"></span>${m.short}</button>`).join('')}
       </div>
-    </div>
-    <div class="group">
-      <button class="nt-row" id="set-notify"><b>${t('ntEntry')}</b>
-        <span class="val">${esc(notifySummary())}</span><span class="chev">›</span></button>
-    </div>
-    <div class="group">
-      <button class="nt-row" id="set-layout"><b>${t('lyEntry')}</b>
-        <span class="val">${esc(layoutSummary())}</span><span class="chev">›</span></button>
-    </div>
-    <div class="group">
-      <h4>${t('cmpSection')}</h4><p>${t('cmpD')}</p>
+      <div class="sub sep"><b>${t('cmpSection')}</b><p>${t('cmpD')}</p></div>
       ${MODELS.map(m => `<div class="row">
         <span class="mdot" style="background:${m.color}"></span>
         <span class="txt"><b>${m.short}</b><small>${m.org[S.lang]}</small></span>
         <button class="check ${S.compare.includes(m.id) ? 'on' : ''}" data-cmp="${m.id}">
           <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>`).join('')}
     </div>
+    <h4 class="set-h">${t('unitSection')}</h4>
+    <div class="group units">
+      ${unitBlock('temp', t('tempU'))}${unitBlock('wind', t('windU'))}${unitBlock('rain', t('rainU'))}
+    </div>
+    <h4 class="set-h">${t('langSection')}</h4>
     <div class="group">
-      <button class="nt-row" id="set-about"><b>${t('aboutEntry')}</b>
-        <span class="val">${t('version')} ${APP_VERSION}</span><span class="chev">›</span></button>
+      <div class="lang-row">${[['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']].map(([k, n]) =>
+        `<button data-setlang="${k}" class="${S.lang === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    </div>
+    <h4 class="set-h">${t('about')}</h4>
+    <div class="group list">${setRow('set-about', 'info', t('aboutEntry'), '')}</div>
+    <h4 class="set-h">${t('shareSec')}</h4>
+    <div class="group share-set">
+      <img class="qr" src="qr.svg" alt="${esc(t('qrAlt'))}" width="200" height="200">
+      <p class="share-cap">${t('qrCap')}</p>
+      <p class="share-url">${esc(APP_URL.replace(/^https:\/\//, ''))}</p>
+      <button class="cta" id="set-share">${t('shareApp')}</button>
     </div>`;
   wireAcct();
   $$('#set-body [data-setlang]').forEach(b => b.addEventListener('click', () => {
@@ -5948,6 +5997,7 @@ function drawSettings(){
   }));
   /* one sheet swaps for the other, as every sheet change here does */
   $('#set-about').addEventListener('click', () => { drawInfo(); show('#sheet-info'); });
+  $('#set-share').addEventListener('click', shareApp);
   const nb = $('#set-notify');
   /* closeSheetNow, not hide: hide() rewinds history and would race the entry
      openNotify is about to take over */
@@ -5992,9 +6042,6 @@ function acctFixImgs(root){
     if(img.complete && !img.naturalWidth) img.remove();
   });
 }
-function acctStatusText(){
-  return {syncing:t('syncing'), synced:t('synced'), offline:t('syncOffline'), error:t('syncError'), denied:t('syncDenied')}[acctState] || t('syncOn');
-}
 /* Signed in, the Settings button shows the Google picture instead of the
    gear, as the Bible app does. */
 let dockGear = null;
@@ -6036,23 +6083,70 @@ async function acctTapSignIn(btn){
   }
   finally{ if(btn.isConnected){ btn.disabled = false; if(label) label.textContent = was; } }
 }
+const ACCT_IC = {
+  sync:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg>',
+  out:'<svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+/* the chip beside the name, as in the Bible app's Settings */
+function acctChip(){
+  const st = acctState;
+  if(st === 'synced') return `<span class="st ok">${ACCT_IC.check}${t('stOk')}</span>`;
+  if(st === 'syncing' || (st === 'idle' && acctOnline())) return `<span class="st busy">${ACCT_IC.sync}${t('stBusy')}</span>`;
+  if(st === 'offline') return `<span class="st warn">${t('stOff')}</span>`;
+  if(st === 'denied') return `<span class="st warn">${t('stDenied')}</span>`;
+  if(st === 'error') return `<span class="st warn">${t('stErr')}</span>`;
+  return '';
+}
+/* under Sync now: the date and time of the last sync that went through, and
+   what syncs; or why it is not syncing */
+function acctSyncLine(){
+  const st = acctState;
+  if(st === 'syncing') return t('syncing');
+  if(st === 'offline') return t('syncOffline');
+  if(st === 'error') return t('syncError');
+  if(st === 'denied') return t('syncDenied');
+  const at = acctLastSync();
+  const when = at ? t('lastSync')(new Date(at).toLocaleString(locale(), {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false})) : t('notSynced');
+  return when + ' \u00b7 ' + t('syncWhat');
+}
+function acctPaintSync(){
+  const chip = $('#acct-st'), sub = $('#acct-sub'), now = $('#acct-now');
+  if(chip) chip.innerHTML = acctChip();
+  if(sub) sub.textContent = acctSyncLine();
+  if(now) now.classList.toggle('spin', acctState === 'syncing');
+}
+let acctAskOut = false;
 function wireAcct(){
   const box = $('#acct-box'); if(!box) return;
   const u = acctUser();
+  if(!u) acctAskOut = false;
   box.innerHTML = u
-    ? `<h4>${t('acctTitle')}</h4>
-       <div class="acct-row">${acctAvatar(u, 'acct-av')}
-         <div class="acct-main"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div>
-         <button class="acct-btn" id="acct-out">${t('signOut')}</button></div>
-       <div class="acct-sync"><span id="acct-st">${esc(acctStatusText())}</span>
-         <button class="acct-btn ghost" id="acct-now">${t('syncNow')}</button></div>`
-    : `<h4>${t('acctTitle')}</h4><p>${t('acctSub')}</p>
+    ? `<div class="acct">
+         <div class="acct-me">${acctAvatar(u, 'acct-av')}
+           <span class="acct-main"><b>${esc(u.name || u.email)}</b>${u.name && u.email ? `<small>${esc(u.email)}</small>` : ''}</span>
+           <span id="acct-st">${acctChip()}</span></div>
+         <button id="acct-now" class="${acctState === 'syncing' ? 'spin' : ''}"><span class="mi">${ACCT_IC.sync}</span>
+           <span class="lbl">${t('syncNow')}<small id="acct-sub">${esc(acctSyncLine())}</small></span></button>
+         ${acctAskOut
+           ? `<div class="ask"><p><b>${t('outAskT')}</b>${t('outAsk')}</p>
+               <div class="row"><button id="out-no">${t('outNo')}</button><button class="danger" id="out-yes">${t('signOut')}</button></div></div>`
+           : `<button class="out" id="acct-out"><span class="mi">${ACCT_IC.out}</span><span class="lbl">${t('signOut')}</span></button>`}
+       </div>`
+    : `<p>${t('acctSub')}</p>
        <button class="g-btn" id="acct-in">${GOOGLE_G}<span>${t('signInG')}</span></button>`;
   acctFixImgs(box);
   const out = $('#acct-out');
-  if(out) out.addEventListener('click', async () => { out.disabled = true; await acctSignOut(); toast(t('signedOut')); });
+  if(out) out.addEventListener('click', () => { acctAskOut = true; wireAcct(); });
+  const no = $('#out-no');
+  if(no) no.addEventListener('click', () => { acctAskOut = false; wireAcct(); });
+  const yes = $('#out-yes');
+  if(yes) yes.addEventListener('click', async () => { yes.disabled = true; acctAskOut = false; await acctSignOut(); toast(t('signedOut')); });
   const now = $('#acct-now');
-  if(now) now.addEventListener('click', () => { acctFirebase().then(() => acctSync()).catch(() => toast(t('syncOffline'))); });
+  if(now) now.addEventListener('click', () => {
+    if(!navigator.onLine){ acctSetState('offline'); return; }
+    acctFirebase().then(() => acctSync()).catch(() => acctSetState('offline'));
+  });
   const inb = $('#acct-in');
   if(inb){ inb.addEventListener('click', () => acctTapSignIn(inb)); acctWarm(); }
 }
@@ -6070,20 +6164,22 @@ function acctApplyPlaces(list){
   if(S.notify && S.notify.enabled) scheduleSync();
 }
 /* Settings from the account (account.js acctApplySet): the card layout, the
-   reminder times and rules, the units and the models compared. Whether
+   reminder times and rules, the units, the default model and the models
+   compared. Whether
    reminders are on stays this phone's, since each phone asks its own
    permission. */
 function acctApplySettings(take){
-  const units = JSON.stringify(S.units);
+  const units = JSON.stringify(S.units), model = S.defaultModel;
   if('layout' in take) S.layout = take.layout && typeof take.layout === 'object' ? take.layout : null;
   if('reminders' in take && take.reminders && typeof take.reminders === 'object')
     S.notify = Object.assign({}, take.reminders, {enabled:!!(S.notify && S.notify.enabled)});
   if('prefs' in take && take.prefs && typeof take.prefs === 'object'){
     if(take.prefs.units && typeof take.prefs.units === 'object') S.units = Object.assign({}, take.prefs.units);
     if(Array.isArray(take.prefs.compare)) S.compare = take.prefs.compare.slice();
+    if(typeof take.prefs.defaultModel === 'string') S.defaultModel = take.prefs.defaultModel;
   }
   sanitizeState(); saveNow();
-  if(JSON.stringify(S.units) !== units){
+  if(JSON.stringify(S.units) !== units || S.defaultModel !== model){
     Object.keys(cache).forEach(x => delete cache[x]);
     renderList(); refreshPins(); loadAll();
     if(D.loc && $('#detail').classList.contains('on')){ D.acc = null; D.ext = null; loadDetail(); }
@@ -6094,7 +6190,7 @@ function acctApplySettings(take){
   if('reminders' in take || 'prefs' in take) resyncReminders();
 }
 acctListen(kind => {
-  if(kind === 'status'){ const st = $('#acct-st'); if(st) st.textContent = acctStatusText(); return; }
+  if(kind === 'status'){ acctPaintSync(); return; }
   if(kind === 'signedin' || kind === 'user'){
     paintDockAvatar();
     if(openSheetId === '#sheet-set') wireAcct();
@@ -6331,7 +6427,7 @@ function maybeShowReleaseNotes(){
 $('#rel-done').addEventListener('click', hide);
 /* About → the whole list, any time */
 document.addEventListener('click', e => {
-  if(!e.target.closest('#rel-all')) return;
+  if(!e.target.closest('#rel-all, #set-whatsnew')) return;
   e.preventDefault();
   drawReleases(RELEASES);
   show('#sheet-rel');
