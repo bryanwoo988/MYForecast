@@ -137,3 +137,33 @@ test('图例的颜色带跟颜色表一致', () => {
   assert.strictEqual(F.fcLegendPos(0.1), 0);
   assert.strictEqual(F.fcLegendPos(50), 1);
 });
+
+test('next hour at one place: pixel, rain carried forward, summary', () => {
+  const F = require('../forecastlogic.js');
+  // radar pixel of a place
+  assert.deepStrictEqual(F.fcLatLonPx(9, 97, 9.178, 96.925, 53.471, 45.323, 1100, 570), {x:3, y:9});
+  assert.strictEqual(F.fcLatLonPx(20, 97, 9.178, 96.925, 53.471, 45.323, 1100, 570), null);
+  // a shower 10 px west, moving east 0.5 px a minute, reaches x=20 in 20 minutes
+  const W = 40, H = 20, map = new Uint8Array(W * H);
+  map[10 * W + 10] = 7;
+  const field = {nx:1, ny:1, cell:64, u:[0.5], v:[0], measured:[true]};
+  assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 0, 1), 0);
+  assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 20, 1), 7);
+  assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 60, 1), null);   // comes from off the radar
+  // summaries
+  const T = 1e12, st = mms => mms.map((mm, k) => ({ms:T + k * 600000, mm}));
+  assert.deepStrictEqual(F.fcNextHourSummary(st([0, 0, 0]), T), {state:'dry', ms:null});
+  assert.deepStrictEqual(F.fcNextHourSummary(st([0, 0, 2, 3]), T), {state:'starts', ms:T + 1200000});
+  assert.deepStrictEqual(F.fcNextHourSummary(st([2, 1, 0, 0]), T), {state:'stops', ms:T + 1200000});
+  assert.deepStrictEqual(F.fcNextHourSummary(st([2, 2]), T), {state:'rain', ms:null});
+  assert.strictEqual(F.fcNextHourSummary([], T), null);
+  // old steps (over ten minutes ago) are left out
+  assert.strictEqual(F.fcNextHourSummary(st([5, 0, 0]), T + 1300000).state, 'dry');
+});
+
+test('US AQI levels', () => {
+  const {aqiLevel, AQI_COLORS} = require('../forecastlogic.js');
+  assert.deepStrictEqual([0, 50, 51, 100, 101, 150, 151, 200, 201, 300, 301].map(aqiLevel), [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5]);
+  assert.strictEqual(aqiLevel(null), null);
+  assert.strictEqual(AQI_COLORS.length, 6);
+});

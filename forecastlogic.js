@@ -391,6 +391,68 @@ function fcTicks(count, want){
   return out;
 }
 
+/* ---- next hour at one place, for the detail page ---- */
+
+/* the radar image pixel of a place, or null outside the image. The image is
+   a plain lat/lon grid (overlaylogic.js) */
+function fcLatLonPx(lat, lon, lat0, lon0, pxLat, pxLon, W, H){
+  if(!isFinite(lat) || !isFinite(lon)) return null;
+  var x = (lon - lon0) * pxLon, y = (lat0 - lat) * pxLat;
+  if(x < 0 || y < 0 || x >= W || y >= H) return null;
+  return {x:Math.floor(x), y:Math.floor(y)};
+}
+/* The rain band at (x, y) `minutes` ahead: the newest map read where that
+   rain is coming from along the motion field, taking the heaviest band
+   within `r` pixels (2 px is about 3 km), so a shower passing just beside
+   the place still counts. null when that point is off the radar. */
+function fcPointRain(map, W, H, field, x, y, minutes, r){
+  var vec = minutes ? fcFieldAt(field, x, y) : [0, 0];
+  var cx = Math.round(x - vec[0] * minutes), cy = Math.round(y - vec[1] * minutes);
+  if(cx < 0 || cy < 0 || cx >= W || cy >= H) return null;
+  var best = 0;
+  for(var yy = Math.max(0, cy - r); yy <= Math.min(H - 1, cy + r); yy++)
+    for(var xx = Math.max(0, cx - r); xx <= Math.min(W - 1, cx + r); xx++){
+      var dx = xx - cx, dy = yy - cy;
+      if(dx * dx + dy * dy > r * r) continue;
+      var v = map[yy * W + xx];
+      if(v > best) best = v;
+    }
+  return best;
+}
+/* What the next hour comes to, like Apple's next-hour line: `steps` are
+   {ms, mm} ten minutes apart (mm null where unknown). Only steps from ten
+   minutes ago on count. Returns {state, ms}: 'dry' (no rain all hour),
+   'starts' (dry now, rain from ms), 'stops' (raining now, stops at ms) or
+   'rain' (raining all hour). */
+function fcNextHourSummary(steps, nowMs){
+  var list = (Array.isArray(steps) ? steps : []).filter(function(s){
+    return s && isFinite(s.ms) && s.ms >= nowMs - 10 * 60000 && typeof s.mm === 'number';
+  });
+  if(!list.length) return null;
+  var wet = function(s){ return s.mm >= FC_MIN_MM; };
+  var i;
+  if(wet(list[0])){
+    for(i = 1; i < list.length; i++) if(!wet(list[i])) return {state:'stops', ms:list[i].ms};
+    return {state:'rain', ms:null};
+  }
+  for(i = 1; i < list.length; i++) if(wet(list[i])) return {state:'starts', ms:list[i].ms};
+  return {state:'dry', ms:null};
+}
+
+/* ---- air quality ---- */
+/* US AQI level, 0 good … 5 hazardous (EPA breakpoints) */
+function aqiLevel(v){
+  if(typeof v !== 'number' || !isFinite(v)) return null;
+  if(v <= 50) return 0;
+  if(v <= 100) return 1;
+  if(v <= 150) return 2;
+  if(v <= 200) return 3;
+  if(v <= 300) return 4;
+  return 5;
+}
+var AQI_COLORS = ['#3ecf6e', '#f2d33c', '#f59a3a', '#ef4d4d', '#a15ad8', '#8b2a3e'];
+
 if(typeof module !== 'undefined') module.exports = {FC_STOPS, FC_BANDS, FC_MIN_MM, FC_GRID_N, FC_HOURS, fcColor, fcLegendPos,
   fcLegendGradient, fcRadarBandMm, fcBandRgba, fcHalfMask, fcShrink, fcBlockShift, fcMotionField, fcSmooth, fcFieldAt, fcAdvect,
-  fcNowcastTimes, fcGridFor, fcGridCovers, fcGridUrl, fcGridFrames, fcGridRgba, fcTicks};
+  fcNowcastTimes, fcGridFor, fcGridCovers, fcGridUrl, fcGridFrames, fcGridRgba, fcTicks,
+  fcLatLonPx, fcPointRain, fcNextHourSummary, aqiLevel, AQI_COLORS};
