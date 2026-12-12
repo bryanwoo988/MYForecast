@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.41.0';
+const APP_VERSION = '3.42.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.41.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.42.0', date:'2026-12-12', time:'22:25',
+   zh:['「下一小时降雨」的图可以互动了：按住图表左右拖，会出现一条线，显示那个时间、小雨／中雨／大雨和大约几毫米一小时；手指放开就消失。'],
+   en:['The next-hour rain chart is now interactive: touch and drag along it and a line shows the time, light, moderate or heavy rain, and about how many mm an hour; it goes when you lift your finger.'],
+   ms:['Carta hujan sejam akan datang kini interaktif: sentuh dan seret sepanjangnya dan satu garis menunjukkan masa, hujan ringan, sederhana atau lebat, dan kira-kira berapa mm sejam; ia hilang apabila jari diangkat.']},
   {v:'3.41.0', date:'2026-12-12', time:'22:45',
    zh:['可以用 Google 登录了（不登录也照常使用）。登录后，你存的地点会在每支手机自动同步，换新手机登录就找得回来。', '第一次登录时，这支手机上已经存的地点会合并上去，不会不见；在一支手机删掉的地点，其他手机也会删掉。', '登录后，右下角「设置」的图标会变成你的 Google 头像。', '开 App 时，开场画面之后会有一个欢迎页，可以选语言、用 Google 登录，或按「先不登录」。'],
    en:['You can now sign in with Google (everything still works without it). Once signed in, your saved places stay in step on every phone, and come back when you sign in on a new one.', 'On your first sign-in, the places already on this phone are added to your account, not lost; a place deleted on one phone is deleted on the others too.', 'When you are signed in, the Settings button at bottom right shows your Google picture.', 'After the splash screen there is now a welcome page where you can pick the language, sign in with Google, or choose Not now.'],
@@ -619,7 +623,7 @@ zh:{
   unavail:'这个地点没有该模式数据', avail:'可用',
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
   myTime:'马来西亚时间', hiLo:'最高/最低', modelWord:'模式', chanceBM:'机率 Best Match', lyNextHour:'下一小时降雨', lyAir:'空气质量',
-  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRadarDry:'雷达这一小时没看到雨云', nhDryWin:(a, b) => a + ' 到 ' + b + ' 不会下雨', nhRadarDryWin:(a, b) => '雷达看 ' + a + ' 到 ' + b + ' 没有雨云', nhAllWin:(lv, a, b) => a + ' 到 ' + b + ' 都是' + lv, nhStill:b => '到 ' + b + ' 还在下', nhUpd:h => '雷达更新于 ' + h, nhButModel:p => '不过预报说这个钟头有 ' + p + '% 机率下雨。雷达只看得到已经形成的雨云，雷雨可能突然冒出来，出门最好带伞。', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
+  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRadarDry:'雷达这一小时没看到雨云', nhDryWin:(a, b) => a + ' 到 ' + b + ' 不会下雨', nhRadarDryWin:(a, b) => '雷达看 ' + a + ' 到 ' + b + ' 没有雨云', nhAllWin:(lv, a, b) => a + ' 到 ' + b + ' 都是' + lv, nhStill:b => '到 ' + b + ' 还在下', nhUpd:h => '雷达更新于 ' + h, nhNoRain:'没有雨', nhTouch:'按住图表左右拖，可以看每个时间的雨量。', nhButModel:p => '不过预报说这个钟头有 ' + p + '% 机率下雨。雷达只看得到已经形成的雨云，雷雨可能突然冒出来，出门最好带伞。', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
   nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
@@ -772,7 +776,7 @@ en:{
   unavail:'No data for this location', avail:'Available',
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
   myTime:'Malaysia time', hiLo:'High/Low', modelWord:'Model', chanceBM:'chance Best Match', lyNextHour:'Next-hour rain', lyAir:'Air quality',
-  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRadarDry:'Radar sees no rain clouds for the next hour', nhDryWin:(a, b) => 'No rain from ' + a + ' to ' + b, nhRadarDryWin:(a, b) => 'Radar sees no rain clouds from ' + a + ' to ' + b, nhAllWin:(lv, a, b) => lv + ' from ' + a + ' to ' + b, nhStill:b => 'still raining at ' + b, nhUpd:h => 'Radar updated ' + h, nhButModel:p => 'But the forecast gives this hour a ' + p + '% chance of rain. Radar only sees rain clouds that have already formed, and a storm can build quickly, so an umbrella is a good idea.', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
+  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRadarDry:'Radar sees no rain clouds for the next hour', nhDryWin:(a, b) => 'No rain from ' + a + ' to ' + b, nhRadarDryWin:(a, b) => 'Radar sees no rain clouds from ' + a + ' to ' + b, nhAllWin:(lv, a, b) => lv + ' from ' + a + ' to ' + b, nhStill:b => 'still raining at ' + b, nhUpd:h => 'Radar updated ' + h, nhNoRain:'No rain', nhTouch:'Touch and drag along the chart to read the rain at each time. ', nhButModel:p => 'But the forecast gives this hour a ' + p + '% chance of rain. Radar only sees rain clouds that have already formed, and a storm can build quickly, so an umbrella is a good idea.', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
   nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
@@ -925,7 +929,7 @@ ms:{
   unavail:'Tiada data untuk lokasi ini', avail:'Ada',
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
   myTime:'waktu Malaysia', hiLo:'Tinggi/Rendah', modelWord:'Model', chanceBM:'peluang Best Match', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
-  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRadarDry:'Radar tidak nampak awan hujan untuk sejam akan datang', nhDryWin:(a, b) => 'Tiada hujan dari ' + a + ' hingga ' + b, nhRadarDryWin:(a, b) => 'Radar tidak nampak awan hujan dari ' + a + ' hingga ' + b, nhAllWin:(lv, a, b) => lv + ' dari ' + a + ' hingga ' + b, nhStill:b => 'masih hujan pada ' + b, nhUpd:h => 'Radar dikemas kini ' + h, nhButModel:p => 'Tetapi ramalan memberi jam ini ' + p + '% peluang hujan. Radar hanya nampak awan hujan yang sudah terbentuk, dan ribut boleh terbentuk dengan cepat, jadi baik bawa payung.', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
+  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRadarDry:'Radar tidak nampak awan hujan untuk sejam akan datang', nhDryWin:(a, b) => 'Tiada hujan dari ' + a + ' hingga ' + b, nhRadarDryWin:(a, b) => 'Radar tidak nampak awan hujan dari ' + a + ' hingga ' + b, nhAllWin:(lv, a, b) => lv + ' dari ' + a + ' hingga ' + b, nhStill:b => 'masih hujan pada ' + b, nhUpd:h => 'Radar dikemas kini ' + h, nhNoRain:'Tiada hujan', nhTouch:'Sentuh dan seret sepanjang carta untuk melihat hujan pada setiap masa. ', nhButModel:p => 'Tetapi ramalan memberi jam ini ' + p + '% peluang hujan. Radar hanya nampak awan hujan yang sudah terbentuk, dan ribut boleh terbentuk dengan cepat, jadi baik bawa payung.', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
   nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
@@ -3953,10 +3957,12 @@ function renderNextHour(){
   /* from now to an hour from now, whatever time the newest radar image is */
   const nowMs = Date.now();
   const steps = fcWindowSteps(D.nh.steps, nowMs, 60);
+  D.nhWin = steps;
   const upd = `<p class="nh-upd">${esc(t('nhUpd')(hhmm(tNewest)))}</p>`;
   if(!steps.length) return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
-  const info = `<details class="nh-info"><summary aria-label="${esc(t('nhInfo'))}">i</summary>
-      <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></details>`;
+  const infoFor = touch => `<details class="nh-info"><summary aria-label="${esc(t('nhInfo'))}">i</summary>
+      <p class="src-note">${touch ? esc(t('nhTouch')) : ''}${esc(t('nhSrc')(hhmm(tNewest)))}</p></details>`;
+  const info = infoFor(false);
   /* A dry hour gets no chart: a flat line under three empty level lines read
      as something to decode. And when the forecast still gives this hour a
      high chance, say so here, or the card and the hour strip under it look
@@ -3987,7 +3993,7 @@ function renderNextHour(){
   const labs = `<span class="nh-now l" style="left:0%">${esc(t('ovNow'))}</span>`
     + [2, 4, 6].map(k => `<span${k === 6 ? ' class="r"' : ''} style="left:${(k / 6 * 100).toFixed(1)}%">${hhmm(nowMs + k * 600000)}</span>`).join('');
   return `<div class="glass nh">${head}
-    ${info}
+    ${infoFor(true)}
     <p class="nh-sum">${esc(nhTitleText(steps))}</p>
     <div class="nh-chart">
       <svg viewBox="0 0 ${NH_W} ${NH_H}" preserveAspectRatio="none" aria-hidden="true">
@@ -3999,9 +4005,59 @@ function renderNextHour(){
         <path d="${curve}" fill="none" stroke="#5ac8fa" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
       </svg>
       <div class="nh-levels">${lines.map(l => l.lab).join('')}</div>
+      <div class="nh-cur"></div><i class="nh-dot"></i><div class="nh-tip"></div>
     </div>
     <div class="nh-ticks">${ticks}</div>
     <div class="nh-axis2">${labs}</div>${upd}</div>`;
+}
+
+/* Touch the next-hour chart and drag: a line follows the finger with the
+   time, the level and the rain rate at that moment, as in Apple Weather.
+   It goes when the finger lifts. touch-action pan-y leaves an up-or-down
+   swipe to the page, so the chart never traps the scroll. */
+const nhRate = mm => S.units.rain === 'inch' ? (mm / 25.4).toFixed(2) + ' in/h' : mm.toFixed(1) + ' mm/h';
+function nhAt(steps, ms){
+  for(let i = 1; i < steps.length; i++){
+    const a = steps[i - 1], b = steps[i];
+    if(ms <= b.ms){
+      const va = nz(a.mm) ? a.mm : 0, vb = nz(b.mm) ? b.mm : 0;
+      return va + (vb - va) * (ms - a.ms) / Math.max(1, b.ms - a.ms);
+    }
+  }
+  const last = steps[steps.length - 1];
+  return last && nz(last.mm) ? last.mm : 0;
+}
+function bindNextHour(){
+  const box = $('#d-body .nh-chart'), steps = D.nhWin;
+  if(!box || !steps || steps.length < 2) return;
+  const cur = box.querySelector('.nh-cur'), dot = box.querySelector('.nh-dot'), tip = box.querySelector('.nh-tip');
+  const x0 = steps[0].ms, x1 = steps[steps.length - 1].ms;
+  let down = false;
+  const at = ev => {
+    const r = box.getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+    /* snap to the minute, so the time read out is a clock time */
+    const ms = Math.round((x0 + f * (x1 - x0)) / 60000) * 60000;
+    const mm = nhAt(steps, ms), lv = fcRainLevel(mm);
+    const y = 1 - fcChartPos(lv ? mm : 0) * (NH_H - 4) / NH_H;
+    const pct = (f * 100).toFixed(2) + '%';
+    cur.style.left = dot.style.left = pct;
+    dot.style.top = (y * 100).toFixed(2) + '%';
+    const name = lv ? t('nhLv')[lv] : t('nhNoRain');
+    tip.innerHTML = `<b>${hhmm(ms)}</b><span>${esc(name.charAt(0).toUpperCase() + name.slice(1))}${lv ? ' · ≈ ' + nhRate(mm) : ''}</span>`;
+    tip.style.left = Math.max(16, Math.min(84, f * 100)).toFixed(2) + '%';
+    box.classList.add('scrub');
+  };
+  const end = () => { down = false; box.classList.remove('scrub'); };
+  box.addEventListener('pointerdown', ev => {
+    down = true;
+    try{ box.setPointerCapture(ev.pointerId); }catch(e){}
+    at(ev);
+  });
+  box.addEventListener('pointermove', ev => { if(down || ev.pointerType === 'mouse') at(ev); });
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+  box.addEventListener('pointerleave', ev => { if(ev.pointerType === 'mouse') end(); });
 }
 
 /* ----- Air quality (US AQI, Open-Meteo CAMS) ----- */
@@ -4066,6 +4122,7 @@ function paintDetail(){
     </div>`;
   bindDayStrip();
   bindHourStrip();
+  bindNextHour();
   bindTenDay();
   bindModelChips();
   buildChart('#ch-temp', {vari:'temp', fill:true, marks:true});
