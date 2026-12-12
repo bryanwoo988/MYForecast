@@ -50,10 +50,10 @@ npx wrangler login
 
 ## Google 登录与地点同步（Firebase）
 
-登录是可选的。用的是 English app 同一个 Firebase 项目 `english-988`（同一个 Google 账户在两个 App 里是同一个人），设定在 `account.js` 的 `ACCT_CONFIG`，这些值本来就是公开的。
+登录是可选的。用的是 CompareCast 自己的 Firebase 项目 `comparecast-988`（v3.46.3 起；之前借用 English app 的 `english-988`），设定在 `account.js` 的 `ACCT_CONFIG`，这些值本来就是公开的。
 
-- **Authentication**：Google 登录。`bryanwoo988.github.io` 已经在「Authorized domains」里（English app 也在这个网域）。
-- **Firestore**：每个人的地点存成一份文件 `comparecast/{uid}`（`places`、`del`、`updatedAt`），跟 English app 的 `users/{uid}` 分开，互不覆盖。
+- **Authentication**：Google 登录。`bryanwoo988.github.io` 要在「Authorized domains」里（已加）。
+- **Firestore**：每个人的地点存成一份文件 `comparecast/{uid}`（`places`、`del`、`updatedAt`），只有本人能读写。
 - 只同步地点；语言、单位、提醒设定留在各自的手机上。
 - 合并规则在 `placesync.js`（有测试）：两边都有的保留这支手机的版本；一边删掉的两边都删；两支手机在同一个位置各加了一个，只留一个。
 

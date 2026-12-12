@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.46.2';
+const APP_VERSION = '3.46.3';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.46.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.46.3', date:'2026-12-13', time:'05:57',
+   zh:['Google 登录改用 CompareCast 自己的 Firebase 项目，不再借用 English app 的。已经登录的人会被登出一次，请在设置最上面再登录一次。手机上的地点不会不见，登录后会自动存到新的地方。'],
+   en:['Sign in with Google now uses CompareCast\u2019s own Firebase project instead of the English app\u2019s. If you were signed in, you are signed out once: sign in again at the top of Settings. Your places stay on this phone and are saved to the new place once you sign in.'],
+   ms:['Log masuk dengan Google kini menggunakan projek Firebase CompareCast sendiri, bukan lagi projek aplikasi English. Jika anda sudah log masuk, anda akan dilog keluar sekali: log masuk semula di bahagian atas Tetapan. Tempat anda kekal di telefon ini dan disimpan ke tempat baharu selepas anda log masuk.']},
   {v:'3.46.2', date:'2026-12-13', time:'05:32',
    zh:['地点详情页最上面不再有一条深色的横线：页面在最上面时，天空一直连到屏幕顶端，像苹果天气。往下滑之后，按钮后面才会出现深色底，让内容看得清楚。', '日期那一条改成半透明，云和天空会在后面继续，不再被切成上下两段。滑到顶部贴住时，才变回深色底，让下面滑过的卡片不会挡到日期。'],
    en:['No more dark band across the top of the place page: at the top of the page the sky now runs right up to the top of the screen, like Apple Weather. The dark backing behind the buttons only appears once you scroll, so content stays readable.', 'The date strip is now see-through, so the sky and clouds carry on behind it instead of being cut in two. It turns solid only when it sticks at the top, so cards scrolling under it don’t show through the dates.'],
