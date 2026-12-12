@@ -1,6 +1,23 @@
 {
- "v": "3.46.3",
+ "v": "3.46.4",
  "releases": [
+  {
+   "v": "3.46.4",
+   "date": "2026-12-13",
+   "time": "06:05",
+   "zh": [
+    "“用 Google 继续”不会再一直停在“正在打开 Google…”。打开设置或欢迎页时，app 会先把 Google 登录准备好，按下按钮就直接开登录窗口。",
+    "如果登录没有成功，按钮下面会写出原因，按钮也会变回来，可以再按一次。最多等两分钟，不会一直卡住。"
+   ],
+   "en": [
+    "Continue with Google no longer stays on “Opening Google…”. The app now gets Google sign-in ready when Settings or the welcome page opens, so tapping the button opens the sign-in window straight away.",
+    "If sign-in doesn’t work, the reason now shows under the button and the button comes back so you can tap it again. It waits two minutes at most and never stays stuck."
+   ],
+   "ms": [
+    "Teruskan dengan Google tidak lagi tersekat pada “Membuka Google…”. Aplikasi kini menyediakan log masuk Google apabila Tetapan atau halaman alu-aluan dibuka, jadi mengetik butang terus membuka tetingkap log masuk.",
+    "Jika log masuk tidak berjaya, sebabnya kini dipaparkan di bawah butang dan butang kembali seperti biasa supaya anda boleh mengetiknya semula. Ia menunggu paling lama dua minit dan tidak akan tersekat."
+   ]
+  },
   {
    "v": "3.46.3",
    "date": "2026-12-13",
@@ -118,23 +135,6 @@
     "Hujan 1 jam pada peta kini memainkan kira-kira 50 minit radar cerapan dahulu, kemudian sejam yang diunjurkan oleh aplikasi.",
     "“Hujan dari 13:00” pada kad kini “Mungkin hujan dari 13:00”, kerana ia ramalan model. Apabila radar tidak nampak hujan tetapi peluang ramalan tinggi, kad hanya memberi peluang itu dan tidak lagi menyuruh anda membawa payung.",
     "Nota kini menyatakan peraturan mana yang ditetapkan oleh aplikasi sendiri: ikon hujan hanya pada peluang 30% ke atas, dan tahap hujan peringatan, yang bukan skala MetMalaysia. Had gerimis 0.5 mm sejam juga ditetapkan oleh aplikasi; American Meteorological Society menentukan gerimis mengikut saiz titisan."
-   ]
-  },
-  {
-   "v": "3.44.2",
-   "date": "2026-12-12",
-   "time": "22:50",
-   "zh": [
-    "天气字眼按正式来源：英文 Overcast 改成 Apple 天气资料用的 Cloudy，Thunderstorm 改成 Thunderstorms；中文「雷雨」改成中国天气网用的「雷阵雨」。",
-    "雷达图的时间前面加上「约」：气象局的雷达图没有写每一张的时间，App 是按图的更新时间算的。"
-   ],
-   "en": [
-    "Weather words follow official sources: Overcast is now Cloudy and Thunderstorm is Thunderstorms, the names Apple’s weather data uses.",
-    "Radar times now say “about”: MetMalaysia’s radar image does not give each frame’s time, so the app works it out from when the image was updated."
-   ],
-   "ms": [
-    "Perkataan cuaca mengikut sumber rasmi: dalam bahasa Inggeris Overcast kini Cloudy dan Thunderstorm kini Thunderstorms, nama yang digunakan data cuaca Apple.",
-    "Masa radar kini berbunyi “kira-kira”: imej radar MetMalaysia tidak memberi masa setiap imej, jadi aplikasi mengiranya daripada masa imej dikemas kini."
    ]
   }
  ]
