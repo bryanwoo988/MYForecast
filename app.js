@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.39.0';
+const APP_VERSION = '3.39.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.39.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.39.1', date:'2026-12-12', time:'14:05',
+   zh:['「下一小时降雨」的柱子下面加了雨量图例（小雨、中雨、大雨、暴雨），跟地图用同一套颜色：蓝色是小雨，紫色是中雨，黄色是大雨，越接近白色雨越大。'],
+   en:['The next-hour rain chart now has a legend under its bars (light, moderate, heavy, extreme), the same colours as the map: blue is light rain, purple moderate, yellow heavy, and nearer white is heavier still.'],
+   ms:['Carta hujan sejam akan datang kini ada petunjuk di bawah barnya (ringan, sederhana, lebat, sangat lebat), warna yang sama seperti peta: biru hujan ringan, ungu sederhana, kuning lebat, dan lebih putih lebih lebat.']},
   {v:'3.39.0', date:'2026-12-12', time:'13:30',
    zh:['详情页顶部那句总结跟每小时图标用同一个规则：有雨图标的小时才算雨，一个小时是阵雨，连续两个小时以上是有雨。以前总结要 50% 才算，图标 30% 就显示雨，可能总结说不下雨，下面却有雨图标。', '地图的「雷达」改用跟「降雨预报」同一套颜色和图例，同样大的雨在两个图层看起来一样。', '地图上每个地点的点加上天气图标；很可能下雨时，下面写出降雨机率，现在没下的话写几点开始，跟首页卡片一样。', '卡片用的不是 Best Match 时，标签会写「机率 Best Match」，说明降雨机率来自哪里。「下一小时降雨」的来源说明也写清楚：它用雷达，卡片的「几点起有雨」用模式预报，两者可能不同。', '雷达、降雨预报和下一小时降雨的时间一律用马来西亚时间，跟每小时预报一致；手机设在别的时区时，地图会注明「马来西亚时间」。', '准确度排名加进 Best Match，用它自己过去的预报来核对。'],
    en:['The sentence at the top of the detail page now follows the same rule as the hourly icons: only an hour with a rain icon counts, one such hour is a shower and two or more in a row is rain. It used to need a 50% chance while the icons showed rain from 30%, so it could say no rain above hours with rain icons.', 'The map’s “Radar” layer now uses the same colours and legend as “Rain forecast”, so the same rain looks the same on both.', 'Each place on the map now shows a weather icon, and when rain is likely its chance underneath, with the start time if it is dry now, the same as its home card.', 'A card on a model other than Best Match now says “chance Best Match”, so it is clear where the chance of rain comes from. The next-hour chart now says it uses the radar while a card’s “Rain from” uses the model forecast, so the two can differ.', 'Times on the radar, the rain forecast and the next-hour chart are Malaysia time, the same as the hourly forecast; on a phone set to another zone the map says “Malaysia time”.', 'The accuracy ranking now includes Best Match, checked from its own past forecasts.'],
@@ -2295,12 +2299,14 @@ function paintOvlWhen(){
   const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
 }
 
+/* the rain scale shared by the map layers and the next-hour chart: the
+   bands' names where each band starts along the bar */
+function rainScaleHtml(){
+  const labs = FC_BANDS.map((b, i) => `<span style="left:${(fcLegendPos(b[1]) * 100).toFixed(1)}%">${esc(t('ovLv')[i])}</span>`).join('');
+  return `<i style="background:${fcLegendGradient()}"></i><div class="fc-labs">${labs}</div>`;
+}
 function ovlLegend(){
-  if(OVL.kind === 'fc' || OVL.kind === 'radar'){
-    /* the bands' names where each band starts along the bar */
-    const labs = FC_BANDS.map((b, i) => `<span style="left:${(fcLegendPos(b[1]) * 100).toFixed(1)}%">${esc(t('ovLv')[i])}</span>`).join('');
-    return `<i style="background:${fcLegendGradient()}"></i><div class="fc-labs">${labs}</div>`;
-  }
+  if(OVL.kind === 'fc' || OVL.kind === 'radar') return rainScaleHtml();
   return OVL.kind === 'ir'
     ? `<span>${t('ovWarm')}</span><i style="background:linear-gradient(90deg,#222,#fff)"></i><span>${t('ovCold')}</span>`
     : `<span>${t('ovDark')}</span><i style="background:linear-gradient(90deg,#222,#fff)"></i><span>${t('ovBright')}</span>`;
@@ -3867,6 +3873,7 @@ function renderNextHour(){
   const lab = [steps[0], steps[Math.floor(steps.length / 2)], steps[steps.length - 1]].map(st => `<span>${hhmm(st.ms)}</span>`).join('');
   return `<div class="glass nh">${head}<p class="nh-sum">${esc(line)}</p>
     <div class="nh-bars">${bars}</div><div class="nh-axis">${lab}</div>
+    <div class="ovl-legend fc-legend nh-legend">${rainScaleHtml()}</div>
     <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></div>`;
 }
 
