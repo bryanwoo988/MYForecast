@@ -1,6 +1,20 @@
 {
- "v": "3.35.0",
+ "v": "3.36.0",
  "releases": [
+  {
+   "v": "3.36.0",
+   "date": "2026-12-12",
+   "time": "12:10",
+   "zh": [
+    "每小时的天气图标改成跟苹果天气一样：降雨机率低于 30% 的小时显示云，不再显示雨；有雨的小时，在图标和温度中间写出降雨机率。十天预报每一天也一样：图标按当天最湿的一小时和最高降雨机率，有雨的日子在图标下面写出机率。降雨机率来自 Open-Meteo 综合最佳，所以选 ECMWF 这种每 3 小时才有一次雨量的模式时，也不会因为雨量被分到每小时而整天都是雨。"
+   ],
+   "en": [
+    "Hourly weather icons now work like Apple Weather: an hour with under a 30% chance of rain shows cloud instead of rain, and a rain hour shows its chance of rain between the icon and the temperature. The ten-day list does the same for each day: the icon follows the day’s wettest hour and highest chance, and a wet day shows its chance under the icon. The chance comes from Open-Meteo Best Match, so a model like ECMWF, whose rain comes in 3-hour steps spread over each hour, no longer shows rain all day."
+   ],
+   "ms": [
+    "Ikon cuaca setiap jam kini seperti Apple Weather: jam dengan peluang hujan bawah 30% menunjukkan awan, bukan hujan, dan jam hujan menunjukkan peluang hujannya di antara ikon dan suhu. Senarai sepuluh hari juga begitu untuk setiap hari: ikon mengikut jam paling basah dan peluang tertinggi hari itu, dan hari hujan menunjukkan peluangnya di bawah ikon. Peluang itu daripada Open-Meteo Padanan Terbaik, jadi model seperti ECMWF, yang hujannya datang setiap 3 jam dan dibahagikan ke setiap jam, tidak lagi menunjukkan hujan sepanjang hari."
+   ]
+  },
   {
    "v": "3.35.0",
    "date": "2026-12-12",
@@ -109,23 +123,6 @@
    ],
    "ms": [
     "Butang “Kongsi” baharu di atas halaman setiap tempat: menjadikan ramalannya gambar untuk dihantar melalui WhatsApp, dengan hari ini dan esok setiap dua jam (cuaca, hujan, peluang hujan), lima hari seterusnya dan ramalan MetMalaysia"
-   ]
-  },
-  {
-   "v": "3.31.1",
-   "date": "2026-11-12",
-   "time": "07:42",
-   "zh": [
-    "逐小时列表不再自己跳回「现在」：打开页面后马上滑动，之前会被后到的数据拉回去",
-    "气象局官方预报更稳：没网络时查不到县，恢复网络后 1 分钟就会重试（之前要等 6 小时）；刷新失败时保留原来的预报；沙巴、砂拉越对不上县时改用省（Bahagian）预报"
-   ],
-   "en": [
-    "The hourly strip no longer jumps back to “now” by itself: scrolling it right after opening a page used to be undone when more data arrived",
-    "MetMalaysia forecast is steadier: a district lookup that failed offline is retried after a minute (it used to wait six hours); a failed refresh keeps the forecast already shown; in Sabah and Sarawak an unmatched district falls back to the division forecast"
-   ],
-   "ms": [
-    "Jalur setiap jam tidak lagi melompat sendiri ke “sekarang”: menatalnya sejurus selepas membuka halaman dahulu dibatalkan apabila data lain tiba",
-    "Ramalan MetMalaysia lebih stabil: carian daerah yang gagal semasa luar talian dicuba semula selepas seminit (dahulu enam jam); muat semula yang gagal mengekalkan ramalan sedia ada; di Sabah dan Sarawak, daerah yang tidak sepadan menggunakan ramalan bahagian"
    ]
   }
  ]

@@ -183,6 +183,25 @@ function shownCodes(codes, mm){
   return codes.map((c, i) => shownCode(c, mm[i]));
 }
 
+/* An hour shows rain only when rain is also reasonably likely, the way most
+   weather apps do. ECMWF's open data comes in 3-hour steps, and Open-Meteo
+   turns a 3-hour total into hourly amounts, so one shower can put a little
+   rain on every hour around it; the hourly chance (from Best Match) is what
+   tells those hours apart. Below CHANCE_MIN a rain hour shows cloud instead.
+   A thunderstorm is always shown, and so is rain when there is no chance. */
+const CHANCE_MIN = 30;
+const isWetCode = c => typeof c === 'number' && (RAIN_CODES.indexOf(c) >= 0 || c >= 95);
+function shownCodeP(code, mm, prob){
+  const c = shownCode(code, mm);
+  if(typeof prob !== 'number' || !Number.isFinite(prob) || prob >= CHANCE_MIN) return c;
+  return RAIN_CODES.indexOf(c) >= 0 ? 3 : c;
+}
+function shownCodesP(codes, mm, probs){
+  if(!Array.isArray(probs)) return shownCodes(codes, mm);
+  if(!Array.isArray(codes)) return codes;
+  return codes.map((c, i) => shownCodeP(c, Array.isArray(mm) ? mm[i] : null, probs[i]));
+}
+
 function aggregate(hourly, idx){
   const pick = name => {
     const arr = hourly && hourly[name];
@@ -286,4 +305,4 @@ function notesSince(releases, seen){
   return releases.filter(r => cmpVersion(r.v, seen) > 0);
 }
 
-if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
+if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, CHANCE_MIN, isWetCode, shownCodeP, shownCodesP, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};

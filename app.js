@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.35.0';
+const APP_VERSION = '3.36.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.35.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.36.0', date:'2026-12-12', time:'12:10',
+   zh:['每小时的天气图标改成跟苹果天气一样：降雨机率低于 30% 的小时显示云，不再显示雨；有雨的小时，在图标和温度中间写出降雨机率。十天预报每一天也一样：图标按当天最湿的一小时和最高降雨机率，有雨的日子在图标下面写出机率。降雨机率来自 Open-Meteo 综合最佳，所以选 ECMWF 这种每 3 小时才有一次雨量的模式时，也不会因为雨量被分到每小时而整天都是雨。'],
+   en:['Hourly weather icons now work like Apple Weather: an hour with under a 30% chance of rain shows cloud instead of rain, and a rain hour shows its chance of rain between the icon and the temperature. The ten-day list does the same for each day: the icon follows the day\u2019s wettest hour and highest chance, and a wet day shows its chance under the icon. The chance comes from Open-Meteo Best Match, so a model like ECMWF, whose rain comes in 3-hour steps spread over each hour, no longer shows rain all day.'],
+   ms:['Ikon cuaca setiap jam kini seperti Apple Weather: jam dengan peluang hujan bawah 30% menunjukkan awan, bukan hujan, dan jam hujan menunjukkan peluang hujannya di antara ikon dan suhu. Senarai sepuluh hari juga begitu untuk setiap hari: ikon mengikut jam paling basah dan peluang tertinggi hari itu, dan hari hujan menunjukkan peluangnya di bawah ikon. Peluang itu daripada Open-Meteo Padanan Terbaik, jadi model seperti ECMWF, yang hujannya datang setiap 3 jam dan dibahagikan ke setiap jam, tidak lagi menunjukkan hujan sepanjang hari.']},
   {v:'3.35.0', date:'2026-12-12', time:'11:30',
    zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
    en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier. \u201cRain chance\u201d stays as it was; switch it off if you want no reminder for a mere drizzle.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
@@ -2485,7 +2489,9 @@ function paintHead(){
   page.classList.remove('rain','cloud','night','clear');
   if(sum && sum.current){
     const c = sum.current, day = pick(c,'is_day',m.id,true);
-    const code = shownCode(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true));
+    const P = extProbs(), at = typeof c.time === 'string' ? c.time.slice(0, 13) + ':00' : '';
+    const code = shownCodeP(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true),
+                            P && nz(P[at]) ? P[at] : null);
     const w = wmo(code);
     $('#d-icon').innerHTML = icon(iconFor(code, day), 110);
     /* a model with no current temperature used to read as a confident 0° */
@@ -2786,7 +2792,7 @@ function renderTenDay(){
     : new Date(day + 'T12:00:00').toLocaleDateString(locale(), {weekday:'short'});
   const rows = D.hvar === 'rain' ? tenDayRain(dd, hh, g, m, nameOf)
              : D.hvar === 'wind' ? tenDayWind(dd, hh, m, nameOf)
-             : tenDayTemp(dd, g, nameOf);
+             : tenDayTemp(dd, hh, g, m, nameOf);
   return rows ? `<div class="glass tenday">${rows}</div>` : '';
 }
 
@@ -2804,9 +2810,19 @@ function hoursOf(hh, day, arr){
   return out;
 }
 
-function tenDayTemp(dd, g, nameOf){
+function tenDayTemp(dd, hh, g, m, nameOf){
   const mx = g('temperature_2m_max'), mn = g('temperature_2m_min');
   const cd = g('weather_code'), ps = g('precipitation_sum');
+  /* the icon by the day's wettest hour (AMS) and the day's highest chance of
+     rain, as the hourly strip does; the chance under it on a wet day */
+  const H = hh ? pick(hh, 'precipitation', m.id, true) : null;
+  const ex = (D.ext && D.ext !== 'fail') ? D.ext : null;
+  const pp = ex && ex.daily && ex.daily.precipitation_probability_max;
+  const dayCode = (day, i) => {
+    const hrs = hoursOf(hh, day, H), wet = hrs ? hrs.filter(nz) : [];
+    const p = pp && nz(pp[i]) ? pp[i] : null;
+    return {code:shownCodeP(cd ? cd[i] : 3, wet.length ? Math.max.apply(null, wet) : null, p), p};
+  };
   const all = [].concat(mx || [], mn || []).filter(nz);
   if(!all.length) return '';
   const lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
@@ -2816,8 +2832,9 @@ function tenDayTemp(dd, g, nameOf){
     let left = nz(a) ? ((a - lo) / rng) * 100 : 0;
     let wid = nz(a) && nz(b) ? Math.max(6, ((b - a) / rng) * 100) : 0;
     if(left + wid > 100) left = Math.max(0, 100 - wid);
+    const dc = dayCode(day, i);
     return dayRow(i, nameOf(day, i),
-      `<span class="di">${icon(wmo(cd ? cd[i] : 3).i, 28)}</span>
+      `<span class="di">${icon(wmo(dc.code).i, 28)}${isWetCode(dc.code) && dc.p !== null ? `<b class="dpc">${dc.p}%</b>` : ''}</span>
        <span class="dp">${ps && nz(ps[i]) && ps[i] > 0 ? fR(ps[i]) : ''}</span>
        <span class="bar"><i style="left:${left.toFixed(1)}%;width:${wid.toFixed(1)}%"></i></span>
        <span class="dt"><i>${fT(a)}</i>${fT(b)}</span>`);
@@ -2934,6 +2951,17 @@ const HCOL_W = 62, HCOL_GAP = 6, RAIN_H = 46, WIND_H = 36;   /* must match index
 const DROP = '<svg class="hdrop" viewBox="0 0 24 24"><path d="M12 3.2s5 5.6 5 8.8a5 5 0 0 1-10 0c0-3.2 5-8.8 5-8.8z"/></svg>';
 const xOf = k => k * (HCOL_W + HCOL_GAP) + HCOL_W / 2;
 
+/* the hourly chance of rain (Best Match, D.ext) by time, and lined up with a
+   list of times; null while it has not arrived */
+function extProbs(){
+  const ex = D.ext && D.ext !== 'fail' ? D.ext : null;
+  return ex && ex.hourly ? probByTime(ex.hourly.time, ex.hourly.precipitation_probability) : null;
+}
+function probsFor(times){
+  const P = extProbs();
+  return P && Array.isArray(times) ? times.map(tm => nz(P[tm]) ? P[tm] : null) : null;
+}
+
 function renderHourStrip(){
   const d = D.main, m = M(D.loc.model || S.defaultModel);
   const hh = d && d.hourly, dd = d && d.daily;
@@ -3001,9 +3029,11 @@ function renderHourStrip(){
 
   } else {
     for(let k = 0; k < n; k++){
-      const i = start + k;
+      const i = start + k, p = probAt(k);
+      const code = C2 ? shownCodeP(C2[i], R2 ? R2[i] : null, p) : 3;
       cols += `<div class="${cls(k)}">${head(k)}
-        <div class="hi">${icon(iconFor(C2 ? shownCode(C2[i], R2 ? R2[i] : null) : 3, Dy ? Dy[i] : 1), 30)}</div>
+        <div class="hi">${icon(iconFor(code, Dy ? Dy[i] : 1), 30)}</div>
+        <div class="hpc">${isWetCode(code) && p !== null ? p + '%' : ''}</div>
         <div class="ht">${fT(T2 ? T2[i] : null)}</div></div>`;
     }
     sub = `${t('vTemp')} (${uT()})`;
@@ -3272,7 +3302,7 @@ function shareData(){
   const m = M(D.loc.model || S.defaultModel), g = (o, k) => pick(o, k, m.id, true);
   const ext = D.ext && D.ext !== 'fail' ? D.ext : null;
   const h = {time:d.hourly.time, temp:g(d.hourly, 'temperature_2m'), rain:g(d.hourly, 'precipitation'),
-    code:shownCodes(g(d.hourly, 'weather_code'), g(d.hourly, 'precipitation')), isDay:g(d.hourly, 'is_day'),
+    code:shownCodesP(g(d.hourly, 'weather_code'), g(d.hourly, 'precipitation'), probsFor(d.hourly.time)), isDay:g(d.hourly, 'is_day'),
     prob:ext && ext.hourly ? probByTime(ext.hourly.time, ext.hourly.precipitation_probability) : null};
   const dd = d.daily, day = dd.time;
   const daily = {time:day, code:g(dd, 'weather_code'), min:g(dd, 'temperature_2m_min'), max:g(dd, 'temperature_2m_max'),
@@ -3645,7 +3675,7 @@ function seriesForDay(vari){
     const ms = sliceDay(mh.time, dayISO);
     if(ms.start >= 0){
       const mid = D.loc.model || S.defaultModel;
-      const c = shownCodes(pick(mh,'weather_code',mid,true), pick(mh,'precipitation',mid,true)), dy = pick(mh,'is_day',mid,true);
+      const c = shownCodesP(pick(mh,'weather_code',mid,true), pick(mh,'precipitation',mid,true), probsFor(mh.time)), dy = pick(mh,'is_day',mid,true);
       if(c)  codes = c.slice(ms.start, ms.start + ms.n);
       if(dy) isDay = dy.slice(ms.start, ms.start + ms.n);
     }

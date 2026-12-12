@@ -108,3 +108,19 @@ test('机率触发的提醒也先讲雨势', () => {
   const b = messageFor('zh', TH, s, ['rainProb'], {rainProb:{on:true, v:60}}, METRIC, 'A').body;
   assert.strictEqual(b, '下午 · 毛毛雨 · 降雨机率 90% (≥60%)');
 });
+
+/* An hour shows rain only when rain is also reasonably likely (3.36.0). */
+test('a rain hour with a low chance shows cloud; a likely one keeps its level', () => {
+  const {shownCodeP, shownCodesP, CHANCE_MIN, isWetCode} = require('../notifylogic.js');
+  assert.strictEqual(CHANCE_MIN, 30);
+  assert.strictEqual(shownCodeP(61, 1.2, 20), 3);      // light rain, 20% → cloud
+  assert.strictEqual(shownCodeP(61, 1.2, 35), 61);     // Apple's 2PM: 35% → rain
+  assert.strictEqual(shownCodeP(80, 0.3, 50), 53);     // drizzle amount, likely → drizzle
+  assert.strictEqual(shownCodeP(61, 0.05, 90), 2);     // a trace is no rain, however likely
+  assert.strictEqual(shownCodeP(95, 3, 10), 95);       // a thunderstorm is always shown
+  assert.strictEqual(shownCodeP(61, 1.2, null), 61);   // no chance yet → by amount alone
+  assert.strictEqual(shownCodeP(2, 0, 10), 2);
+  assert.deepStrictEqual(shownCodesP([61, 61, 61], [0.7, 0.7, 0.7], [10, 40, null]), [3, 61, 61]);
+  assert.deepStrictEqual(shownCodesP([61, 3], [0.7, 0], null), [61, 3]);
+  assert.ok(isWetCode(53) && isWetCode(96) && !isWetCode(3) && !isWetCode(null));
+});
