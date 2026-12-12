@@ -186,7 +186,7 @@ test('下一小时：标题写出开始和转变', () => {
   assert.deepStrictEqual(F.fcNextHourEvents(st([1.4, 1.4, 0, 0]), T), {now:1, events:[{ms:T + 1200000, level:0}]});
   assert.deepStrictEqual(F.fcNextHourEvents(st([0, 0]), T), {now:0, events:[]});
   // at most two changes
-  assert.strictEqual(F.fcNextHourEvents(st([0, 1.4, 14, 0, 3]), T).events.length, 2);
+  assert.strictEqual(F.fcNextHourEvents(st([0, 1.4, 14, 0, 3, 0]), T).events.length, 3);
   assert.strictEqual(F.fcNextHourEvents([], T), null);
 });
 test('下一小时：高度和曲线', () => {
@@ -198,4 +198,18 @@ test('下一小时：高度和曲线', () => {
   assert.strictEqual((d.match(/C/g) || []).length, 3);
   // control points stay inside the chart
   d.replace(/[MC]/g, ' ').trim().split(/\s+/).map(Number).forEach((v, i) => { if(i % 2) assert.ok(v >= 0 && v <= 50); });
+});
+
+test('fcWindowSteps starts at now and ends an hour later', () => {
+  const F = require('../forecastlogic.js');
+  const T = Date.UTC(2026, 11, 12, 13, 40);
+  const steps = [0, 0, 2, 4, 0, 0, 0, 0, 0].map((mm, k) => ({ms:T + k * 600000, k, mm}));
+  const now = T + 15 * 60000;
+  const w = F.fcWindowSteps(steps, now, 60);
+  assert.strictEqual(w[0].ms, now);
+  assert.strictEqual(w[w.length - 1].ms, now + 3600000);
+  assert.ok(Math.abs(w[0].mm - 1) < 1e-9, 'halfway between 0 and 2');
+  assert.ok(w.every((s, i) => i === 0 || s.ms > w[i - 1].ms));
+  assert.ok(w.every(s => s.ms >= now && s.ms <= now + 3600000));
+  assert.deepStrictEqual(F.fcWindowSteps([], now, 60), []);
 });
