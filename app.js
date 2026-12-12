@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.37.1';
+const APP_VERSION = '3.37.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.37.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.37.2', date:'2026-12-12', time:'13:00',
+   zh:['首页卡片的图标改回跟每小时一样，只看这一小时：这一小时降雨机率 30% 以上才是雨的图标。稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。以前 12:51 就因为 13:00 的雷雨显示雷雨图标。', '打开过详情页之后，卡片的降雨机率不见了，现在会保留。'],
+   en:['The home card icon is the hour now again, by the same rule as the hourly strip: a rain icon only when this hour\u2019s chance of rain is 30% or more. Rain later today is still named next to the temperature, such as \u201cRain from 13:00 \u00b7 70%\u201d. Before, a storm at 13:00 put a storm icon on the card at 12:51.', 'A card no longer loses its chance of rain after the place\u2019s detail page has been opened.'],
+   ms:['Ikon kad di skrin utama kembali mengikut jam sekarang, dengan peraturan yang sama seperti jalur setiap jam: ikon hujan hanya apabila peluang hujan jam ini 30% atau lebih. Hujan lewat hari ini masih disebut di sebelah suhu, seperti \u201cHujan dari 13:00 \u00b7 70%\u201d. Dahulu, ribut pada 13:00 meletakkan ikon ribut pada kad seawal 12:51.', 'Kad tidak lagi hilang peluang hujannya selepas halaman butiran tempat itu dibuka.']},
   {v:'3.37.1', date:'2026-12-12', time:'12:45',
    zh:['首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。', '地点名字下面的州和国家改成跟着 app 选的语言显示。以前是加地点那天 app 用什么语言就一直是那个语言，所以切到英文还写「雪兰莪, 马来西亚」；旧的地点会自动查一次换成新语言。'],
    en:['Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain\u2019s icon and \u201cRain from 15:00 \u00b7 80%\u201d. Before, a card looked only at the weather this moment, so it could say partly cloudy above \u201cRain today 23 mm\u201d.', 'The state and country under each place name now follow the language picked in the app. Before, they stayed in whatever language the app was in when the place was added, so an English app could still show \u201c雪兰莪, 马来西亚\u201d; places already saved are looked up once in the new language.'],
@@ -2798,7 +2802,16 @@ async function loadDetail(opts){
     if(r === 'fail' && D.off && typeof D.off === 'object') return;
     D.off = r; if(D.main) paintOfficial();
   });
-  getExtras(loc).then(r => { if(!current()) return; D.ext = r; if(D.main) paintDetail(); })
+  getExtras(loc).then(r => {
+    if(!current()) return;
+    D.ext = r;
+    const c = cache[loc.id];
+    if(c && typeof c === 'object' && r && r.hourly){
+      c._prob = probByTime(r.hourly.time, r.hourly.precipitation_probability);
+      saveCards(); updateCard(loc.id);
+    }
+    if(D.main) paintDetail();
+  })
                 .catch(() => { if(current() && !quiet){ D.ext = 'fail'; if(D.main) paintDetail(); } });
   fetchCompare(quiet);
   try{
@@ -2808,7 +2821,15 @@ async function loadDetail(opts){
     /* the page's reply is the newest data for the card too: supersede any
        card request still in flight so it cannot write an older one back */
     cardReq.begin(loc.id);
-    if(main && typeof main === 'object') main._sig = sig;
+    if(main && typeof main === 'object'){
+      main._sig = sig;
+      /* the card's chance of rain: the page's own if it has come, else the
+         card's last one; without it the card lost its chance once the
+         page had been opened */
+      const ex = D.ext && D.ext !== 'fail' ? D.ext : null, old = cache[loc.id];
+      main._prob = ex && ex.hourly ? probByTime(ex.hourly.time, ex.hourly.precipitation_probability)
+        : (old && old._prob) || null;
+    }
     cache[loc.id] = main; saveCards();
     paintHead(); updateCard(loc.id); updatePin(loc.id);
     paintDetail();

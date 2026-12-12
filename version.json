@@ -1,6 +1,23 @@
 {
- "v": "3.37.1",
+ "v": "3.37.2",
  "releases": [
+  {
+   "v": "3.37.2",
+   "date": "2026-12-12",
+   "time": "13:00",
+   "zh": [
+    "首页卡片的图标改回跟每小时一样，只看这一小时：这一小时降雨机率 30% 以上才是雨的图标。稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。以前 12:51 就因为 13:00 的雷雨显示雷雨图标。",
+    "打开过详情页之后，卡片的降雨机率不见了，现在会保留。"
+   ],
+   "en": [
+    "The home card icon is the hour now again, by the same rule as the hourly strip: a rain icon only when this hour’s chance of rain is 30% or more. Rain later today is still named next to the temperature, such as “Rain from 13:00 · 70%”. Before, a storm at 13:00 put a storm icon on the card at 12:51.",
+    "A card no longer loses its chance of rain after the place’s detail page has been opened."
+   ],
+   "ms": [
+    "Ikon kad di skrin utama kembali mengikut jam sekarang, dengan peraturan yang sama seperti jalur setiap jam: ikon hujan hanya apabila peluang hujan jam ini 30% atau lebih. Hujan lewat hari ini masih disebut di sebelah suhu, seperti “Hujan dari 13:00 · 70%”. Dahulu, ribut pada 13:00 meletakkan ikon ribut pada kad seawal 12:51.",
+    "Kad tidak lagi hilang peluang hujannya selepas halaman butiran tempat itu dibuka."
+   ]
+  },
   {
    "v": "3.37.1",
    "date": "2026-12-12",
@@ -115,23 +132,6 @@
    ],
    "ms": [
     "Aplikasi kini mengira berapa kali ia dibuka dari skrin utama telefon (dengan GoatCounter: tanpa kuki, tiada data peribadi), supaya kami tahu aplikasi mana yang paling banyak digunakan."
-   ]
-  },
-  {
-   "v": "3.33.0",
-   "date": "2026-11-27",
-   "time": "21:23",
-   "zh": [
-    "通知页新增「公告栏」：看 Public InfoBanjir 的洪水预测和洪水警告海报（全部州），以及气象局目前生效的警告，并可一键打开两个网站",
-    "InfoBanjir 有新公告时会通知你（设置 → 通知里可以关掉），点通知直接打开公告栏"
-   ],
-   "en": [
-    "New “Notice board” tab on the Alerts page: Public InfoBanjir’s flood forecast and flood warning posters (every state) and MetMalaysia’s warnings in force, with buttons to open both websites",
-    "You are told when InfoBanjir posts a new notice (can be turned off under Settings → Notifications); tapping it opens the board"
-   ],
-   "ms": [
-    "Tab “Papan notis” baharu di halaman Makluman: poster ramalan banjir dan amaran banjir Public InfoBanjir (semua negeri) serta amaran MetMalaysia yang berkuat kuasa, dengan butang untuk membuka kedua-dua laman",
-    "Anda diberitahu apabila InfoBanjir menyiarkan notis baharu (boleh dimatikan di Tetapan → Makluman); mengetiknya membuka papan notis"
    ]
   }
  ]

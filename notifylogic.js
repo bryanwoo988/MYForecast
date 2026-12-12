@@ -202,14 +202,19 @@ function shownCodesP(codes, mm, probs){
   return codes.map((c, i) => shownCodeP(c, Array.isArray(mm) ? mm[i] : null, probs[i]));
 }
 
-/* What a location card shows for today. The current hour, as the detail page
-   shows it, when it is raining now. When it is dry now but rain is likely
-   later today, the card says so: the rain icon of the wettest of those
-   hours, the hour the rain starts, and the highest chance among them. So a
-   card no longer reads "Partly cloudy" over "Rain today 23 mm".
+/* What a location card shows for today. The icon is always the hour now,
+   by the same rule as the hourly strip and the detail page (rain only when
+   this hour's chance is 30% or more). When it is raining now the line under
+   the temperature names it with its chance; when it is dry now but rain is
+   likely later today, the line says when it starts and the highest chance
+   among those hours. So a card no longer reads "Partly cloudy" over
+   "Rain today 23 mm", and no longer shows a storm icon at 12:51 for rain
+   that starts at 13:00.
    `times`, `codes`, `mm` are the model's hourly series in the plot's own
    time ("2026-12-12T15:00"); `prob` the hourly chance by time, or null.
-   Returns {code, p, from} — `from` is "15:00" for later rain, else null. */
+   Returns {code, p, from}: `code` the hour now, `p` the chance to show (this
+   hour's when raining now, else the later rain's), `from` "15:00" for later
+   rain, else null. */
 function cardOutlook(nowTime, nowCode, nowMm, times, codes, mm, prob){
   const P = prob && typeof prob === 'object' ? prob : null;
   const hour = typeof nowTime === 'string' ? nowTime.slice(0, 13) + ':00' : '';
@@ -218,21 +223,18 @@ function cardOutlook(nowTime, nowCode, nowMm, times, codes, mm, prob){
   if(isWetCode(now.code)){ now.p = pAt(hour); return now; }
   if(!hour || !Array.isArray(times) || !Array.isArray(codes)) return now;
   const day = hour.slice(0, 10);
-  let first = null, best = null, bestLv = -1, pMax = null;
+  let first = null, pMax = null;
   for(let i = 0; i < times.length; i++){
     const tm = times[i];
     if(typeof tm !== 'string' || tm <= hour) continue;
     if(tm.slice(0, 10) !== day) break;
-    const m = Array.isArray(mm) ? mm[i] : null, p = pAt(tm);
-    const c = shownCodeP(codes[i], m, p);
-    if(!isWetCode(c)) continue;
+    const p = pAt(tm);
+    if(!isWetCode(shownCodeP(codes[i], Array.isArray(mm) ? mm[i] : null, p))) continue;
     if(first === null) first = tm;
-    const lv = c >= 95 ? 9 : (rainLevelOf(m, false) || 0);
-    if(lv > bestLv){ bestLv = lv; best = c; }
     if(p !== null && (pMax === null || p > pMax)) pMax = p;
   }
   if(first === null) return now;
-  return {code:best, p:pMax, from:first.slice(11, 16)};
+  return {code:now.code, p:pMax, from:first.slice(11, 16)};
 }
 
 function aggregate(hourly, idx){

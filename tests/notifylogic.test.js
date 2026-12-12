@@ -259,7 +259,7 @@ test('只开雷暴提醒、没勾时段的地块也要同步', () => {
   assert.deepStrictEqual(effectiveBlocks(locs, WINS), []);
 });
 
-test('cardOutlook: rain later today shows the rain icon, start hour and chance', () => {
+test('cardOutlook: icon is the hour now; later rain gives its start hour and chance', () => {
   const {cardOutlook} = require('../notifylogic.js');
   const times = [], codes = [], mm = [], P = {};
   for(let h = 0; h < 24; h++){
@@ -270,13 +270,16 @@ test('cardOutlook: rain later today shows the rain icon, start hour and chance',
     P[tm] = wet ? (h === 16 ? 85 : 70) : 10;
   }
   P['2026-12-12T14:00'] = 10; codes[14] = 61; mm[14] = 0.3;   // a damp hour with a low chance is not rain
-  const o = cardOutlook('2026-12-12T12:30', 2, 0, times, codes, mm, P);
-  assert.strictEqual(o.from, '15:00');
-  assert.strictEqual(o.code, 65);          // the wettest hour, 8 mm
-  assert.strictEqual(o.p, 85);
+  // dry now: the icon stays the hour now, the line says rain from 15:00
+  assert.deepStrictEqual(cardOutlook('2026-12-12T12:30', 2, 0, times, codes, mm, P), {code:2, p:85, from:'15:00'});
+  // a storm at 13:00 does not put a storm icon on the card at 12:51
+  const c2 = codes.slice(); c2[13] = 95; P['2026-12-12T13:00'] = 40;
+  assert.deepStrictEqual(cardOutlook('2026-12-12T12:51', 3, 0, times, c2, mm, P), {code:3, p:85, from:'13:00'});
   // raining now: the hour now, with its chance
-  const n = cardOutlook('2026-12-12T16:10', 63, 8, times, codes, mm, P);
-  assert.deepStrictEqual(n, {code:65, p:85, from:null});
+  assert.deepStrictEqual(cardOutlook('2026-12-12T16:10', 63, 8, times, codes, mm, P), {code:65, p:85, from:null});
+  // rain now but this hour's chance under 30%: cloud, as in the hourly strip
+  P['2026-12-12T12:00'] = 20;
+  assert.strictEqual(cardOutlook('2026-12-12T12:10', 61, 1, times, codes, mm, P).code, 3);
   // after the rain: dry for the rest of the day
   assert.deepStrictEqual(cardOutlook('2026-12-12T18:00', 2, 0, times, codes, mm, P), {code:2, p:null, from:null});
   // tomorrow's rain is not today's
@@ -285,7 +288,4 @@ test('cardOutlook: rain later today shows the rain icon, start hour and chance',
   assert.deepStrictEqual(cardOutlook('2026-12-12T12:00', 3, 0, null, null, null, null), {code:3, p:null, from:null});
   // no chance data: rain hours still count
   assert.strictEqual(cardOutlook('2026-12-12T12:00', 2, 0, times, codes, mm, null).from, '14:00');
-  // a thunderstorm later wins the icon
-  codes[20] = 95; mm[20] = 1; P['2026-12-12T20:00'] = 40;
-  assert.strictEqual(cardOutlook('2026-12-12T12:00', 2, 0, times, codes, mm, P).code, 95);
 });
