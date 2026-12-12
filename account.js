@@ -8,7 +8,11 @@
    same without it, and places always live on this phone first, so sync
    catches up whenever the phone is online.
 
-   Only the places sync. Language, units and reminders stay per phone. */
+   Besides the places (each with its own reminder ticks), these settings
+   follow the account since v3.47.0, the newer change winning
+   (placesync.js psMergeSettings): the place page's card layout, the
+   reminder times and rules, and the units and models compared. Whether
+   reminders are on, the language and the map style stay per phone. */
 
 const ACCT_CONFIG = {
   apiKey:'AIzaSyABJimuzamrz9QsIXr14rQQZtID0bwEodY',
@@ -24,6 +28,7 @@ const ACCT_PROFILE = 'cc-account-v1';   // {uid, name, email, picture}
 const ACCT_META = 'cc-sync-v1';         // {uid, syncedAt, dirty, sig}
 const ACCT_DEL = 'cc-deleted-v1';       // {placeId: ms deleted}
 const ACCT_REDIRECT = 'cc-auth-redirect';
+const ACCT_SET = 'cc-settings-v1';      // {group:{sig, at}}: when each synced setting last changed here
 
 function acctRead(k){ try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } }
 function acctWrite(k, v){ try{ if(v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); }catch(e){} }
@@ -120,9 +125,38 @@ async function acctSignOut(){
   if(acctUser()) acctOnAuth(null);
 }
 
+/* ---- the settings that sync ----
+   Their current values, by group (placesync.js PS_SET_GROUPS). */
+function acctSetValues(){
+  if(typeof S === 'undefined') return null;
+  let rem = null;
+  if(S.notify && typeof S.notify === 'object'){ rem = Object.assign({}, S.notify); delete rem.enabled; }
+  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare}};
+}
+const acctSetSig = v => { try{ return JSON.stringify(v === undefined ? null : v); }catch(e){ return ''; } };
+/* This phone's side, {group:{v, at}}, with a group that changed since the
+   last look timed now. A group seen for the first time counts as unchanged
+   (at 0), so a phone that has only its old settings takes the account's. */
+function acctSetLocal(){
+  const vals = acctSetValues();
+  if(!vals) return {local:{}, changed:false};
+  const rec = acctRead(ACCT_SET) || {}, next = {}, local = {};
+  let changed = false;
+  PS_SET_GROUPS.forEach(g => {
+    const sig = acctSetSig(vals[g]), was = rec[g];
+    let at = 0;
+    if(was && was.sig !== sig){ at = Date.now(); changed = true; }
+    else if(was) at = +was.at || 0;
+    next[g] = {sig, at};
+    local[g] = {v:vals[g], at};
+  });
+  acctWrite(ACCT_SET, next);
+  return {local, changed};
+}
+
 /* ---- noticing changes ----
-   save() calls this after every change to the app's state; only a change
-   to the places list counts. */
+   save() calls this after every change to the app's state; a change to the
+   places list or to a setting that syncs counts. */
 let acctPrevIds = null, acctRev = 0, acctTimer = null;
 function acctNoteSave(){
   if(typeof S === 'undefined' || !Array.isArray(S.locations)) return;
@@ -136,8 +170,9 @@ function acctNoteSave(){
     }
   }
   acctPrevIds = ids;
+  const setChanged = acctSetLocal().changed;
   const sig = psSig(S.locations), m = acctMeta();
-  if(sig === m.sig) return;
+  if(sig === m.sig && !setChanged) return;
   acctRev++;
   acctWrite(ACCT_META, Object.assign({}, m, {sig, dirty:true}));
   if(acctAuth && acctAuth.currentUser){ clearTimeout(acctTimer); acctTimer = setTimeout(acctSync, 3000); }
@@ -166,8 +201,15 @@ async function acctRun(){
     let del = acctRead(ACCT_DEL) || {};
     const dirty = fresh ? (S.locations.length > 0 || Object.keys(del).length > 0) : !!m.dirty;
     let send = dirty, at = +m.syncedAt || 0;
+    let set = acctSetLocal().local;
     if(snap.exists()){
       const r = snap.data();
+      /* the settings are in the same document, so they are merged on every
+         sync; an account written before v3.47.0 has none and gets this phone's */
+      const sm = psMergeSettings(set, acctParse(r.settings || 'null', null));
+      if(Object.keys(sm.take).length) acctApplySet(sm.take, sm.merged);
+      if(sm.send) send = true;
+      set = sm.merged;
       const rAt = +r.updatedAt || 0;
       if(fresh || rAt > at){
         const rp = acctParse(r.places, []), remote = Array.isArray(rp) ? rp : [];
@@ -186,7 +228,7 @@ async function acctRun(){
       const mine = acctRev;
       const stamp = Math.max(Date.now(), at + 1);
       await acctFb.setDoc(ref, {places:JSON.stringify(S.locations), del:JSON.stringify(acctRead(ACCT_DEL) || {}),
-                                updatedAt:stamp, app:'comparecast'});
+                                settings:JSON.stringify(set), updatedAt:stamp, app:'comparecast'});
       acctWrite(ACCT_META, {uid, syncedAt:stamp, dirty:acctRev !== mine, sig:psSig(S.locations)});
     }else{
       acctWrite(ACCT_META, {uid, syncedAt:at, dirty:false, sig:psSig(S.locations)});
@@ -208,9 +250,21 @@ function acctApply(list){
   acctEmit('places');
 }
 
+/* The account's newer settings replace this phone's. They are recorded as
+   seen, at the account's times, so applying them is not taken for a change
+   made here. */
+function acctApplySet(take, merged){
+  if(typeof acctApplySettings === 'function') acctApplySettings(take);
+  const vals = acctSetValues(), rec = acctRead(ACCT_SET) || {};
+  if(vals) Object.keys(take).forEach(g => { rec[g] = {sig:acctSetSig(vals[g]), at:merged[g].at}; });
+  acctWrite(ACCT_SET, rec);
+  acctEmit('settings');
+}
+
 /* ---- start-up ---- */
 function acctStart(){
   acctPrevIds = (typeof S !== 'undefined' && Array.isArray(S.locations)) ? S.locations.map(l => l.id) : [];
+  acctSetLocal();
   let back = false;
   try{ back = !!sessionStorage.getItem(ACCT_REDIRECT); }catch(e){}
   /* signed in before, or back from Google's sign-in page */

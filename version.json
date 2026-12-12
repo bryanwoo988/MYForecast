@@ -1,6 +1,26 @@
 {
- "v": "3.46.4",
+ "v": "3.47.0",
  "releases": [
+  {
+   "v": "3.47.0",
+   "date": "2026-12-13",
+   "time": "06:17",
+   "zh": [
+    "登录 Google 后，除了地点，这些设定也会跟着你的帐号：地点页面卡片的排序和隐藏、提醒的时段（早上、下午、晚上、凌晨）和条件，还有单位和对比的模型。换新手机登录后，会自动用回你的设定。",
+    "两支手机改了不同的设定时，用最后改的那一个。每个地点勾选的提醒时段本来就跟着地点同步。",
+    "提醒开不开、语言和地图样式还是每支手机自己选，因为每支手机都要自己允许通知。"
+   ],
+   "en": [
+    "Once you sign in with Google, these settings now follow your account as well as your places: the order and hiding of the cards on the place page, the reminder times (morning, afternoon, evening, overnight) and their conditions, and the units and models compared. Sign in on a new phone and your settings come back by themselves.",
+    "If two phones change a setting differently, the latest change wins. The reminder times ticked for each place already synced with the place.",
+    "Whether reminders are on, the language and the map style are still chosen on each phone, since each phone has to allow notifications itself."
+   ],
+   "ms": [
+    "Selepas log masuk dengan Google, tetapan ini kini mengikut akaun anda selain tempat anda: susunan dan kad yang disembunyikan di halaman tempat, waktu peringatan (pagi, petang, malam, dini hari) dan syaratnya, serta unit dan model yang dibandingkan. Log masuk di telefon baharu dan tetapan anda kembali dengan sendirinya.",
+    "Jika dua telefon menukar tetapan secara berbeza, perubahan terkini yang digunakan. Waktu peringatan yang ditanda bagi setiap tempat sudah pun diselaraskan bersama tempat itu.",
+    "Sama ada peringatan dihidupkan, bahasa dan gaya peta masih dipilih di setiap telefon, kerana setiap telefon perlu membenarkan pemberitahuan sendiri."
+   ]
+  },
   {
    "v": "3.46.4",
    "date": "2026-12-13",
@@ -112,29 +132,6 @@
    "ms": [
     "Menekan dan menyeret pada carta Hujan sejam akan datang tidak lagi memunculkan kanta pembesar iPhone.",
     "Kotak masa dan hujan semasa menyeret kini berada di dalam carta, jadi ia tidak lagi menutup ringkasan di atasnya."
-   ]
-  },
-  {
-   "v": "3.45.0",
-   "date": "2026-12-12",
-   "time": "22:55",
-   "zh": [
-    "详情页新增「降雨地图」卡片，像苹果天气那样：显示这个地点附近最新一张 MetMalaysia 雷达图。点一下就打开地图，可以看过去的雷达和未来 1 小时，或切换到 12 小时（用这个地点选的模式）。可以在「排列卡片」里移动或关掉。",
-    "地图的 1 小时降雨先播过去约 50 分钟的雷达实测，再接 App 往前推算的 1 小时。",
-    "卡片的「13:00 起有雨」改成「13:00 起可能有雨」，因为那是模式预报。雷达没看到雨、但预报机率高时，只写出预报机率，不再叫你带伞。",
-    "说明写清楚哪些是 App 自己定的规则：降雨机率 30% 以上才显示雨的图标；提醒的雨势分级是 App 自己的分法，不是气象局标准。毛毛雨每小时不到 0.5 mm 也是 App 定的，美国气象学会的毛毛雨是看雨滴大小。"
-   ],
-   "en": [
-    "New Rain map card on the place page, like Apple Weather: the newest MetMalaysia radar image around this place. Tap it to open the map with past radar and the next hour, or switch to 12 hours with this place’s model. You can move it or turn it off under the card layout.",
-    "The map’s 1-hour rain now plays about the last 50 minutes of observed radar first, then the hour the app carries forward.",
-    "The card’s “Rain from 13:00” now reads “Rain possible from 13:00”, because it is a model forecast. When radar sees no rain but the forecast chance is high, the card gives only the chance and no longer tells you to bring an umbrella.",
-    "The notes now say which rules are the app’s own: a rain icon only at a 30% chance or more, and the reminders’ rain levels, which are not MetMalaysia’s scale. The drizzle cut-off of 0.5 mm an hour is the app’s too; the American Meteorological Society defines drizzle by drop size."
-   ],
-   "ms": [
-    "Kad Peta hujan baharu di halaman tempat, seperti Apple Weather: imej radar MetMalaysia terbaru di sekitar tempat ini. Ketik untuk membuka peta dengan radar lepas dan sejam akan datang, atau tukar ke 12 jam dengan model tempat ini. Anda boleh mengalih atau mematikannya dalam susunan kad.",
-    "Hujan 1 jam pada peta kini memainkan kira-kira 50 minit radar cerapan dahulu, kemudian sejam yang diunjurkan oleh aplikasi.",
-    "“Hujan dari 13:00” pada kad kini “Mungkin hujan dari 13:00”, kerana ia ramalan model. Apabila radar tidak nampak hujan tetapi peluang ramalan tinggi, kad hanya memberi peluang itu dan tidak lagi menyuruh anda membawa payung.",
-    "Nota kini menyatakan peraturan mana yang ditetapkan oleh aplikasi sendiri: ikon hujan hanya pada peluang 30% ke atas, dan tahap hujan peringatan, yang bukan skala MetMalaysia. Had gerimis 0.5 mm sejam juga ditetapkan oleh aplikasi; American Meteorological Society menentukan gerimis mengikut saiz titisan."
    ]
   }
  ]
