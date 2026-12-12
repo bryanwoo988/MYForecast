@@ -167,3 +167,35 @@ test('US AQI levels', () => {
   assert.strictEqual(aqiLevel(null), null);
   assert.strictEqual(AQI_COLORS.length, 6);
 });
+
+/* ---- next-hour chart: levels, title events, height and curve ---- */
+test('下一小时：雨势分级跟地图图例一样', () => {
+  assert.strictEqual(F.fcRainLevel(0), 0);
+  assert.strictEqual(F.fcRainLevel(0.2), 1);     // drizzle counts as light
+  assert.strictEqual(F.fcRainLevel(1.4), 1);
+  assert.strictEqual(F.fcRainLevel(3.2), 2);
+  assert.strictEqual(F.fcRainLevel(14), 3);
+  assert.strictEqual(F.fcRainLevel(31), 4);
+  assert.strictEqual(F.fcRainLevel(null), 0);
+});
+test('下一小时：标题写出开始和转变', () => {
+  const T = 1e12, st = mms => mms.map((mm, k) => ({ms:T + k * 600000, mm}));
+  // the screenshot: dry, then light at +60, heavy at +70
+  assert.deepStrictEqual(F.fcNextHourEvents(st([0, 0, 0, 0, 0, 0, 1.4, 14]), T),
+    {now:0, events:[{ms:T + 3600000, level:1}, {ms:T + 4200000, level:3}]});
+  assert.deepStrictEqual(F.fcNextHourEvents(st([1.4, 1.4, 0, 0]), T), {now:1, events:[{ms:T + 1200000, level:0}]});
+  assert.deepStrictEqual(F.fcNextHourEvents(st([0, 0]), T), {now:0, events:[]});
+  // at most two changes
+  assert.strictEqual(F.fcNextHourEvents(st([0, 1.4, 14, 0, 3]), T).events.length, 2);
+  assert.strictEqual(F.fcNextHourEvents([], T), null);
+});
+test('下一小时：高度和曲线', () => {
+  assert.strictEqual(F.fcChartPos(0), 0);
+  assert.ok(F.fcChartPos(0.5) < F.fcChartPos(2.6) && F.fcChartPos(2.6) < F.fcChartPos(7.7));
+  assert.strictEqual(F.fcChartPos(500), 1);
+  const d = F.fcSmoothPath([[0, 50], [10, 50], [20, 0], [30, 50]], 0, 50);
+  assert.ok(d.startsWith('M0 50 C'));
+  assert.strictEqual((d.match(/C/g) || []).length, 3);
+  // control points stay inside the chart
+  d.replace(/[MC]/g, ' ').trim().split(/\s+/).map(Number).forEach((v, i) => { if(i % 2) assert.ok(v >= 0 && v <= 50); });
+});

@@ -642,12 +642,26 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .sbar .dry{fill:rgba(255,255,255,.22)}
 .sline polyline{fill:none;stroke:#2ec5d3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sline .wband{fill:rgba(46,197,211,.22);stroke:none}
-.nh-sum{margin:0 0 12px;font-size:17px;font-weight:600}
-.nh-bars{display:flex;align-items:flex-end;gap:6px;height:64px;padding:0 2px;border-bottom:1px solid rgba(255,255,255,.18)}
-.nh-bars i{flex:1;border-radius:4px 4px 0 0;min-height:3px}
-.nh-bars i.fut{opacity:.85}
-.nh-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:rgba(255,255,255,.6)}
-.nh-legend{margin-top:12px;font-size:11px;color:var(--dim)}
+.nh{position:relative}
+.nh-sum{margin:0 0 12px;font-size:17px;font-weight:600;padding-right:30px}
+.nh-chart{position:relative;height:84px}
+.nh-chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nh-line{stroke:rgba(255,255,255,.2);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.nh-nowline{stroke:rgba(255,255,255,.55);stroke-width:1;vector-effect:non-scaling-stroke}
+.nh-levels span{position:absolute;right:0;transform:translateY(-115%);font-size:10.5px;color:rgba(255,255,255,.55)}
+.nh-ticks{position:relative;height:6px;border-top:1px solid rgba(255,255,255,.25)}
+.nh-ticks i{position:absolute;top:0;width:1px;height:5px;background:rgba(255,255,255,.35)}
+.nh-axis2{position:relative;height:16px;margin-top:2px;font-size:11.5px;color:rgba(255,255,255,.6)}
+.nh-axis2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nh-axis2 .l{transform:none}
+.nh-axis2 .r{transform:translateX(-100%)}
+.nh-axis2 .nh-now{color:#fff;font-weight:600}
+.nh-info summary{position:absolute;top:12px;right:14px;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.55);color:rgba(255,255,255,.8);font:italic 600 13px/19px Georgia,serif;
+  text-align:center;list-style:none;cursor:pointer}
+.nh-info summary::-webkit-details-marker{display:none}
+.nh-info[open] summary{background:rgba(255,255,255,.85);color:#0e1430}
+.nh-info .src-note{margin:0 0 10px}
 .src-note{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.55)}
 .air-row{display:flex;align-items:center;gap:14px}
 .air-row b{font-size:44px;font-weight:300;line-height:1}

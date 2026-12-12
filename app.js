@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.39.1';
+const APP_VERSION = '3.40.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.39.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.40.0', date:'2026-12-12', time:'21:55',
+   zh:['「下一小时降雨」改成像苹果天气那样：一条平滑的蓝色雨量曲线，越高雨越大；背后三条虚线标出小雨、中雨、大雨。', '标题写出整个小时，例如「14:40 开始小雨，14:50 转大雨」或「现在小雨，14:20 停」。', '时间轴每 10 分钟一个刻度，并标出「现在」。资料来源的说明收进右上角的 ⓘ 按钮，图不再被挤小。'],
+   en:['The next-hour rain chart now looks like Apple Weather’s: one smooth blue curve, higher for heavier rain, with dashed lines for light, moderate and heavy rain behind it.', 'The title says the whole hour, such as “Light rain from 14:40, heavy rain from 14:50” or “Light rain now, stopping around 14:20”.', 'The time axis has a mark every 10 minutes and shows Now. The note on the data source moved behind the ⓘ button at top right, so the chart has more room.'],
+   ms:['Carta hujan sejam akan datang kini seperti Apple Weather: satu lengkung biru yang licin, lebih tinggi bermakna hujan lebih lebat, dengan garis putus-putus untuk hujan ringan, sederhana dan lebat di belakangnya.', 'Tajuknya menyebut sepanjang jam, seperti “Hujan ringan dari 14:40, menjadi hujan lebat pada 14:50” atau “Hujan ringan sekarang, berhenti kira-kira 14:20”.', 'Paksi masa ada tanda setiap 10 minit dan menunjukkan Kini. Nota sumber data dipindahkan ke butang ⓘ di kanan atas, jadi carta lebih luas.']},
   {v:'3.39.1', date:'2026-12-12', time:'14:05',
    zh:['「下一小时降雨」的柱子下面加了雨量图例（小雨、中雨、大雨、暴雨），跟地图用同一套颜色：蓝色是小雨，紫色是中雨，黄色是大雨，越接近白色雨越大。'],
    en:['The next-hour rain chart now has a legend under its bars (light, moderate, heavy, extreme), the same colours as the map: blue is light rain, purple moderate, yellow heavy, and nearer white is heavier still.'],
@@ -604,6 +608,8 @@ zh:{
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
   myTime:'马来西亚时间', hiLo:'最高/最低', modelWord:'模式', chanceBM:'机率 Best Match', lyNextHour:'下一小时降雨', lyAir:'空气质量',
   nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
+  nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
+  nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
   airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
   airFail:'暂时读不到空气质量', airSrc:'Open-Meteo 空气质量 · CAMS 模式。用美国 AQI 标准，跟大马的 API 指数不完全一样',
@@ -750,6 +756,8 @@ en:{
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
   myTime:'Malaysia time', hiLo:'High/Low', modelWord:'Model', chanceBM:'chance Best Match', lyNextHour:'Next-hour rain', lyAir:'Air quality',
   nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
+  nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
+  nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
   airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
   airFail:'Air quality not available right now', airSrc:'Open-Meteo air quality · CAMS model. US AQI scale, not quite the same as Malaysia\u2019s API',
@@ -896,6 +904,8 @@ ms:{
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
   myTime:'waktu Malaysia', hiLo:'Tinggi/Rendah', modelWord:'Model', chanceBM:'peluang Best Match', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
   nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
+  nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
+  nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
   airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
   airFail:'Kualiti udara tidak dapat dibaca sekarang', airSrc:'Kualiti udara Open-Meteo · model CAMS. Skala AQI AS, tidak sama dengan IPU Malaysia',
@@ -3856,25 +3866,78 @@ function loadNextHour(loc, current){
     D.nh = 'fail'; if(D.main) paintDetail();
   });
 }
+/* The title says the whole hour in one line: when rain starts, what it
+   turns into and when it stops, so the chart is there to look at, not to
+   decode. */
+function nhTitleText(steps){
+  const ev = fcNextHourEvents(steps, Date.now());
+  if(!ev) return t('nhFail');
+  const lv = i => t('nhLv')[i];
+  if(!ev.events.length) return ev.now ? t('nhAll')(lv(ev.now)) : t('nhDry');
+  const parts = [];
+  let first = true;
+  if(ev.now){ parts.push(t('nhNowIs')(lv(ev.now))); first = false; }
+  ev.events.forEach(e => {
+    const h = hhmm(e.ms);
+    if(!e.level) parts.push(t('nhStopAt')(h));
+    else if(first) parts.push(t('nhStartAt')(h, lv(e.level)));
+    else parts.push(t('nhTurnAt')(h, lv(e.level)));
+    first = false;
+  });
+  const txt = parts.join(t('nhJoin'));
+  return txt.charAt(0).toUpperCase() + txt.slice(1);
+}
+
+/* Next-hour chart, the way Apple Weather draws it: one smooth blue curve,
+   its height the rain rate, with the light, moderate and heavy lines behind
+   it, a tick every ten minutes and Now marked. The source note sits behind
+   the info button so it does not squeeze the chart. */
+const NH_W = 300, NH_H = 84;
 function renderNextHour(){
   if(D.day !== 0 || !D.nh || D.nh === 'out') return '';
   const head = `<h4>${t('nhTitle')}</h4>`;
   if(D.nh === 'loading') return `<div class="glass nh">${head}<p class="nh-sum">${t('loading')}</p></div>`;
   if(D.nh === 'fail') return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
-  const {steps, sum, tNewest} = D.nh;
-  const line = !sum ? t('nhFail') : sum.state === 'dry' ? t('nhDry') : sum.state === 'rain' ? t('nhRain')
-    : sum.state === 'starts' ? t('nhStarts')(hhmm(sum.ms)) : t('nhStops')(hhmm(sum.ms));
-  const bars = steps.map(st => {
-    const c = nz(st.mm) ? fcColor(st.mm) : null;
-    const h = c ? Math.round(14 + 86 * fcLegendPos(st.mm)) : 4;
-    const bg = c ? `rgb(${c[0]},${c[1]},${c[2]})` : 'rgba(255,255,255,.22)';
-    return `<i class="${st.ms > Date.now() ? 'fut' : ''}" style="height:${h}%;background:${bg}"></i>`;
-  }).join('');
-  const lab = [steps[0], steps[Math.floor(steps.length / 2)], steps[steps.length - 1]].map(st => `<span>${hhmm(st.ms)}</span>`).join('');
-  return `<div class="glass nh">${head}<p class="nh-sum">${esc(line)}</p>
-    <div class="nh-bars">${bars}</div><div class="nh-axis">${lab}</div>
-    <div class="ovl-legend fc-legend nh-legend">${rainScaleHtml()}</div>
-    <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></div>`;
+  const {steps, tNewest} = D.nh;
+  if(!steps.length) return `<div class="glass nh">${head}<p class="nh-sum">${t('nhFail')}</p></div>`;
+  const x0 = steps[0].ms, x1 = steps[steps.length - 1].ms, span = Math.max(1, x1 - x0);
+  const xOfMs = ms => (ms - x0) / span * NH_W;
+  const yOf = mm => NH_H - fcChartPos(nz(mm) ? mm : 0) * (NH_H - 4);
+  const pts = steps.map(st => [xOfMs(st.ms), yOf(st.mm)]);
+  const curve = fcSmoothPath(pts, 4, NH_H);
+  const area = `${curve} L${NH_W} ${NH_H} L0 ${NH_H} Z`;
+  /* the three lines, each at the rate where its level starts */
+  const lines = FC_BANDS.slice(0, 3).map((b, i) => {
+    const y = yOf(b[1]);
+    return {y, svg:`<line x1="0" x2="${NH_W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="nh-line"/>`,
+            lab:`<span style="top:${(y / NH_H * 100).toFixed(1)}%">${esc(t('ovLv')[i])}</span>`};
+  });
+  const nowMs = Date.now(), nowPct = Math.max(0, Math.min(100, (nowMs - x0) / span * 100));
+  const ticks = steps.map(st => `<i style="left:${((st.ms - x0) / span * 100).toFixed(1)}%"></i>`).join('');
+  /* a time every 20 minutes, left out where it would run into Now */
+  const edge = pct => (pct < 8 ? ' class="l"' : pct > 92 ? ' class="r"' : '');
+  const labs = steps.filter((st, i) => i % 2 === 0)
+    .map(st => ({ms:st.ms, pct:(st.ms - x0) / span * 100})).filter(o => Math.abs(o.pct - nowPct) > 12)
+    .map(o => `<span${edge(o.pct)} style="left:${o.pct.toFixed(1)}%">${hhmm(o.ms)}</span>`).join('')
+    + `<span class="nh-now${nowPct < 8 ? ' l' : nowPct > 92 ? ' r' : ''}" style="left:${nowPct.toFixed(1)}%">${esc(t('ovNow'))}</span>`;
+  return `<div class="glass nh">${head}
+    <details class="nh-info"><summary aria-label="${esc(t('nhInfo'))}">i</summary>
+      <p class="src-note">${esc(t('nhSrc')(hhmm(tNewest)))}</p></details>
+    <p class="nh-sum">${esc(nhTitleText(steps))}</p>
+    <div class="nh-chart">
+      <svg viewBox="0 0 ${NH_W} ${NH_H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="nh-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5ac8fa" stop-opacity=".75"/><stop offset="1" stop-color="#5ac8fa" stop-opacity=".12"/>
+        </linearGradient></defs>
+        ${lines.map(l => l.svg).join('')}
+        <path d="${area}" fill="url(#nh-fill)"/>
+        <path d="${curve}" fill="none" stroke="#5ac8fa" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <line x1="${(nowPct * NH_W / 100).toFixed(1)}" x2="${(nowPct * NH_W / 100).toFixed(1)}" y1="0" y2="${NH_H}" class="nh-nowline"/>
+      </svg>
+      <div class="nh-levels">${lines.map(l => l.lab).join('')}</div>
+    </div>
+    <div class="nh-ticks">${ticks}</div>
+    <div class="nh-axis2">${labs}</div></div>`;
 }
 
 /* ----- Air quality (US AQI, Open-Meteo CAMS) ----- */

@@ -439,6 +439,51 @@ function fcNextHourSummary(steps, nowMs){
   return {state:'dry', ms:null};
 }
 
+/* Rain level for a rate: 0 dry, 1 light (drizzle counted in), 2 moderate,
+   3 heavy, 4 extreme, on the same bands as the map legend. */
+function fcRainLevel(mm){
+  if(typeof mm !== 'number' || !(mm >= FC_MIN_MM)) return 0;
+  for(var i = FC_BANDS.length - 1; i >= 1; i--) if(mm >= FC_BANDS[i][1]) return i + 1;
+  return 1;
+}
+/* What the next hour does, for its title: the level now, and up to two
+   changes after it ({ms, level}, level 0 being the rain stopping). Steps
+   more than ten minutes old are not looked at. */
+function fcNextHourEvents(steps, nowMs){
+  var list = (Array.isArray(steps) ? steps : []).filter(function(s){
+    return s && isFinite(s.ms) && s.ms >= nowMs - 10 * 60000 && typeof s.mm === 'number';
+  });
+  if(!list.length) return null;
+  var cur = fcRainLevel(list[0].mm), now = cur, events = [];
+  for(var i = 1; i < list.length && events.length < 2; i++){
+    var lv = fcRainLevel(list[i].mm);
+    if(lv !== cur){ events.push({ms:list[i].ms, level:lv}); cur = lv; }
+  }
+  return {now:now, events:events};
+}
+/* Height in the next-hour chart, 0 to 1, on a log scale from the wet
+   threshold to 30 mm an hour, so the light, moderate and heavy lines sit
+   well apart */
+function fcChartPos(mm){
+  if(typeof mm !== 'number' || !(mm >= FC_MIN_MM)) return 0;
+  return Math.max(0.04, Math.min(1, Math.log(mm / FC_MIN_MM) / Math.log(30 / FC_MIN_MM)));
+}
+/* A smooth path through points [[x, y]…] (Catmull-Rom as cubic Béziers),
+   with y kept inside [yMin, yMax] so the curve never dips below the base */
+function fcSmoothPath(pts, yMin, yMax){
+  if(!Array.isArray(pts) || !pts.length) return '';
+  var f = function(v){ return Math.round(v * 10) / 10; };
+  var cl = function(v){ return Math.max(yMin, Math.min(yMax, v)); };
+  var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+  for(var i = 0; i < pts.length - 1; i++){
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = cl(p1[1] + (p2[1] - p0[1]) / 6);
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = cl(p2[1] - (p3[1] - p1[1]) / 6);
+    d += ' C' + f(c1x) + ' ' + f(c1y) + ' ' + f(c2x) + ' ' + f(c2y) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+  }
+  return d;
+}
+
 /* ---- air quality ---- */
 /* US AQI level, 0 good … 5 hazardous (EPA breakpoints) */
 function aqiLevel(v){
@@ -455,4 +500,4 @@ var AQI_COLORS = ['#3ecf6e', '#f2d33c', '#f59a3a', '#ef4d4d', '#a15ad8', '#8b2a3
 if(typeof module !== 'undefined') module.exports = {FC_STOPS, FC_BANDS, FC_MIN_MM, FC_GRID_N, FC_HOURS, fcColor, fcLegendPos,
   fcLegendGradient, fcRadarBandMm, fcBandRgba, fcHalfMask, fcShrink, fcBlockShift, fcMotionField, fcSmooth, fcFieldAt, fcAdvect,
   fcNowcastTimes, fcGridFor, fcGridCovers, fcGridUrl, fcGridFrames, fcGridRgba, fcTicks,
-  fcLatLonPx, fcPointRain, fcNextHourSummary, aqiLevel, AQI_COLORS};
+  fcLatLonPx, fcPointRain, fcNextHourSummary, fcRainLevel, fcNextHourEvents, fcChartPos, fcSmoothPath, aqiLevel, AQI_COLORS};
