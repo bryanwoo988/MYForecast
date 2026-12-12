@@ -700,6 +700,13 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .sline polyline{fill:none;stroke:#2ec5d3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sline .wband{fill:rgba(46,197,211,.22);stroke:none}
 .nh{position:relative}
+/* rain map card: a small map that does not move; the whole card is the button */
+.rmap{cursor:pointer}
+.rmap-host{height:220px;border-radius:14px;overflow:hidden;margin:2px 0 8px;background:#1b1f2a}
+.rmap-map{width:100%;height:100%;pointer-events:none;background:#1b1f2a}
+.rmap-map .leaflet-control-attribution{font-size:9px;background:rgba(0,0,0,.45);color:#cfd5ea}
+.rmap-map .leaflet-control-attribution a{color:#cfd5ea}
+.rmap .src-note{margin:0}
 .nh-sum{margin:0 0 12px;font-size:17px;font-weight:600;padding-right:30px}
 .nh-but{margin:-4px 0 4px;font-size:14px;line-height:1.5;color:#c9d0ea}
 .nh-upd{margin:8px 0 0;font-size:12px;color:var(--dim)}
