@@ -101,3 +101,27 @@ test('高温结论也带局部标记', () => {
 test('数据不足时不谈范围', () => {
   assert.strictEqual(summarize({probs:[], tMax:null, from:5}).kind, 'unknown');
 });
+
+/* ---- one rule with the hourly icons ----
+   The sentence used to need 50% for two hours, while an hour's icon shows
+   rain from 30%. With the icons' own verdict passed in, both agree. */
+test('跟每小时图标同一规则：两个雨图标小时就算有雨', () => {
+  const probs = [...Array(14).fill(5), 35, 40, ...Array(8).fill(5)];
+  const wet = probs.map((_, i) => i === 14 || i === 15);
+  const s = summarize({probs, wet, tMax:30, from:0});
+  assert.strictEqual(s.kind, 'rain');
+  assert.strictEqual(s.peak, 40);
+  assert.strictEqual(s.from, 14);
+});
+test('跟每小时图标同一规则：一个雨图标小时是阵雨', () => {
+  const probs = [...Array(10).fill(5), 33, ...Array(13).fill(5)];
+  const wet = probs.map((_, i) => i === 10);
+  const s = summarize({probs, wet, tMax:30, from:0});
+  assert.strictEqual(s.kind, 'showers');
+  assert.strictEqual(s.at, 10);
+});
+test('跟每小时图标同一规则：没有雨图标就不说雨，就算机率 60%', () => {
+  const probs = [...Array(10).fill(60), ...Array(14).fill(5)];
+  const s = summarize({probs, wet:probs.map(() => false), tMax:30, from:0});
+  assert.strictEqual(s.kind, 'calm');
+});

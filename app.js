@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.38.0';
+const APP_VERSION = '3.39.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.38.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.39.0', date:'2026-12-12', time:'13:30',
+   zh:['详情页顶部那句总结跟每小时图标用同一个规则：有雨图标的小时才算雨，一个小时是阵雨，连续两个小时以上是有雨。以前总结要 50% 才算，图标 30% 就显示雨，可能总结说不下雨，下面却有雨图标。', '地图的「雷达」改用跟「降雨预报」同一套颜色和图例，同样大的雨在两个图层看起来一样。', '地图上每个地点的点加上天气图标；很可能下雨时，下面写出降雨机率，现在没下的话写几点开始，跟首页卡片一样。', '卡片用的不是 Best Match 时，标签会写「机率 Best Match」，说明降雨机率来自哪里。「下一小时降雨」的来源说明也写清楚：它用雷达，卡片的「几点起有雨」用模式预报，两者可能不同。', '雷达、降雨预报和下一小时降雨的时间一律用马来西亚时间，跟每小时预报一致；手机设在别的时区时，地图会注明「马来西亚时间」。', '准确度排名加进 Best Match，用它自己过去的预报来核对。'],
+   en:['The sentence at the top of the detail page now follows the same rule as the hourly icons: only an hour with a rain icon counts, one such hour is a shower and two or more in a row is rain. It used to need a 50% chance while the icons showed rain from 30%, so it could say no rain above hours with rain icons.', 'The map’s “Radar” layer now uses the same colours and legend as “Rain forecast”, so the same rain looks the same on both.', 'Each place on the map now shows a weather icon, and when rain is likely its chance underneath, with the start time if it is dry now, the same as its home card.', 'A card on a model other than Best Match now says “chance Best Match”, so it is clear where the chance of rain comes from. The next-hour chart now says it uses the radar while a card’s “Rain from” uses the model forecast, so the two can differ.', 'Times on the radar, the rain forecast and the next-hour chart are Malaysia time, the same as the hourly forecast; on a phone set to another zone the map says “Malaysia time”.', 'The accuracy ranking now includes Best Match, checked from its own past forecasts.'],
+   ms:['Ayat di bahagian atas halaman butiran kini mengikut peraturan yang sama dengan ikon setiap jam: hanya jam dengan ikon hujan dikira, satu jam begitu ialah hujan sekejap dan dua jam atau lebih berturut-turut ialah hujan. Dahulu ia perlukan peluang 50% sedangkan ikon menunjukkan hujan dari 30%, jadi ia boleh kata tiada hujan di atas jam yang ada ikon hujan.', 'Lapisan “Radar” pada peta kini menggunakan warna dan petunjuk yang sama seperti “Ramalan hujan”, jadi hujan yang sama kelihatan sama pada kedua-duanya.', 'Setiap tempat pada peta kini menunjukkan ikon cuaca, dan apabila hujan mungkin turun, peluangnya di bawah, dengan masa mula jika kering sekarang, sama seperti kadnya di skrin utama.', 'Kad yang menggunakan model selain Best Match kini menulis “peluang Best Match”, jadi jelas dari mana peluang hujan datang. Carta sejam akan datang kini menyatakan ia menggunakan radar sedangkan “Hujan dari” pada kad menggunakan ramalan model, jadi kedua-duanya boleh berbeza.', 'Masa pada radar, ramalan hujan dan carta sejam akan datang ialah waktu Malaysia, sama seperti ramalan setiap jam; pada telefon yang ditetapkan ke zon lain, peta menulis “waktu Malaysia”.', 'Kedudukan ketepatan kini termasuk Best Match, disemak daripada ramalan lalunya sendiri.']},
   {v:'3.38.0', date:'2026-12-12', time:'13:05',
    zh:['详情页新增「下一小时降雨」：像苹果天气那样，每 10 分钟一格，写出大约几点开始下或几点停。用气象局雷达按雨的移动往前推算，只限马来西亚、新加坡和汶莱一带，只在今天显示。', '详情页新增「空气质量」：美国 AQI 数值和等级、PM2.5、PM10 和今天最高，资料来自 Open-Meteo 的 CAMS 模式。', '首页卡片加上今天的最高和最低温，模式标签写成「模式 · Best Match」，一看就知道卡片用哪一个模式。', '地图的 12 小时降雨预报改用你设定的默认模式（跟卡片一样），上面写出模式名字。以前用 ECMWF，卡片用 Best Match，可能地图没雨卡片却说有雨。', '首页卡片的图标改回只看这一小时：这一小时降雨机率 30% 以上才是雨的图标，稍后的雨照样写在温度旁边，例如「13:00 起有雨 · 70%」。打开过详情页之后卡片的降雨机率不再消失。'],
    en:['New \u201cNext-hour rain\u201d on the detail page: like Apple Weather, a bar every 10 minutes and about when rain starts or stops. It carries MetMalaysia\u2019s radar forward along the rain\u2019s motion, so it covers Malaysia, Singapore and Brunei only, and shows on today only.', 'New \u201cAir quality\u201d on the detail page: the US AQI and its level, PM2.5, PM10 and today\u2019s high, from Open-Meteo\u2019s CAMS model.', 'Home cards show today\u2019s high and low, and the model badge now reads \u201cModel \u00b7 Best Match\u201d, so it is clear which model a card uses.', 'The map\u2019s 12-hour rain forecast now uses your default model, the same as the cards, and names it. It used to be ECMWF while the cards were Best Match, so the map could show no rain where a card said rain.', 'The home card icon is the hour now again: a rain icon only when this hour\u2019s chance is 30% or more; rain later today is still named next to the temperature, such as \u201cRain from 13:00 \u00b7 70%\u201d. A card no longer loses its chance of rain after the detail page has been opened.'],
@@ -594,9 +598,9 @@ zh:{
   pickModel:'预报模式', pickModelD:'选择由哪个模式驱动这个地点。',
   unavail:'这个地点没有该模式数据', avail:'可用',
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
-  hiLo:'最高/最低', modelWord:'模式', lyNextHour:'下一小时降雨', lyAir:'空气质量',
+  myTime:'马来西亚时间', hiLo:'最高/最低', modelWord:'模式', chanceBM:'机率 Best Match', lyNextHour:'下一小时降雨', lyAir:'空气质量',
   nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
-  nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小',
+  nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达（' + h + '）按雨的移动往前推算，算不出雨变大或变小。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
   airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
   airFail:'暂时读不到空气质量', airSrc:'Open-Meteo 空气质量 · CAMS 模式。用美国 AQI 标准，跟大马的 API 指数不完全一样',
   rainFrom:h => h + ' 起有雨', rainToday:'今日降雨', rainChance:'降雨机率', rainChanceMax:'最高降雨机率', uv:'紫外线', uvMax:'最高紫外线', dir:'风向', sunrise:'日出', sunset:'日落',
@@ -611,7 +615,7 @@ zh:{
   accLoading:'正在取各模式过去的预报，和 ERA5 再分析比对…',
   accWindow:(a,b,n)=>`核对区间：${a} 至 ${b}（UTC），每个模式都用同样的 ${n} 个整点`,
   accMethodEra:'方法：对区间里的每个整点，取各模式「提前 1 天」和「提前 3 天」对这一刻做的预报，和 ECMWF ERA5 再分析比，算平均绝对误差（MAE）。所有模式用同一组整点。数字越小，这个模式在你这里预报得越准。按提前 1 天排序。',
-  accEraNote:'三点提醒：一、ERA5 是再分析（同化观测后重算的），不是你园区的实测值，也不能代替雨量筒；它由 ECMWF 制作，对 ECMWF 可能略有利。二、ERA5 大约晚一周发布，所以这里核对的是一到两周前，样本只有一周多，只能当参考。三、Best Match 是几个模式拼起来的，不是单一模式，不在榜上。',
+  accEraNote:'三点提醒：一、ERA5 是再分析（同化观测后重算的），不是你园区的实测值，也不能代替雨量筒；它由 ECMWF 制作，对 ECMWF 可能略有利。二、ERA5 大约晚一周发布，所以这里核对的是一到两周前，样本只有一周多，只能当参考。三、Best Match 也上榜，用它自己过去的预报核对；如果读到的其实是 ERA5 本身（误差 0），那就不列出。',
   accNone:'ERA5 对照数据或各模式过去的预报读不到（ERA5 大约晚一周发布，或接口暂时无回应），所以这里改用「与多模式共识的偏离」来排序。这不是准确度评分。',
   accCons:'与共识的偏离', accConsD:'每个模式跟所有模式平均值的平均差距（未来 48 小时气温）。偏离小只代表跟大多数一致，不代表更准。',
   accBest:'提前 1 天误差最小', accMae:'误差 · 提前 1 天 / 3 天',
@@ -740,9 +744,9 @@ en:{
   pickModel:'Forecast model', pickModelD:'Choose which model powers this location.',
   unavail:'No data for this location', avail:'Available',
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
-  hiLo:'High/Low', modelWord:'Model', lyNextHour:'Next-hour rain', lyAir:'Air quality',
+  myTime:'Malaysia time', hiLo:'High/Low', modelWord:'Model', chanceBM:'chance Best Match', lyNextHour:'Next-hour rain', lyAir:'Air quality',
   nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
-  nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out',
+  nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar (' + h + ') carried forward along the rain\u2019s motion; it cannot show rain growing or dying out. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
   airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
   airFail:'Air quality not available right now', airSrc:'Open-Meteo air quality · CAMS model. US AQI scale, not quite the same as Malaysia\u2019s API',
   rainFrom:h => 'Rain from ' + h, rainToday:'Rain today', rainChance:'Rain chance', rainChanceMax:'Peak rain chance', uv:'UV index', uvMax:'Peak UV', dir:'Direction', sunrise:'Sunrise', sunset:'Sunset',
@@ -757,7 +761,7 @@ en:{
   accLoading:'Fetching each model\u2019s past forecasts and comparing them with ERA5 reanalysis\u2026',
   accWindow:(a,b,n)=>`Window checked: ${a} to ${b} (UTC), the same ${n} hours for every model`,
   accMethodEra:'Method: for every hour in the window, the forecast each model made 1 day ahead and 3 days ahead is compared with ECMWF ERA5 reanalysis for that hour, as mean absolute error (MAE). Every model is scored on the same hours. Smaller means that model forecast better here. Ranked by the 1-day-ahead error.',
-  accEraNote:'Three cautions. ERA5 is a reanalysis, recomputed after assimilating observations, not a measurement at your plot and no substitute for a rain gauge; it is made by ECMWF and may slightly favour ECMWF. ERA5 is published about a week late, so this checks one to two weeks back on little more than a week of data: treat it as a guide. Best Match stitches several models together, so it is not ranked.',
+  accEraNote:'Three cautions. ERA5 is a reanalysis, recomputed after assimilating observations, not a measurement at your plot and no substitute for a rain gauge; it is made by ECMWF and may slightly favour ECMWF. ERA5 is published about a week late, so this checks one to two weeks back on little more than a week of data: treat it as a guide. Best Match is ranked too, from its own past forecasts; if what comes back is ERA5 itself (an error of 0), it is left out.',
   accNone:'ERA5 or the models\u2019 past forecasts could not be read (ERA5 is published about a week late, or the endpoint did not respond), so this list falls back to how far each model sits from the multi-model consensus. That is agreement, not accuracy.',
   accCons:'Distance from consensus', accConsD:'Average gap between each model and the mean of all models, over the next 48 hours of temperature. A small gap only means it agrees with the majority.',
   accBest:'Smallest 1-day-ahead error', accMae:'Error · 1 day / 3 days ahead',
@@ -886,9 +890,9 @@ ms:{
   pickModel:'Model ramalan', pickModelD:'Pilih model yang menjana lokasi ini.',
   unavail:'Tiada data untuk lokasi ini', avail:'Ada',
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
-  hiLo:'Tinggi/Rendah', modelWord:'Model', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
+  myTime:'waktu Malaysia', hiLo:'Tinggi/Rendah', modelWord:'Model', chanceBM:'peluang Best Match', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
   nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
-  nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda',
+  nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia (' + h + ') diunjurkan mengikut pergerakan hujan; ia tidak dapat menunjukkan hujan membesar atau reda. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
   airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
   airFail:'Kualiti udara tidak dapat dibaca sekarang', airSrc:'Kualiti udara Open-Meteo · model CAMS. Skala AQI AS, tidak sama dengan IPU Malaysia',
   rainFrom:h => 'Hujan dari ' + h, rainToday:'Hujan hari ini', rainChance:'Peluang hujan', rainChanceMax:'Peluang hujan tertinggi', uv:'Indeks UV', uvMax:'UV tertinggi', dir:'Arah', sunrise:'Matahari naik', sunset:'Matahari turun',
@@ -903,7 +907,7 @@ ms:{
   accLoading:'Mengambil ramalan lalu setiap model dan membandingkannya dengan analisis semula ERA5\u2026',
   accWindow:(a,b,n)=>`Tempoh disemak: ${a} hingga ${b} (UTC), ${n} jam yang sama untuk setiap model`,
   accMethodEra:'Kaedah: untuk setiap jam dalam tempoh itu, ramalan setiap model yang dibuat 1 hari dan 3 hari lebih awal dibandingkan dengan analisis semula ERA5 ECMWF bagi jam itu, sebagai ralat mutlak purata (MAE). Semua model dinilai pada jam yang sama. Lebih kecil bermakna model itu meramal lebih tepat di sini. Disusun mengikut ralat 1 hari lebih awal.',
-  accEraNote:'Tiga peringatan. ERA5 ialah analisis semula, bukan ukuran di petak anda dan bukan ganti tolok hujan; ia dihasilkan oleh ECMWF dan mungkin sedikit memihak kepada ECMWF. ERA5 diterbitkan kira-kira seminggu lewat, jadi semakan ini melihat satu hingga dua minggu lalu dengan data lebih sedikit daripada dua minggu: jadikan panduan sahaja. Best Match menggabungkan beberapa model, jadi ia tidak disenaraikan.',
+  accEraNote:'Tiga peringatan. ERA5 ialah analisis semula, bukan ukuran di petak anda dan bukan ganti tolok hujan; ia dihasilkan oleh ECMWF dan mungkin sedikit memihak kepada ECMWF. ERA5 diterbitkan kira-kira seminggu lewat, jadi semakan ini melihat satu hingga dua minggu lalu dengan data lebih sedikit daripada dua minggu: jadikan panduan sahaja. Best Match turut disenaraikan, berdasarkan ramalan lalunya sendiri; jika yang diterima sebenarnya ERA5 itu sendiri (ralat 0), ia tidak disenaraikan.',
   accNone:'ERA5 atau ramalan lalu model tidak dapat dibaca (ERA5 diterbitkan kira-kira seminggu lewat, atau titik akhir tidak menjawab), jadi senarai ini beralih kepada jarak setiap model dari konsensus. Itu persetujuan, bukan ketepatan.',
   accCons:'Jarak dari konsensus', accConsD:'Purata beza antara setiap model dengan purata semua model, untuk suhu 48 jam akan datang. Jurang kecil hanya bermakna ia sepakat dengan majoriti.',
   accBest:'Ralat 1 hari terkecil', accMae:'Ralat · 1 hari / 3 hari lebih awal',
@@ -1461,7 +1465,7 @@ function cardHTML(l){
   const m = M(l.model || S.defaultModel);
   /* a payload fetched for another model is not this card's data */
   if(d && d._model && d._model !== m.id) d = undefined;
-  let cls = 'loc', ico = 'cloud', temp, meta;
+  let cls = 'loc', ico = 'cloud', temp, meta, showsBM = false;
   if(d && d.current){
     const c = d.current, day = pick(c,'is_day',m.id,true), dh = d.hourly;
     /* the hour now, or the rain still to come today, with its chance — the
@@ -1473,6 +1477,9 @@ function cardHTML(l){
     const rh = pick(c,'relative_humidity_2m',m.id,true);
     const ps = pick(d.daily,'precipitation_sum',m.id,true);
     const what = (o.from ? t('rainFrom')(o.from) : w[S.lang]) + (nz(o.p) ? ' · ' + Math.round(o.p) + '%' : '');
+    /* the chance is always Best Match's (it is the one source that has it
+       everywhere), so a card on another model says so */
+    showsBM = nz(o.p) && m.id !== 'best_match';
     temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}</span>`;
     const hi = pick(d.daily,'temperature_2m_max',m.id,true), lo = pick(d.daily,'temperature_2m_min',m.id,true);
     meta = `<span><i>${t('hiLo')}</i> ${fT(hi && hi[0])} / ${fT(lo && lo[0])}</span>
@@ -1494,7 +1501,7 @@ function cardHTML(l){
       <div class="loc-temp">${temp}</div>
       <div class="loc-meta">${meta}</div>
       <div class="loc-foot">
-        <span class="badge"><span class="dot" style="background:${m.color}"></span>${t('modelWord')} · ${m.short}</span>
+        <span class="badge"><span class="dot" style="background:${m.color}"></span>${t('modelWord')} · ${m.short}${showsBM ? ' · ' + t('chanceBM') : ''}</span>
         <span class="upd">${d && d._at ? esc(updLabel(d._at)) : coordText(l)}</span>
       </div></button>`;
 }
@@ -2224,7 +2231,9 @@ async function loadRadarFrames(token){
   cv.width = OVL_MAP_W; cv.height = OVL_MAP_H;
   const cx = cv.getContext('2d');
   OVL.frames = maps.map((m, i) => {
-    cx.putImageData(new ImageData(rainRgba(m, 215), OVL_MAP_W, OVL_MAP_H), 0, 0);
+    /* on the rain forecast's colour scale, so the same rain looks the same
+       on both layers and one legend fits both */
+    cx.putImageData(new ImageData(fcBandRgba(m, FC_RADAR_MM), OVL_MAP_W, OVL_MAP_H), 0, 0);
     return {ms:times[i], url:cv.toDataURL('image/png')};
   });
 }
@@ -2259,34 +2268,38 @@ function showFrame(i){
   paintOvlWhen();
 }
 
-const hhmm = ms => { const d = new Date(ms), p = x => String(x).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())}`; };
+/* The radar, the rain forecast map and the next-hour chart are all
+   MetMalaysia's area, which keeps one clock (UTC+8), so their times are
+   Malaysia time, the same as the hourly forecast of any place on them. They
+   used to follow the phone's clock, so on a phone set to another zone they
+   disagreed with the detail page. When the phone is on another zone the
+   map says which clock it uses. */
+const MY_OFF_MIN = 480;
+const hhmm = ms => { const d = new Date(ms + MY_OFF_MIN * 60000), p = x => String(x).padStart(2, '0'); return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`; };
+const myTimeTag = () => (-new Date().getTimezoneOffset() !== MY_OFF_MIN ? ` <span class="ovl-tz">${esc(t('myTime'))}</span>` : '');
 function paintFcWhen(f, el2){
   const now = OVL.i === fcNowIndex() ? ` <span class="ovl-new">${esc(t('ovNow'))}</span>` : '';
-  if(OVL.fcMode === '12h') el2.innerHTML = `<b>${hhmm(f.ms)}–${hhmm(f.end)}</b>${now}`;
-  else if(!f.k) el2.innerHTML = `${esc(t('ovObserved'))} · <b>${hhmm(f.ms)}</b> · ${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))}${now}`;
-  else el2.innerHTML = `${esc(t('ovPredicted'))} · <b>${hhmm(f.ms)}</b>${now}`;
+  const tz = myTimeTag();
+  if(OVL.fcMode === '12h') el2.innerHTML = `<b>${hhmm(f.ms)}–${hhmm(f.end)}</b>${tz}${now}`;
+  else if(!f.k) el2.innerHTML = `${esc(t('ovObserved'))} · <b>${hhmm(f.ms)}</b>${tz} · ${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))}${now}`;
+  else el2.innerHTML = `${esc(t('ovPredicted'))} · <b>${hhmm(f.ms)}</b>${tz}${now}`;
   const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
 }
 function paintOvlWhen(){
   const f = OVL.frames[OVL.i], el2 = $('#ovl-when');
   if(!f || !el2) return;
   if(OVL.kind === 'fc'){ paintFcWhen(f, el2); return; }
-  const d = new Date(f.ms), p = x => String(x).padStart(2, '0');
   const newest = OVL.i === OVL.frames.length - 1;
-  el2.innerHTML = `${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))} · <b>${p(d.getHours())}:${p(d.getMinutes())}</b>`
+  el2.innerHTML = `${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))} · <b>${hhmm(f.ms)}</b>${myTimeTag()}`
     + (newest ? ` <span class="ovl-new">${esc(t('ovNewest'))}</span>` : '');
   const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
 }
 
 function ovlLegend(){
-  if(OVL.kind === 'fc'){
+  if(OVL.kind === 'fc' || OVL.kind === 'radar'){
     /* the bands' names where each band starts along the bar */
     const labs = FC_BANDS.map((b, i) => `<span style="left:${(fcLegendPos(b[1]) * 100).toFixed(1)}%">${esc(t('ovLv')[i])}</span>`).join('');
     return `<i style="background:${fcLegendGradient()}"></i><div class="fc-labs">${labs}</div>`;
-  }
-  if(OVL.kind === 'radar'){
-    const grad = OVL_RAIN.map((c, i) => `rgb(${c[0]},${c[1]},${c[2]}) ${Math.round(i / (OVL_RAIN.length - 1) * 100)}%`).join(',');
-    return `<span>${t('ovRain')}</span><i style="background:linear-gradient(90deg,${grad})"></i><span>${t('ovHeavy')}</span>`;
   }
   return OVL.kind === 'ir'
     ? `<span>${t('ovWarm')}</span><i style="background:linear-gradient(90deg,#222,#fff)"></i><span>${t('ovCold')}</span>`
@@ -2306,7 +2319,7 @@ function drawOvlBar(){
       <button class="ovl-play" id="ovl-play" aria-label="${t('ovPlay')}">${PLAY_SVG}</button>
       <input class="ovl-range" id="ovl-range" type="range" min="0" max="${OVL.frames.length - 1}" step="1" value="${OVL.i}">
     </div>${fc ? fcTicksHtml() : ''}${out}
-    <div class="ovl-legend${fc ? ' fc-legend' : ''}">${ovlLegend()}</div>`;
+    <div class="ovl-legend${fc || OVL.kind === 'radar' ? ' fc-legend' : ''}">${ovlLegend()}</div>`;
   if(fc) bindFcSeg();
   $('#ovl-play').addEventListener('click', () => (OVL.timer ? ovlPause() : ovlPlay()));
   $('#ovl-range').addEventListener('input', e => { ovlPause(); showFrame(+e.target.value); });
@@ -2598,11 +2611,25 @@ function locateMe(){
 }
 
 const pins = {};
+/* A map point says what its card says: the same weather icon for the hour
+   now, and, when rain is likely, the same chance (with its start time when
+   it is dry now), all by cardOutlook. */
 function pinIcon(l){
-  const d = cache[l.id], m = M(l.model || S.defaultModel);
-  const temp = d && d.current ? fT(pick(d.current,'temperature_2m',m.id,true)) : '—';
+  let d = cache[l.id];
+  const m = M(l.model || S.defaultModel);
+  if(d && d._model && d._model !== m.id) d = undefined;
+  let temp = '—', ico = '', rain = '';
+  if(d && d.current){
+    const c = d.current, dh = d.hourly;
+    temp = fT(pick(c,'temperature_2m',m.id,true));
+    const o = cardOutlook(c.time, pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true),
+      dh && dh.time, dh && pick(dh,'weather_code',m.id,true), dh && pick(dh,'precipitation',m.id,true), d._prob);
+    ico = icon(iconFor(o.code, pick(c,'is_day',m.id,true)), 20);
+    if(nz(o.p) && (o.from || isWetCode(o.code)))
+      rain = `<em>${DROP}${o.from ? esc(o.from) + ' · ' : ''}${Math.round(o.p)}%</em>`;
+  }
   return L.divIcon({className:'', iconSize:[0,0],
-    html:`<div class="pin${isStale(d) ? ' stale' : ''}"><b style="background:${m.color}">${temp}</b><small>${esc(l.name)}</small></div>`});
+    html:`<div class="pin${isStale(d) ? ' stale' : ''}"><b style="background:${m.color}">${ico}${temp}</b>${rain}<small>${esc(l.name)}</small></div>`});
 }
 function updatePin(id){
   const l = S.locations.find(x => x.id === id);
@@ -2854,7 +2881,7 @@ async function loadDetail(opts){
     const c = cache[loc.id];
     if(c && typeof c === 'object' && r && r.hourly){
       c._prob = probByTime(r.hourly.time, r.hourly.precipitation_probability);
-      saveCards(); updateCard(loc.id);
+      saveCards(); updateCard(loc.id); updatePin(loc.id);
     }
     if(D.main) paintDetail();
   })
@@ -2938,7 +2965,23 @@ function renderSummary(){
   const nowAt = nowIndex(ex.hourly.time.slice(start, start + n), (d.current && d.current.time) || '');
   const m = M(D.loc.model || S.defaultModel);
   const mx = pick(dd, 'temperature_2m_max', m.id, true);
-  const sum = summarize({probs, tMax:mx && nz(mx[D.day]) ? mx[D.day] : null, from:nowAt >= 0 ? nowAt : 0});
+  /* the hourly strip's own verdict for each of these hours (rain icon or
+     not), so the sentence and the icons follow one rule */
+  let wet = null;
+  const mh = d.hourly;
+  if(mh && Array.isArray(mh.time)){
+    const P = probByTime(ex.hourly.time, ex.hourly.precipitation_probability);
+    const C = pick(mh, 'weather_code', m.id, true), R = pick(mh, 'precipitation', m.id, true);
+    if(C){
+      const at = {};
+      mh.time.forEach((tm, i) => { at[tm] = i; });
+      wet = ex.hourly.time.slice(start, start + n).map(tm => {
+        const i = at[tm];
+        return i === undefined ? false : isWetCode(shownCodeP(C[i], R ? R[i] : null, nz(P[tm]) ? P[tm] : null));
+      });
+    }
+  }
+  const sum = summarize({probs, wet, tMax:mx && nz(mx[D.day]) ? mx[D.day] : null, from:nowAt >= 0 ? nowAt : 0});
 
   const PART = {night:'pNight', morning:'pMorning', afternoon:'pAfternoon', evening:'pEvening'};
   let txt;
@@ -4367,10 +4410,11 @@ async function runAccuracy(){
 
   /* 1. real verification against ERA5 reanalysis.
      ERA5 lags a few days, so the window sits 7 to 4 days back. */
-  /* best_match is not a forecast model: over past dates Open-Meteo serves the
-     reanalysis for it, i.e. the very series used as truth here, so it would
-     always score an impossible 0.00 and top the table. Score real models only. */
-  const scored = models.filter(id => id !== 'best_match');
+  /* Best Match is what the cards use by default, so it is scored too, from
+     its own past forecasts. Where Open-Meteo answers with the reanalysis
+     instead (the very series used as truth), it would score an impossible
+     0.00 and top the table, so such a row is dropped below. */
+  const scored = models.filter(id => id !== 'best_match').concat('best_match');
 
   try{
     if(!scored.length) throw new Error('no scorable model');
@@ -4399,6 +4443,7 @@ async function runAccuracy(){
         const conv = S.units.temp === 'fahrenheit' ? 1.8 : 1;
         const mae = (id, n) => hours.reduce((a, x) => a + Math.abs(lead(id, n)[x.i] - truth[x.k]), 0) / hours.length * conv;
         const rows = usable.map(id => ({id, name:M(id).short, color:M(id).color, v:mae(id, 1), v3:mae(id, 3)}))
+          .filter(r => r.id !== 'best_match' || r.v >= 0.05 || r.v3 >= 0.05)
           .sort((a, b) => a.v - b.v);
         out = {mode:'skill', rows, unit:uT(), max:Math.max.apply(null, rows.map(r => Math.max(r.v, r.v3))),
                from:hours[0].k.slice(0, 10), to:hours[hours.length - 1].k.slice(0, 10), n:hours.length,
