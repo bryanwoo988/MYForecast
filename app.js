@@ -17,9 +17,9 @@ const APP_VERSION = '3.35.0';
    telling the user what it did. */
 const RELEASES = [
   {v:'3.35.0', date:'2026-12-12', time:'11:30',
-   zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上才提醒；原本默认的「降雨机率 ≥60%」改为关闭（自己改过的设定不变），只有毛毛雨就不会吵你。'],
-   en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier; the old default \u201cRain chance \u2265 60%\u201d is now off (settings you changed yourself stay as they are), so drizzle alone no longer sends a reminder.'],
-   ms:['Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.', 'Syarat baharu \u201cTahap hujan\u201d, aktif secara lalai pada hujan sederhana atau lebih lebat; syarat lalai lama \u201cPeluang hujan \u2265 60%\u201d kini dimatikan (tetapan yang anda ubah sendiri kekal), jadi gerimis sahaja tidak lagi menghantar peringatan.']},
+   zh:['降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。', '提醒条件新增「雨势」，默认中雨或以上才提醒；原本默认的「降雨机率 ≥60%」改为关闭（自己改过的设定不变），只有毛毛雨就不会吵你。', '每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。'],
+   en:['Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society\u2019s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.', 'New \u201cRain level\u201d condition, on by default at moderate rain or heavier; the old default \u201cRain chance \u2265 60%\u201d is now off (settings you changed yourself stay as they are), so drizzle alone no longer sends a reminder.', 'Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows \u201clight rain\u201d, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour.'],
+   ms:['Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.', 'Syarat baharu \u201cTahap hujan\u201d, aktif secara lalai pada hujan sederhana atau lebih lebat; syarat lalai lama \u201cPeluang hujan \u2265 60%\u201d kini dimatikan (tetapan yang anda ubah sendiri kekal), jadi gerimis sahaja tidak lagi menghantar peringatan.', 'Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan \u201chujan ringan\u201d, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam.']},
   {v:'3.34.0', date:'2026-12-12', time:'09:05',
    zh:['打开 App 时，地点卡片马上显示上次的天气，不用再等网络；新数据到了会自动换上。没网时打开也看得到今天稍早的数字（标明更新时间）。', '详情页加载更快：降雨概率、模式对比图和气象局预报现在跟主预报同时请求，不再排在后面等。'],
    en:['Opening the app now shows each place\u2019s last weather right away instead of waiting for the network; fresh figures replace it as they arrive. Opened without internet, you still see today\u2019s earlier figures (with the time they were updated).', 'The detail page loads faster: rain chance, the model comparison chart and the MetMalaysia forecast are now fetched together with the main forecast instead of after it.'],
@@ -1348,7 +1348,8 @@ function cardHTML(l){
   if(d && d._model && d._model !== m.id) d = undefined;
   let cls = 'loc', ico = 'cloud', temp, meta;
   if(d && d.current){
-    const c = d.current, code = pick(c,'weather_code',m.id,true), day = pick(c,'is_day',m.id,true);
+    const c = d.current, day = pick(c,'is_day',m.id,true);
+    const code = shownCode(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true));
     const w = wmo(code); ico = iconFor(code, day);
     cls += ' ' + (w.s === 'rain' ? 'rain' : day === 0 ? 'night' : w.s === 'cloud' ? 'cloud' : '');
     const rh = pick(c,'relative_humidity_2m',m.id,true);
@@ -2485,7 +2486,8 @@ function paintHead(){
   const page = $('#detail');
   page.classList.remove('rain','cloud','night','clear');
   if(sum && sum.current){
-    const c = sum.current, code = pick(c,'weather_code',m.id,true), day = pick(c,'is_day',m.id,true);
+    const c = sum.current, day = pick(c,'is_day',m.id,true);
+    const code = shownCode(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true));
     const w = wmo(code);
     $('#d-icon').innerHTML = icon(iconFor(code, day), 110);
     /* a model with no current temperature used to read as a confident 0° */
@@ -3003,7 +3005,7 @@ function renderHourStrip(){
     for(let k = 0; k < n; k++){
       const i = start + k;
       cols += `<div class="${cls(k)}">${head(k)}
-        <div class="hi">${icon(iconFor(C2 ? C2[i] : 3, Dy ? Dy[i] : 1), 30)}</div>
+        <div class="hi">${icon(iconFor(C2 ? shownCode(C2[i], R2 ? R2[i] : null) : 3, Dy ? Dy[i] : 1), 30)}</div>
         <div class="ht">${fT(T2 ? T2[i] : null)}</div></div>`;
     }
     sub = `${t('vTemp')} (${uT()})`;
@@ -3272,7 +3274,7 @@ function shareData(){
   const m = M(D.loc.model || S.defaultModel), g = (o, k) => pick(o, k, m.id, true);
   const ext = D.ext && D.ext !== 'fail' ? D.ext : null;
   const h = {time:d.hourly.time, temp:g(d.hourly, 'temperature_2m'), rain:g(d.hourly, 'precipitation'),
-    code:g(d.hourly, 'weather_code'), isDay:g(d.hourly, 'is_day'),
+    code:shownCodes(g(d.hourly, 'weather_code'), g(d.hourly, 'precipitation')), isDay:g(d.hourly, 'is_day'),
     prob:ext && ext.hourly ? probByTime(ext.hourly.time, ext.hourly.precipitation_probability) : null};
   const dd = d.daily, day = dd.time;
   const daily = {time:day, code:g(dd, 'weather_code'), min:g(dd, 'temperature_2m_min'), max:g(dd, 'temperature_2m_max'),
@@ -3645,7 +3647,7 @@ function seriesForDay(vari){
     const ms = sliceDay(mh.time, dayISO);
     if(ms.start >= 0){
       const mid = D.loc.model || S.defaultModel;
-      const c = pick(mh,'weather_code',mid,true), dy = pick(mh,'is_day',mid,true);
+      const c = shownCodes(pick(mh,'weather_code',mid,true), pick(mh,'precipitation',mid,true)), dy = pick(mh,'is_day',mid,true);
       if(c)  codes = c.slice(ms.start, ms.start + ms.n);
       if(dy) isDay = dy.slice(ms.start, ms.start + ms.n);
     }

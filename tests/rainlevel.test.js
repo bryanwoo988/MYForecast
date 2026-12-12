@@ -83,3 +83,22 @@ test('英寸单位', () => {
   const b = messageFor('en', DG, MOD, [], {}, {temp:'celsius', wind:'kmh', rain:'inch'}, 'A').body;
   assert.ok(b.includes('up to 0.17 in/h'), b);
 });
+
+const {shownCode, shownCodes} = require('../notifylogic.js');
+/* a hot dry hour with a trace of forecast rain is not "light rain" */
+test('每小时显示：不到 0.1 mm 不显示小雨，不到 0.5 mm 是毛毛雨', () => {
+  assert.strictEqual(shownCode(61, 0), 2);
+  assert.strictEqual(shownCode(80, 0.05), 2);
+  assert.strictEqual(shownCode(61, 0.3), 53);
+  assert.strictEqual(shownCode(80, 1.2), 61);
+  assert.strictEqual(shownCode(61, 4), 63);
+  assert.strictEqual(shownCode(63, 9), 65);
+});
+test('雷雨和非雨代码不变；没有雨量时照原样', () => {
+  assert.strictEqual(shownCode(95, 0), 95);
+  assert.strictEqual(shownCode(1, 3), 1);
+  assert.strictEqual(shownCode(61, null), 61);
+  assert.strictEqual(shownCode(61, undefined), 61);
+  assert.deepStrictEqual(shownCodes([61, 61, 95], [0, 3, 0]), [2, 63, 95]);
+  assert.deepStrictEqual(shownCodes([61], null), [61]);
+});

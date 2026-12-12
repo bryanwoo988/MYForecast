@@ -161,6 +161,28 @@ function rainLevelOf(mm, storm){
   return 4;
 }
 
+/* The weather code an hour is shown with. A model gives an hour a rain or
+   shower code for almost any amount, so a hot dry afternoon with 0.1 mm
+   forecast read "light rain" hour after hour. The rain part is now judged
+   by the hour's own amount on the same scale as the reminders: under 0.1 mm
+   is no rain (shown as partly cloudy, 2), under 0.5 drizzle (53), then
+   light (61), moderate (63) and heavy (65). Thunderstorms and every other
+   code are left as the model gave them, and so is a code whose hour has
+   no amount to judge it by. */
+const RAIN_CODES = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82];
+const SHOWN_BY_LEVEL = [2, 53, 61, 63, 65];
+function shownCode(code, mm){
+  if(typeof code !== 'number' || RAIN_CODES.indexOf(code) < 0) return code;
+  const lv = rainLevelOf(mm, false);
+  return lv === null ? code : SHOWN_BY_LEVEL[lv];
+}
+/* the same for a whole series, hour by hour; the codes unchanged where
+   there are no amounts */
+function shownCodes(codes, mm){
+  if(!Array.isArray(codes) || !Array.isArray(mm)) return codes;
+  return codes.map((c, i) => shownCode(c, mm[i]));
+}
+
 function aggregate(hourly, idx){
   const pick = name => {
     const arr = hourly && hourly[name];
@@ -264,4 +286,4 @@ function notesSince(releases, seen){
   return releases.filter(r => cmpVersion(r.v, seen) > 0);
 }
 
-if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
+if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
