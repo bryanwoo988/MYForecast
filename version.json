@@ -1,21 +1,35 @@
 {
- "v": "3.43.0",
+ "v": "3.43.1",
  "releases": [
+  {
+   "v": "3.43.1",
+   "date": "2026-12-12",
+   "time": "22:30",
+   "zh": [
+    "拿掉了地点下面「接下来几小时」那一格，只留「＋ 新增地点」。"
+   ],
+   "en": [
+    "Removed the “Next few hours” box under the places; only “＋ Add a place” stays."
+   ],
+   "ms": [
+    "Kotak “Beberapa jam lagi” di bawah lokasi dibuang; hanya “＋ Tambah lokasi” kekal."
+   ]
+  },
   {
    "v": "3.43.0",
    "date": "2026-12-12",
    "time": "22:40",
    "zh": [
     "底部导航栏下面不会再出现一条白色，导航栏也放低了，贴近手机底部，像 iPhone 自己的 App 一样。",
-    "只存了一两个地点时，地点下面会显示第一个地点「接下来几小时」的天气和一句降雨提示（例如「15:00 起可能下雨」），再下面有「＋ 新增地点」。按一下天气那格就打开详情。"
+    "只存了一两个地点时，地点下面有「＋ 新增地点」。"
    ],
    "en": [
     "No more white band under the bottom bar, and the bar now sits lower, close to the bottom of the phone, like iPhone apps do.",
-    "With one or two saved places, the list now shows the first place’s next few hours and one line on rain (such as “Rain possible from 15:00”), then an “＋ Add a place” button. Tap the hours to open the details."
+    "With one or two saved places, an “＋ Add a place” button now sits under them."
    ],
    "ms": [
     "Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.",
-    "Dengan satu atau dua lokasi disimpan, senarai kini menunjukkan beberapa jam lagi bagi lokasi pertama dan satu baris tentang hujan (seperti “Mungkin hujan dari 15:00”), kemudian butang “＋ Tambah lokasi”. Ketik jam itu untuk membuka butiran."
+    "Dengan satu atau dua lokasi disimpan, butang “＋ Tambah lokasi” kini ada di bawahnya."
    ]
   },
   {
@@ -124,35 +138,6 @@
    ],
    "ms": [
     "Carta hujan sejam akan datang kini ada petunjuk di bawah barnya (ringan, sederhana, lebat, sangat lebat), warna yang sama seperti peta: biru hujan ringan, ungu sederhana, kuning lebat, dan lebih putih lebih lebat."
-   ]
-  },
-  {
-   "v": "3.39.0",
-   "date": "2026-12-12",
-   "time": "13:30",
-   "zh": [
-    "详情页顶部那句总结跟每小时图标用同一个规则：有雨图标的小时才算雨，一个小时是阵雨，连续两个小时以上是有雨。以前总结要 50% 才算，图标 30% 就显示雨，可能总结说不下雨，下面却有雨图标。",
-    "地图的「雷达」改用跟「降雨预报」同一套颜色和图例，同样大的雨在两个图层看起来一样。",
-    "地图上每个地点的点加上天气图标；很可能下雨时，下面写出降雨机率，现在没下的话写几点开始，跟首页卡片一样。",
-    "卡片用的不是 Best Match 时，标签会写「机率 Best Match」，说明降雨机率来自哪里。「下一小时降雨」的来源说明也写清楚：它用雷达，卡片的「几点起有雨」用模式预报，两者可能不同。",
-    "雷达、降雨预报和下一小时降雨的时间一律用马来西亚时间，跟每小时预报一致；手机设在别的时区时，地图会注明「马来西亚时间」。",
-    "准确度排名加进 Best Match，用它自己过去的预报来核对。"
-   ],
-   "en": [
-    "The sentence at the top of the detail page now follows the same rule as the hourly icons: only an hour with a rain icon counts, one such hour is a shower and two or more in a row is rain. It used to need a 50% chance while the icons showed rain from 30%, so it could say no rain above hours with rain icons.",
-    "The map’s “Radar” layer now uses the same colours and legend as “Rain forecast”, so the same rain looks the same on both.",
-    "Each place on the map now shows a weather icon, and when rain is likely its chance underneath, with the start time if it is dry now, the same as its home card.",
-    "A card on a model other than Best Match now says “chance Best Match”, so it is clear where the chance of rain comes from. The next-hour chart now says it uses the radar while a card’s “Rain from” uses the model forecast, so the two can differ.",
-    "Times on the radar, the rain forecast and the next-hour chart are Malaysia time, the same as the hourly forecast; on a phone set to another zone the map says “Malaysia time”.",
-    "The accuracy ranking now includes Best Match, checked from its own past forecasts."
-   ],
-   "ms": [
-    "Ayat di bahagian atas halaman butiran kini mengikut peraturan yang sama dengan ikon setiap jam: hanya jam dengan ikon hujan dikira, satu jam begitu ialah hujan sekejap dan dua jam atau lebih berturut-turut ialah hujan. Dahulu ia perlukan peluang 50% sedangkan ikon menunjukkan hujan dari 30%, jadi ia boleh kata tiada hujan di atas jam yang ada ikon hujan.",
-    "Lapisan “Radar” pada peta kini menggunakan warna dan petunjuk yang sama seperti “Ramalan hujan”, jadi hujan yang sama kelihatan sama pada kedua-duanya.",
-    "Setiap tempat pada peta kini menunjukkan ikon cuaca, dan apabila hujan mungkin turun, peluangnya di bawah, dengan masa mula jika kering sekarang, sama seperti kadnya di skrin utama.",
-    "Kad yang menggunakan model selain Best Match kini menulis “peluang Best Match”, jadi jelas dari mana peluang hujan datang. Carta sejam akan datang kini menyatakan ia menggunakan radar sedangkan “Hujan dari” pada kad menggunakan ramalan model, jadi kedua-duanya boleh berbeza.",
-    "Masa pada radar, ramalan hujan dan carta sejam akan datang ialah waktu Malaysia, sama seperti ramalan setiap jam; pada telefon yang ditetapkan ke zon lain, peta menulis “waktu Malaysia”.",
-    "Kedudukan ketepatan kini termasuk Best Match, disemak daripada ramalan lalunya sendiri."
    ]
   }
  ]

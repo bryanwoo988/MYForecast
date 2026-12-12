@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.43.0';
+const APP_VERSION = '3.43.1';
 
 /* What changed, per release.
 
@@ -16,10 +16,14 @@ const APP_VERSION = '3.43.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
-  {v:'3.43.0', date:'2026-12-12', time:'22:40',
-   zh:['底部导航栏下面不会再出现一条白色，导航栏也放低了，贴近手机底部，像 iPhone 自己的 App 一样。', '只存了一两个地点时，地点下面会显示第一个地点「接下来几小时」的天气和一句降雨提示（例如「15:00 起可能下雨」），再下面有「＋ 新增地点」。按一下天气那格就打开详情。'],
-   en:['No more white band under the bottom bar, and the bar now sits lower, close to the bottom of the phone, like iPhone apps do.', 'With one or two saved places, the list now shows the first place’s next few hours and one line on rain (such as “Rain possible from 15:00”), then an “＋ Add a place” button. Tap the hours to open the details.'],
-   ms:['Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.', 'Dengan satu atau dua lokasi disimpan, senarai kini menunjukkan beberapa jam lagi bagi lokasi pertama dan satu baris tentang hujan (seperti “Mungkin hujan dari 15:00”), kemudian butang “＋ Tambah lokasi”. Ketik jam itu untuk membuka butiran.']},
+  {v:'3.43.1', date:'2026-12-12', time:'22:30',
+   zh:['拿掉了地点下面「接下来几小时」那一格，只留「＋ 新增地点」。'],
+   en:['Removed the “Next few hours” box under the places; only “＋ Add a place” stays.'],
+   ms:['Kotak “Beberapa jam lagi” di bawah lokasi dibuang; hanya “＋ Tambah lokasi” kekal.']},
+  {v:'3.43.0', date:'2026-12-12', time:'22:20',
+   zh:['底部导航栏下面不会再出现一条白色，导航栏也放低了，贴近手机底部，像 iPhone 自己的 App 一样。', '只存了一两个地点时，地点下面有「＋ 新增地点」。'],
+   en:['No more white band under the bottom bar, and the bar now sits lower, close to the bottom of the phone, like iPhone apps do.', 'With one or two saved places, an “＋ Add a place” button now sits under them.'],
+   ms:['Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.', 'Dengan satu atau dua lokasi disimpan, butang “＋ Tambah lokasi” kini ada di bawahnya.']},
   {v:'3.42.0', date:'2026-12-12', time:'22:25',
    zh:['「下一小时降雨」的图可以互动了：按住图表左右拖，会出现一条线，显示那个时间、小雨／中雨／大雨和大约几毫米一小时；手指放开就消失。'],
    en:['The next-hour rain chart is now interactive: touch and drag along it and a line shows the time, light, moderate or heavy rain, and about how many mm an hour; it goes when you lift your finger.'],
@@ -641,8 +645,7 @@ zh:{
   rainFrom:h => h + ' 起有雨', rainToday:'今日降雨', rainChance:'降雨机率', rainChanceMax:'最高降雨机率', uv:'紫外线', uvMax:'最高紫外线', dir:'风向', sunrise:'日出', sunset:'日落',
   probSrc:'降雨机率与紫外线来自 Best Match 混合模式，因为有几个模式不输出这两项。',
   now2:'现在',
-  glT:'接下来几小时', glNow:u => u ? '正在下雨，约 ' + u + ' 停' : '正在下雨，接下来几小时都有雨',
-  glAt:h => h + ' 起可能下雨', glDry:n => '接下来 ' + n + ' 小时没有雨', glAdd:'新增地点',
+  glAdd:'新增地点',
   tMax:'最高气温', tMin:'最低气温', rainSum:'降雨总量', windMax:'最大风速',
   vTemp:'气温', hiMark:'高', loMark:'低',
   spreadTxt:(a,b,ut,ur)=>`各家模式对这一天最高气温的最大差距是 ${a} ${ut}，全日累计降雨的差距是 ${b} ${ur}。差距越大，预报越不确定。`,
@@ -796,8 +799,7 @@ en:{
   rainFrom:h => 'Rain from ' + h, rainToday:'Rain today', rainChance:'Rain chance', rainChanceMax:'Peak rain chance', uv:'UV index', uvMax:'Peak UV', dir:'Direction', sunrise:'Sunrise', sunset:'Sunset',
   probSrc:'Rain chance and UV come from the blended Best Match model, because several models do not produce them.',
   now2:'Now',
-  glT:'Next few hours', glNow:u => u ? 'Raining now, easing around ' + u : 'Raining now, for the next few hours',
-  glAt:h => 'Rain possible from ' + h, glDry:n => 'No rain in the next ' + n + ' hours', glAdd:'Add a place',
+  glAdd:'Add a place',
   tMax:'High', tMin:'Low', rainSum:'Total rain', windMax:'Max wind',
   vTemp:'Temperature', hiMark:'H', loMark:'L',
   spreadTxt:(a,b,ut,ur)=>`For this day the models differ by up to ${a} ${ut} on the high temperature and ${b} ${ur} on total rainfall. A wider spread means a less certain forecast.`,
@@ -951,8 +953,7 @@ ms:{
   rainFrom:h => 'Hujan dari ' + h, rainToday:'Hujan hari ini', rainChance:'Peluang hujan', rainChanceMax:'Peluang hujan tertinggi', uv:'Indeks UV', uvMax:'UV tertinggi', dir:'Arah', sunrise:'Matahari naik', sunset:'Matahari turun',
   probSrc:'Peluang hujan dan UV datang dari model gabungan Best Match, kerana beberapa model tidak mengeluarkannya.',
   now2:'Sekarang',
-  glT:'Beberapa jam lagi', glNow:u => u ? 'Sedang hujan, reda sekitar ' + u : 'Sedang hujan, untuk beberapa jam lagi',
-  glAt:h => 'Mungkin hujan dari ' + h, glDry:n => 'Tiada hujan dalam ' + n + ' jam akan datang', glAdd:'Tambah lokasi',
+  glAdd:'Tambah lokasi',
   tMax:'Tertinggi', tMin:'Terendah', rainSum:'Jumlah hujan', windMax:'Angin maksimum',
   vTemp:'Suhu', hiMark:'T', loMark:'R',
   spreadTxt:(a,b,ut,ur)=>`Untuk hari ini, model berbeza sehingga ${a} ${ut} pada suhu tertinggi dan ${b} ${ur} pada jumlah hujan. Jurang lebih besar bermakna ramalan kurang pasti.`,
@@ -1299,9 +1300,9 @@ async function fullOrLite(loc, days, full, lite, ms){
 async function getSummary(loc){
   const [main, ex] = await Promise.allSettled([
     fullOrLite(loc, '2',
-      {current:SAFE_CURRENT, hourly:'weather_code,precipitation,temperature_2m,is_day',
+      {current:SAFE_CURRENT, hourly:'weather_code,precipitation',
        daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum'},
-      {current:MIN_CURRENT, hourly:'temperature_2m,precipitation', daily:MIN_DAILY}),
+      {current:MIN_CURRENT, hourly:'precipitation', daily:MIN_DAILY}),
     jget(API + '?' + new URLSearchParams({latitude:loc.lat, longitude:loc.lon, timezone:'auto',
       forecast_days:'2', hourly:'precipitation_probability'}), 12000)
   ]);
@@ -1581,54 +1582,14 @@ function renderList(){
   S.locations.forEach(l => box.appendChild(makeCard(l)));
   paintListExtra();
 }
-/* With one or two places the list ended in a large empty space. Apple
-   Weather fills it with what is next; here that is the first place's next
-   few hours and one line on rain, then a quiet way to add another place.
-   Three places or more fill the screen themselves, so this goes away. */
-const GLANCE_COLS = 6, GLANCE_RAIN_H = 12;
-function glanceHTML(l){
-  let d = cache[l.id];
-  const m = M(l.model || S.defaultModel);
-  if(!d || (d._model && d._model !== m.id) || !d.current || !d.hourly) return '';
-  const c = d.current, hh = d.hourly, times = hh.time;
-  const T = pick(hh,'temperature_2m',m.id,true);
-  if(!Array.isArray(times) || !Array.isArray(T) || typeof c.time !== 'string') return '';
-  const C = pick(hh,'weather_code',m.id,true), R = pick(hh,'precipitation',m.id,true), Dy = pick(hh,'is_day',m.id,true);
-  const P = d._prob || null;
-  const hour = c.time.slice(0, 13) + ':00';
-  const i0 = times.findIndex(tm => typeof tm === 'string' && tm >= hour);
-  if(i0 < 0 || i0 + GLANCE_COLS > times.length) return '';
-  let cols = '';
-  for(let k = 0; k < GLANCE_COLS; k++){
-    const i = i0 + k, p = P && nz(P[times[i]]) ? Math.round(P[times[i]]) : null;
-    const code = C ? shownCodeP(C[i], R ? R[i] : null, p) : (k ? null : pick(c,'weather_code',m.id,true));
-    const day = Dy ? Dy[i] : (k ? 1 : pick(c,'is_day',m.id,true));
-    /* the first column is now: the temperature measured now, not the hour's */
-    const temp = k ? T[i] : pick(c,'temperature_2m',m.id,true);
-    cols += `<div class="gl-c${k ? '' : ' now'}"><div class="gh">${k ? times[i].slice(11, 16) : t('now2')}</div>
-      <div class="gi">${code === null ? '' : icon(iconFor(code, day), 28)}</div>
-      <div class="gp">${code !== null && isWetCode(code) && p !== null ? p + '%' : ''}</div>
-      <div class="gt">${fT(temp)}</div></div>`;
-  }
-  const r = C ? glanceRain(c.time, times, C, R, P, GLANCE_RAIN_H) : null;
-  const pc = r && r.p !== null ? ' · ' + Math.round(r.p) + '%' : '';
-  const line = !r ? '' : r.state === 'now' ? t('glNow')(r.until) + pc
-             : r.state === 'later' ? t('glAt')(r.at) + pc : t('glDry')(GLANCE_RAIN_H);
-  return `<button class="glass glance" data-glance="${l.id}">
-    <div class="gl-hd"><h4>${t('glT')}</h4><span>${esc(l.name)}</span></div>
-    ${line ? `<div class="gl-line${r.state === 'dry' ? '' : ' wet'}">${esc(line)}</div>` : ''}
-    <div class="gl-row">${cols}</div></button>`;
-}
+/* With one or two places, a quiet way to add another under the cards. Three
+   places or more fill the screen themselves, so it goes away. */
 function paintListExtra(){
   const box = $('#list-extra');
   if(!box) return;
   const n = S.locations.length;
   if(!n || n > 2){ box.innerHTML = ''; return; }
-  const first = S.locations[0];
-  box.innerHTML = glanceHTML(first) +
-    `<button class="gl-add" id="gl-add"><b>＋</b><span>${t('glAdd')}</span></button>`;
-  const g = box.querySelector('.glance');
-  if(g) g.addEventListener('click', () => openDetail(first.id));
+  box.innerHTML = `<button class="gl-add" id="gl-add"><b>＋</b><span>${t('glAdd')}</span></button>`;
   box.querySelector('#gl-add').addEventListener('click', () => $('#btn-add').click());
 }
 /* swap a single card in place — a finished request no longer rebuilds
@@ -1645,7 +1606,6 @@ function updateCard(id){
      to refresh followed by a drag hits this every time, so the refresh waits. */
   if(drag && drag.on && drag.card === old){ deferredCards.add(id); return; }
   old.replaceWith(makeCard(l));
-  if(S.locations[0] && S.locations[0].id === id) paintListExtra();
 }
 
 function flushDeferredCards(){
