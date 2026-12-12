@@ -44,3 +44,29 @@ test('deleted ids merge, keep the later time, and old ones drop off', () => {
 test('psGone lists the ids that went away', () => {
   assert.deepStrictEqual(P.psGone(['a', 'b', 'c'], [pl('a', 1, 1), pl('c', 1, 1)]), ['b']);
 });
+
+test('settings: the account wins a tie, so a new phone takes its settings', () => {
+  const local = {layout:{v:null, at:0}, prefs:{v:{units:{temp:'celsius'}}, at:0}};
+  const remote = {layout:{v:{order:['a','b'], hidden:['b']}, at:0}, prefs:{v:{units:{temp:'fahrenheit'}}, at:500}};
+  const r = P.psMergeSettings(local, remote);
+  assert.deepStrictEqual(r.take, {layout:{order:['a','b'], hidden:['b']}, prefs:{units:{temp:'fahrenheit'}}});
+  assert.strictEqual(r.send, false);
+});
+
+test('settings: the newer change wins either way', () => {
+  const local = {layout:{v:{order:['x']}, at:900}, reminders:{v:{w:1}, at:100}};
+  const remote = {layout:{v:{order:['y']}, at:800}, reminders:{v:{w:2}, at:200}};
+  const r = P.psMergeSettings(local, remote);
+  assert.deepStrictEqual(r.take, {reminders:{w:2}});
+  assert.deepStrictEqual(r.merged.layout, {v:{order:['x']}, at:900});
+  assert.strictEqual(r.send, true);
+});
+
+test('settings: an account without settings gets this phone\'s, and equal sides send nothing', () => {
+  const local = {prefs:{v:{u:1}, at:0}};
+  assert.strictEqual(P.psMergeSettings(local, null).send, true);
+  assert.deepStrictEqual(P.psMergeSettings(local, null).take, {});
+  const same = P.psMergeSettings(local, {prefs:{v:{u:1}, at:0}});
+  assert.strictEqual(same.send, false);
+  assert.deepStrictEqual(same.take, {});
+});

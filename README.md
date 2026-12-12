@@ -53,8 +53,8 @@ npx wrangler login
 登录是可选的。用的是 CompareCast 自己的 Firebase 项目 `comparecast-988`（v3.46.3 起；之前借用 English app 的 `english-988`），设定在 `account.js` 的 `ACCT_CONFIG`，这些值本来就是公开的。
 
 - **Authentication**：Google 登录。`bryanwoo988.github.io` 要在「Authorized domains」里（已加）。
-- **Firestore**：每个人的地点存成一份文件 `comparecast/{uid}`（`places`、`del`、`updatedAt`），只有本人能读写。
-- 只同步地点；语言、单位、提醒设定留在各自的手机上。
+- **Firestore**：每个人的地点存成一份文件 `comparecast/{uid}`（`places`、`del`、`settings`、`updatedAt`），只有本人能读写。
+- 同步地点（含每个地点勾选的提醒时段），以及 v3.47.0 起的设定：卡片排序和隐藏、提醒时段和条件、单位和对比的模型，以最后改的为准（`psMergeSettings`）。提醒开关、语言、地图样式留在各自的手机上。
 - 合并规则在 `placesync.js`（有测试）：两边都有的保留这支手机的版本；一边删掉的两边都删；两支手机在同一个位置各加了一个，只留一个。
 
 Firestore 规则要有这一段，否则登录成功但同步会显示「云端还没开通」（整份规则在 `firestore.rules`，换成 CompareCast 自己的 Firebase 项目时直接贴进 Firestore → Rules）：

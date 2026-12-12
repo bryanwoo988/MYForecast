@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.46.4';
+const APP_VERSION = '3.47.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.46.4';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.47.0', date:'2026-12-13', time:'06:17',
+   zh:['登录 Google 后，除了地点，这些设定也会跟着你的帐号：地点页面卡片的排序和隐藏、提醒的时段（早上、下午、晚上、凌晨）和条件，还有单位和对比的模型。换新手机登录后，会自动用回你的设定。', '两支手机改了不同的设定时，用最后改的那一个。每个地点勾选的提醒时段本来就跟着地点同步。', '提醒开不开、语言和地图样式还是每支手机自己选，因为每支手机都要自己允许通知。'],
+   en:['Once you sign in with Google, these settings now follow your account as well as your places: the order and hiding of the cards on the place page, the reminder times (morning, afternoon, evening, overnight) and their conditions, and the units and models compared. Sign in on a new phone and your settings come back by themselves.', 'If two phones change a setting differently, the latest change wins. The reminder times ticked for each place already synced with the place.', 'Whether reminders are on, the language and the map style are still chosen on each phone, since each phone has to allow notifications itself.'],
+   ms:['Selepas log masuk dengan Google, tetapan ini kini mengikut akaun anda selain tempat anda: susunan dan kad yang disembunyikan di halaman tempat, waktu peringatan (pagi, petang, malam, dini hari) dan syaratnya, serta unit dan model yang dibandingkan. Log masuk di telefon baharu dan tetapan anda kembali dengan sendirinya.', 'Jika dua telefon menukar tetapan secara berbeza, perubahan terkini yang digunakan. Waktu peringatan yang ditanda bagi setiap tempat sudah pun diselaraskan bersama tempat itu.', 'Sama ada peringatan dihidupkan, bahasa dan gaya peta masih dipilih di setiap telefon, kerana setiap telefon perlu membenarkan pemberitahuan sendiri.']},
   {v:'3.46.4', date:'2026-12-13', time:'06:05',
    zh:['“用 Google 继续”不会再一直停在“正在打开 Google…”。打开设置或欢迎页时，app 会先把 Google 登录准备好，按下按钮就直接开登录窗口。', '如果登录没有成功，按钮下面会写出原因，按钮也会变回来，可以再按一次。最多等两分钟，不会一直卡住。'],
    en:['Continue with Google no longer stays on \u201cOpening Google\u2026\u201d. The app now gets Google sign-in ready when Settings or the welcome page opens, so tapping the button opens the sign-in window straight away.', 'If sign-in doesn\u2019t work, the reason now shows under the button and the button comes back so you can tap it again. It waits two minutes at most and never stays stuck.'],
@@ -1132,7 +1136,7 @@ let S = {
    launch, and the user would otherwise find out only then */
 let saveWarned = false;
 const save = () => {
-  /* tells the sign-in sync (account.js) when the places list changed */
+  /* tells the sign-in sync (account.js) when the places or a synced setting changed */
   if(typeof acctNoteSave === 'function') acctNoteSave();
   return saveNow();
 };
@@ -6064,6 +6068,30 @@ function acctApplyPlaces(list){
     else if(still) D.loc = still;
   }
   if(S.notify && S.notify.enabled) scheduleSync();
+}
+/* Settings from the account (account.js acctApplySet): the card layout, the
+   reminder times and rules, the units and the models compared. Whether
+   reminders are on stays this phone's, since each phone asks its own
+   permission. */
+function acctApplySettings(take){
+  const units = JSON.stringify(S.units);
+  if('layout' in take) S.layout = take.layout && typeof take.layout === 'object' ? take.layout : null;
+  if('reminders' in take && take.reminders && typeof take.reminders === 'object')
+    S.notify = Object.assign({}, take.reminders, {enabled:!!(S.notify && S.notify.enabled)});
+  if('prefs' in take && take.prefs && typeof take.prefs === 'object'){
+    if(take.prefs.units && typeof take.prefs.units === 'object') S.units = Object.assign({}, take.prefs.units);
+    if(Array.isArray(take.prefs.compare)) S.compare = take.prefs.compare.slice();
+  }
+  sanitizeState(); saveNow();
+  if(JSON.stringify(S.units) !== units){
+    Object.keys(cache).forEach(x => delete cache[x]);
+    renderList(); refreshPins(); loadAll();
+    if(D.loc && $('#detail').classList.contains('on')){ D.acc = null; D.ext = null; loadDetail(); }
+  }else if('layout' in take && D.loc && D.main && $('#detail').classList.contains('on')) paintDetail();
+  if($('#layout').classList.contains('on')) paintLayout();
+  if($('#notify').classList.contains('on')) paintNotify();
+  if(openSheetId === '#sheet-set') drawSettings();
+  if('reminders' in take || 'prefs' in take) resyncReminders();
 }
 acctListen(kind => {
   if(kind === 'status'){ const st = $('#acct-st'); if(st) st.textContent = acctStatusText(); return; }

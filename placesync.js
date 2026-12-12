@@ -75,4 +75,39 @@ function psMergePlaces(local, remote, del, localFirst){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {psSig, psDistM, psMergeDel, psGone, psMergePlaces, PS_DEL_DAYS, PS_DEL_MAX};
+/* Settings that follow the account, besides the places. Each group wins or
+   loses as a whole, by when it was last changed on any phone:
+   - layout: the place page's cards, their order and which are hidden
+   - reminders: the reminder times (morning, afternoon, evening, night) and
+     their rules; whether reminders are switched on stays per phone, since
+     each phone needs its own permission to show them
+   - prefs: units and the models compared
+   Each side is {group:{v, at}}, at being ms of the last change (0 for a
+   value set before changes were timed). The newer side wins, and the
+   account wins a tie, so phones that never changed a setting since this
+   began take whatever the first phone to sync put in the account, instead of
+   each writing its own over the others. */
+const PS_SET_GROUPS = ['layout', 'reminders', 'prefs'];
+
+function psMergeSettings(local, remote){
+  const L = local && typeof local === 'object' ? local : {};
+  const R = remote && typeof remote === 'object' ? remote : {};
+  const has = (o, g) => o[g] && typeof o[g] === 'object' && 'v' in o[g];
+  const sig = v => { try{ return JSON.stringify(v === undefined ? null : v); }catch(e){ return ''; } };
+  const merged = {}, take = {};
+  let send = false;
+  PS_SET_GROUPS.forEach(g => {
+    const l = has(L, g) ? L[g] : null, r = has(R, g) ? R[g] : null;
+    const lat = l ? +l.at || 0 : -1, rat = r ? +r.at || 0 : -1;
+    if(r && rat >= lat){
+      merged[g] = {v:r.v, at:rat};
+      if(!l || sig(l.v) !== sig(r.v)) take[g] = r.v;
+    }else if(l){
+      merged[g] = {v:l.v, at:lat};
+      if(!r || rat !== lat || sig(r.v) !== sig(l.v)) send = true;
+    }
+  });
+  return {merged, take, send};
+}
+
+if(typeof module !== 'undefined') module.exports = {psSig, psDistM, psMergeDel, psGone, psMergePlaces, psMergeSettings, PS_SET_GROUPS, PS_DEL_DAYS, PS_DEL_MAX};
