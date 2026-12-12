@@ -58,6 +58,10 @@ html{background:#121838 linear-gradient(180deg,var(--bg-top) 0%,#161f47 45%,var(
 /* pinch-zoom is allowed again for anyone who needs the text larger; this only
    stops a quick double tap on a button from zooming the page instead */
 html{touch-action:manipulation}
+/* An app, not a page: holding a finger on a chart or a card must not start a
+   text selection, the copy menu or the magnifier. Text boxes stay selectable. */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Noto Sans SC",Roboto,sans-serif;
   color:var(--txt);overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;

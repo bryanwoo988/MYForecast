@@ -1,6 +1,20 @@
 {
- "v": "3.43.1",
+ "v": "3.43.2",
  "releases": [
+  {
+   "v": "3.43.2",
+   "date": "2026-12-12",
+   "time": "22:35",
+   "zh": [
+    "按住或拖动图表、卡片时，不会再选到文字或跳出「复制」，按住地点卡片上下移动时也一样；搜索框和输入地名的地方照常可以选字。"
+   ],
+   "en": [
+    "Holding or dragging on a chart or a card, including holding a place card to move it up or down, no longer selects text or brings up Copy; search and place-name boxes still let you select text."
+   ],
+   "ms": [
+    "Menekan atau menyeret pada carta atau kad, termasuk menekan kad lokasi untuk mengalihkannya ke atas atau ke bawah, tidak lagi memilih teks atau memaparkan Salin; kotak carian dan nama lokasi masih boleh memilih teks."
+   ]
+  },
   {
    "v": "3.43.1",
    "date": "2026-12-12",
@@ -124,20 +138,6 @@
     "Carta hujan sejam akan datang kini seperti Apple Weather: satu lengkung biru yang licin, lebih tinggi bermakna hujan lebih lebat, dengan garis putus-putus untuk hujan ringan, sederhana dan lebat di belakangnya.",
     "Tajuknya menyebut sepanjang jam, seperti “Hujan ringan dari 14:40, menjadi hujan lebat pada 14:50” atau “Hujan ringan sekarang, berhenti kira-kira 14:20”.",
     "Paksi masa ada tanda setiap 10 minit dan menunjukkan Kini. Nota sumber data dipindahkan ke butang ⓘ di kanan atas, jadi carta lebih luas."
-   ]
-  },
-  {
-   "v": "3.39.1",
-   "date": "2026-12-12",
-   "time": "14:05",
-   "zh": [
-    "「下一小时降雨」的柱子下面加了雨量图例（小雨、中雨、大雨、暴雨），跟地图用同一套颜色：蓝色是小雨，紫色是中雨，黄色是大雨，越接近白色雨越大。"
-   ],
-   "en": [
-    "The next-hour rain chart now has a legend under its bars (light, moderate, heavy, extreme), the same colours as the map: blue is light rain, purple moderate, yellow heavy, and nearer white is heavier still."
-   ],
-   "ms": [
-    "Carta hujan sejam akan datang kini ada petunjuk di bawah barnya (ringan, sederhana, lebat, sangat lebat), warna yang sama seperti peta: biru hujan ringan, ungu sederhana, kuning lebat, dan lebih putih lebih lebat."
    ]
   }
  ]
