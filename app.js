@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.45.1';
+const APP_VERSION = '3.45.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.45.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.45.2', date:'2026-12-13', time:'05:05',
+   zh:['温度图和降雨机率图按住拖动时，也不会再跳出 iPhone 的放大镜。手指在这些图表上往上或往下滑，照样可以滑动页面，左右拖是看每个时间的数值。下一小时降雨的图表也一样可以上下滑页面了。'],
+   en:['Holding and dragging on the temperature and rain-chance charts no longer brings up the iPhone magnifier. Swiping up or down on these charts still scrolls the page, and dragging sideways reads each time. The next-hour rain chart now scrolls the page the same way.'],
+   ms:['Menekan dan menyeret pada carta suhu dan peluang hujan tidak lagi memunculkan kanta pembesar iPhone. Meleret ke atas atau ke bawah pada carta ini masih menatal halaman, dan menyeret ke tepi membaca setiap masa. Carta hujan sejam akan datang kini menatal halaman dengan cara yang sama.']},
   {v:'3.45.1', date:'2026-12-12', time:'23:05',
    zh:['在「下一小时降雨」图表上按住拖动，不会再跳出 iPhone 的放大镜。', '拖动时显示时间和雨量的小框改在图表里面，不再盖住上面那句总结。'],
    en:['Holding and dragging on the Next-hour rain chart no longer brings up the iPhone magnifier.', 'The box with the time and rain while you drag now sits inside the chart, so it no longer covers the summary above it.'],
@@ -4123,6 +4127,47 @@ function nhAt(steps, ms){
   const last = steps[steps.length - 1];
   return last && nz(last.mm) ? last.mm : 0;
 }
+/* iOS opens its text magnifier on a finger held still on a chart, even where
+   nothing can be selected (Bryan, 2026-12-12); only cancelling the touch
+   itself stops it. Cancelling it also stops the page scrolling, so a mostly
+   up-and-down drag that starts on the chart scrolls the page by hand, with a
+   little glide after, and a sideways one is left to the chart's scrubbing. */
+function noLoupe(el){
+  if(!el || el.dataset.noLoupe) return;
+  el.dataset.noLoupe = '1';
+  let sx = 0, sy = 0, ly = 0, lt = 0, v = 0, mode = '', box = null, glide = 0;
+  el.addEventListener('touchstart', ev => {
+    if(ev.cancelable) ev.preventDefault();
+    cancelAnimationFrame(glide);
+    const p = ev.touches[0];
+    sx = p.clientX; sy = ly = p.clientY; lt = performance.now(); v = 0; mode = '';
+    box = el.closest('.page') || document.scrollingElement;
+  }, {passive:false});
+  el.addEventListener('touchmove', ev => {
+    if(ev.cancelable) ev.preventDefault();
+    const p = ev.touches[0];
+    if(!mode && Math.hypot(p.clientX - sx, p.clientY - sy) > 8)
+      mode = Math.abs(p.clientY - sy) > Math.abs(p.clientX - sx) * 1.2 ? 'y' : 'x';
+    if(mode === 'y' && box){
+      const now = performance.now(), dy = p.clientY - ly;
+      box.scrollTop -= dy;
+      v = dy / Math.max(1, now - lt);
+      ly = p.clientY; lt = now;
+    }
+  }, {passive:false});
+  el.addEventListener('touchend', () => {
+    if(mode !== 'y' || !box || Math.abs(v) < 0.05) return;
+    let last = performance.now();
+    const step = now => {
+      const dt = now - last; last = now;
+      box.scrollTop -= v * dt;
+      v *= Math.pow(0.995, dt);
+      if(Math.abs(v) > 0.02) glide = requestAnimationFrame(step);
+    };
+    glide = requestAnimationFrame(step);
+  });
+}
+
 function bindNextHour(){
   const box = $('#d-body .nh-chart'), steps = D.nhWin;
   if(!box || !steps || steps.length < 2) return;
@@ -4149,12 +4194,7 @@ function bindNextHour(){
     box.classList.add('scrub');
   };
   const end = () => { down = false; box.classList.remove('scrub'); };
-  /* iOS opens its text magnifier on a held finger even where nothing can be
-     selected; only cancelling the touch itself stops it. The chart is short,
-     so the page still scrolls from everywhere around it (Bryan, 2026-12-12). */
-  const stop = ev => { if(ev.cancelable) ev.preventDefault(); };
-  box.addEventListener('touchstart', stop, {passive:false});
-  box.addEventListener('touchmove', stop, {passive:false});
+  noLoupe(box);
   box.addEventListener('pointerdown', ev => {
     down = true;
     try{ box.setPointerCapture(ev.pointerId); }catch(e){}
@@ -4612,6 +4652,7 @@ function buildChart(host, opts){
     let i = Math.round((rel - pl) / ((W - pl - pr) / Math.max(1, n - 1)));
     at(Math.max(0, Math.min(n - 1, i)));
   };
+  noLoupe(svg);
   svg.addEventListener('pointerdown', move);
   svg.addEventListener('pointermove', ev => { if(ev.buttons || ev.pointerType === 'touch') move(ev); });
   /* the cursor deliberately stays where the finger left it — jumping back to
