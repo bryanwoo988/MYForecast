@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.46.0';
+const APP_VERSION = '3.46.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.46.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.46.1', date:'2026-12-13', time:'05:13',
+   zh:['天空背景的颜色现在跟着天气换，像苹果天气：阴天是灰色，下雨更深的灰，雷阵雨最暗，晚上的阴天是深灰色，不再一律是蓝色。', '阴天、下雨、雷阵雨和雾时，整片天空都铺着会飘的云。以前晚上的云是深色画在深蓝色上，几乎看不见；现在用浅灰色的云，白天晚上都看得清楚。', '上面的按钮、日期条和卡片的底色也跟着天空变灰，不会在灰色天空上出现蓝色的方块。'],
+   en:['The sky colour behind the place page now follows the weather, like Apple Weather: grey when it is cloudy, darker grey in rain, darkest in thunderstorms, and dark grey on a cloudy night, instead of always blue.', 'Cloudy, rainy, stormy and foggy skies are now covered with drifting cloud. At night the clouds used to be dark on dark blue and could hardly be seen; they are now light grey, so you can see them day and night.', 'The buttons, date strip and cards now take on the sky’s grey too, so they no longer show as blue blocks on a grey sky.'],
+   ms:['Warna langit di belakang halaman tempat kini mengikut cuaca, seperti Apple Weather: kelabu ketika mendung, kelabu lebih gelap ketika hujan, paling gelap ketika ribut petir, dan kelabu gelap pada malam mendung, bukan lagi sentiasa biru.', 'Langit mendung, hujan, ribut dan berkabus kini dilitupi awan yang berarak. Pada waktu malam awan dahulu gelap di atas biru gelap dan hampir tidak kelihatan; kini ia kelabu cerah, jadi anda boleh melihatnya siang dan malam.', 'Butang, jalur tarikh dan kad kini turut menjadi kelabu mengikut langit, jadi ia tidak lagi kelihatan seperti blok biru di atas langit kelabu.']},
   {v:'3.46.0', date:'2026-12-13', time:'05:20',
    zh:['地点详情页的背景会动了，像苹果天气那样：晴天有太阳光，晚上有星星，云会飘，下雨有雨滴，雷阵雨会闪电，还有雾和雪。跟着页面上方显示的天气（模式的现在天气）换。手机开了「减少动态效果」就不会动；离开页面或 App 在背景时会停，省电。'],
    en:['The place page background now moves, like Apple Weather: sunlight on clear days, stars at night, drifting clouds, falling rain, lightning in thunderstorms, and fog and snow. It follows the weather shown at the top of the page (the model\u2019s current weather). It stays still when the phone has Reduce Motion on, and stops when you leave the page or the app is in the background, to save battery.'],
@@ -2975,7 +2979,7 @@ function paintHead(){
   $('#d-share').setAttribute('aria-label', t('shBtn'));
   $('#d-badge').innerHTML = `<span class="dot" style="background:${m.color}"></span>${m.short}`;
   const page = $('#detail');
-  page.classList.remove('rain','cloud','night','clear');
+  page.classList.remove(...SKY_TONES);
   if(sum && sum.current){
     const c = sum.current, day = pick(c,'is_day',m.id,true);
     const P = extProbs(), at = typeof c.time === 'string' ? c.time.slice(0, 13) + ':00' : '';
@@ -2989,10 +2993,7 @@ function paintHead(){
       ? `${Math.round(tc)}<span style="font-size:30px;letter-spacing:-1px">${uT()}</span>` : '—';
     $('#d-cond').textContent = w[S.lang];
     skySet(code, day);
-    if(day === 0) page.classList.add('night');
-    else if(w.s === 'rain') page.classList.add('rain');
-    else if(w.s === 'cloud') page.classList.add('cloud');
-    else page.classList.add('clear');   /* sunny had no class at all before */
+    page.classList.add(skyTone(code, day));
   } else {
     skySet(null, 1);
     $('#d-icon').innerHTML = icon('cloud', 110);
@@ -3021,15 +3022,31 @@ function skyKind(code){
   if(code === 2) return {k:'cloud', amt:0.5};
   return {k:'clear', amt:code === 1 ? 0.25 : 0};
 }
+/* the page's own sky colour (CSS .page.<tone>), from the same code: a covered
+   sky is grey, rain darker grey, thunder darkest, and night darker again */
+const SKY_TONES = ['clear', 'cloud', 'over', 'rain', 'storm', 'night', 'night-over', 'night-rain'];
+function skyTone(code, day){
+  const {k, amt} = skyKind(code), night = day === 0;
+  if(k === 'storm') return night ? 'night-rain' : 'storm';
+  if(k === 'rain' || k === 'snow') return night ? 'night-rain' : 'rain';
+  if(k === 'fog' || (k === 'cloud' && amt >= 1)) return night ? 'night-over' : 'over';
+  if(night) return 'night';
+  return k === 'cloud' ? 'cloud' : 'clear';
+}
 /* a soft cloud drawn once and stamped, cheaper than gradients every frame */
-function skySprite(rgb){
+function skySprite(rgb, streak){
   const c = document.createElement('canvas');
   c.width = 320; c.height = 140;
   const x = c.getContext('2d');
-  /* every puff stays inside the sprite, or its edge shows as a straight cut */
-  [[80, 82, 52], [155, 70, 64], [235, 82, 52], [120, 88, 48], [195, 90, 48]].forEach(([cx, cy, r]) => {
+  /* every puff stays inside the sprite, or its edge shows as a straight cut;
+     a streak is the same puffs squashed flat, the long wisps of a covered sky */
+  const puffs = streak
+    ? [[60, 74, 50], [110, 66, 56], [165, 72, 60], [220, 64, 54], [265, 74, 48], [140, 80, 44], [195, 82, 46]]
+    : [[80, 82, 52], [155, 70, 64], [235, 82, 52], [120, 88, 48], [195, 90, 48]];
+  if(streak){ x.translate(0, 70); x.scale(1, 0.45); x.translate(0, -70); }
+  puffs.forEach(([cx, cy, r]) => {
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, `rgba(${rgb},.55)`); g.addColorStop(0.6, `rgba(${rgb},.3)`); g.addColorStop(1, `rgba(${rgb},0)`);
+    g.addColorStop(0, `rgba(${rgb},.6)`); g.addColorStop(0.55, `rgba(${rgb},.32)`); g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
   });
   return c;
@@ -3040,7 +3057,8 @@ function skySet(code, day){
     if(!SKY.cv || !SKY.cv.getContext) return;
     SKY.cx = SKY.cv.getContext('2d');
     if(!SKY.cx) return;
-    SKY.sprites = {light:skySprite('255,255,255'), dark:skySprite('70,82,104')};
+    SKY.sprites = {light:skySprite('255,255,255'), grey:skySprite('196,204,216'), dark:skySprite('52,60,72'),
+                   streak:skySprite('214,221,232', true), dstreak:skySprite('44,50,60', true)};
   }
   const s = typeof code === 'number' ? skyKind(code) : {k:'', amt:0};
   const night = day === 0;
@@ -3068,9 +3086,24 @@ function skyBuild(){
   SKY.w = w; SKY.h = h;
   const r = Math.random, area = w * h / (390 * 844);
   const wet = SKY.k === 'rain' || SKY.k === 'storm';
-  const nc = SKY.k === 'clear' ? Math.round(SKY.amt * 8) : SKY.k === 'fog' ? 0 : Math.round(3 + 5 * Math.min(1, SKY.amt));
-  SKY.clouds = Array.from({length:nc}, () => ({x:r() * (w + 320) - 320, y:r() * h * (wet ? 0.35 : 0.45) - 40,
-    s:0.7 + r() * 0.9, v:4 + r() * 8, a:0.35 + r() * 0.4}));
+  /* a covered sky (overcast, rain, thunder, fog) gets a whole deck of big,
+     flat clouds across the top half, so the cover reads at a glance; a partly
+     cloudy one keeps a few separate puffs with sky between them */
+  const deck = wet || SKY.k === 'fog' || (SKY.k === 'cloud' && SKY.amt >= 1);
+  const span = Math.max(1, w / 390);
+  SKY.deck = deck;
+  if(deck){
+    const n = Math.round(14 * span);
+    SKY.clouds = Array.from({length:n}, (_, i) => {
+      const s = 1.3 + r() * 1.4;
+      return {x:r() * (w + 320 * s) - 320 * s, y:(i / n) * h * 0.55 - 60 + r() * 40, s, v:3 + r() * 6,
+              a:0.45 + r() * 0.45, spr:r() < 0.6 ? 'streak' : (r() < 0.5 ? 'grey' : 'dstreak')};
+    });
+  } else {
+    const nc = SKY.k === 'clear' ? Math.round(SKY.amt * 8) : Math.round(3 + 5 * Math.min(1, SKY.amt));
+    SKY.clouds = Array.from({length:nc}, () => ({x:r() * (w + 320) - 320, y:r() * h * 0.45 - 40,
+      s:0.7 + r() * 0.9, v:4 + r() * 8, a:0.4 + r() * 0.4, spr:SKY.night ? 'grey' : 'light'}));
+  }
   SKY.stars = SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))
     ? Array.from({length:Math.round(70 * area)}, () => ({x:r() * w, y:r() * h * 0.6, r:0.5 + r() * 1.1, p:r() * 6.3, f:0.6 + r() * 1.6})) : [];
   SKY.drops = wet ? Array.from({length:Math.round(110 * SKY.amt * area)}, () => ({x:r() * w, y:r() * h, l:10 + r() * 14, v:620 + r() * 380})) : [];
@@ -3109,14 +3142,16 @@ function skyFrame(now){
     x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, Math.PI * 2); x.fill();
   });
   x.globalAlpha = 1;
-  /* clouds drift right and come back round */
-  const dark = SKY.k === 'rain' || SKY.k === 'storm' || (SKY.k === 'cloud' && SKY.amt >= 1);
-  const spr = dark ? SKY.sprites.dark : SKY.sprites.light;
+  /* clouds drift right and come back round; light cloud on the darker sky
+     colour is what makes the cover visible, day or night (dark cloud on a
+     dark night sky was the reason it could not be seen) */
+  const dim = SKY.night ? 0.55 : 1, wet = SKY.k === 'rain' || SKY.k === 'storm';
   SKY.clouds.forEach(c => {
     c.x += c.v * dt;
     if(c.x > w + 20) c.x = -320 * c.s;
-    x.globalAlpha = c.a * (SKY.night ? 0.6 : 1);
-    x.drawImage(spr, c.x, c.y, 320 * c.s, 140 * c.s);
+    const spr = c.spr === 'dstreak' && !wet && !SKY.night ? 'grey' : c.spr;
+    x.globalAlpha = c.a * (spr === 'dstreak' ? 1 : dim);
+    x.drawImage(SKY.sprites[spr], c.x, c.y, 320 * c.s, 140 * c.s * (SKY.deck ? 0.8 : 1));
   });
   x.globalAlpha = 1;
   if(SKY.k === 'fog'){

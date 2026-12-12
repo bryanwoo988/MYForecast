@@ -1,6 +1,26 @@
 {
- "v": "3.46.0",
+ "v": "3.46.1",
  "releases": [
+  {
+   "v": "3.46.1",
+   "date": "2026-12-13",
+   "time": "05:13",
+   "zh": [
+    "天空背景的颜色现在跟着天气换，像苹果天气：阴天是灰色，下雨更深的灰，雷阵雨最暗，晚上的阴天是深灰色，不再一律是蓝色。",
+    "阴天、下雨、雷阵雨和雾时，整片天空都铺着会飘的云。以前晚上的云是深色画在深蓝色上，几乎看不见；现在用浅灰色的云，白天晚上都看得清楚。",
+    "上面的按钮、日期条和卡片的底色也跟着天空变灰，不会在灰色天空上出现蓝色的方块。"
+   ],
+   "en": [
+    "The sky colour behind the place page now follows the weather, like Apple Weather: grey when it is cloudy, darker grey in rain, darkest in thunderstorms, and dark grey on a cloudy night, instead of always blue.",
+    "Cloudy, rainy, stormy and foggy skies are now covered with drifting cloud. At night the clouds used to be dark on dark blue and could hardly be seen; they are now light grey, so you can see them day and night.",
+    "The buttons, date strip and cards now take on the sky’s grey too, so they no longer show as blue blocks on a grey sky."
+   ],
+   "ms": [
+    "Warna langit di belakang halaman tempat kini mengikut cuaca, seperti Apple Weather: kelabu ketika mendung, kelabu lebih gelap ketika hujan, paling gelap ketika ribut petir, dan kelabu gelap pada malam mendung, bukan lagi sentiasa biru.",
+    "Langit mendung, hujan, ribut dan berkabus kini dilitupi awan yang berarak. Pada waktu malam awan dahulu gelap di atas biru gelap dan hampir tidak kelihatan; kini ia kelabu cerah, jadi anda boleh melihatnya siang dan malam.",
+    "Butang, jalur tarikh dan kad kini turut menjadi kelabu mengikut langit, jadi ia tidak lagi kelihatan seperti blok biru di atas langit kelabu."
+   ]
+  },
   {
    "v": "3.46.0",
    "date": "2026-12-13",
@@ -118,20 +138,6 @@
    "ms": [
     "12 jam akan datang pada peta hujan kini menggunakan model yang dipilih untuk lokasi yang anda lihat: lokasi yang ditetapkan ke ECMWF melukis ECMWF. Tanpa lokasi simpanan dalam paparan, ia menggunakan model lalai dalam Tetapan.",
     "Selepas anda menukar model, peta dilukis semula dengannya apabila anda kembali; jika model itu tiada data bagi kawasan tersebut ia menggunakan Best Match, dan tajuk menyebut yang mana ditunjukkan."
-   ]
-  },
-  {
-   "v": "3.43.2",
-   "date": "2026-12-12",
-   "time": "22:35",
-   "zh": [
-    "按住或拖动图表、卡片时，不会再选到文字或跳出「复制」，按住地点卡片上下移动时也一样；搜索框和输入地名的地方照常可以选字。"
-   ],
-   "en": [
-    "Holding or dragging on a chart or a card, including holding a place card to move it up or down, no longer selects text or brings up Copy; search and place-name boxes still let you select text."
-   ],
-   "ms": [
-    "Menekan atau menyeret pada carta atau kad, termasuk menekan kad lokasi untuk mengalihkannya ke atas atau ke bawah, tidak lagi memilih teks atau memaparkan Salin; kotak carian dan nama lokasi masih boleh memilih teks."
    ]
   }
  ]
