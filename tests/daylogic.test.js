@@ -52,3 +52,31 @@ test('当前小时定位', () => {
 test('当前时刻不在该日返回 -1', () => {
   assert.strictEqual(nowIndex(mk('2026-09-28',24), '2026-09-29T03:00'), -1);
 });
+
+/* Apple-style ten-day temperature bars */
+const {tempRgb, tempBar} = require('../daylogic.js');
+test('温度颜色：冷蓝、暖黄、热橙红，同一温度同一颜色', () => {
+  const cold = tempRgb(0), warm = tempRgb(25), hot = tempRgb(33);
+  assert.ok(cold[2] > cold[0], '0° 偏蓝');
+  assert.ok(warm[0] > 200 && warm[1] > 150 && warm[2] < 100, '25° 黄');
+  assert.ok(hot[0] > 200 && hot[1] < warm[1], '33° 更橙');
+  assert.deepStrictEqual(tempRgb(25), tempRgb(25));
+  assert.strictEqual(tempRgb(null), null);
+});
+test('温度条：放在整周的低到高之间，今天有现在温度的点', () => {
+  const b = tempBar(25, 33, 25, 33, 31);
+  assert.strictEqual(b.left, 0);
+  assert.strictEqual(b.width, 100);
+  assert.strictEqual(b.dot, 75);
+  assert.ok(b.grad.startsWith('linear-gradient(90deg,rgb('));
+  const sun = tempBar(25, 32, 25, 33, null);
+  assert.strictEqual(sun.left, 0);
+  assert.ok(Math.abs(sun.width - 87.5) < 0.01);
+  assert.strictEqual(sun.dot, null, '其他天没有点');
+  const flat = tempBar(30, 30, 25, 33);
+  assert.strictEqual(flat.width, 6, '几乎没温差也有一小段');
+  assert.strictEqual(tempBar(null, 30, 25, 33), null);
+  /* Fahrenheit: colours still by the real temperature */
+  const f = tempBar(77, 91, 77, 91, null, v => (v - 32) * 5 / 9);
+  assert.ok(f.grad.includes(`rgb(${tempRgb(25).join(',')}) 0%`));
+});

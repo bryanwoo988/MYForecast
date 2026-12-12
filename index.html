@@ -90,6 +90,8 @@ input{font-family:inherit}
 /* with the layer bar showing, the button and its menu sit above it */
 .ovl-btn.lift{bottom:162px}
 .ovl-menu.lift{bottom:212px}
+.ovl-btn.lift2{bottom:214px}
+.ovl-menu.lift2{bottom:264px}
 .ovl-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ovl-menu{position:absolute;left:12px;bottom:146px;z-index:504;display:none;flex-direction:column;gap:4px;padding:6px;
   border-radius:16px;background:rgba(18,25,58,.96);box-shadow:0 10px 26px rgba(0,0,0,.4);min-width:190px}
@@ -112,6 +114,21 @@ input{font-family:inherit}
 .ovl-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
 .ovl-legend i{flex:1;height:7px;border-radius:4px}
 .ovl-msg{font-size:13.5px;color:#c9d0ea;text-align:center;padding:6px 0}
+/* rain forecast: title with the 1h / 12h switch, time labels, band names */
+.fc-head{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.fc-head .ovl-what{flex:1;min-width:0;margin:0;text-align:left}
+.fc-seg{display:flex;flex:0 0 auto;padding:3px;border-radius:18px;background:rgba(255,255,255,.12)}
+.fc-seg button{min-width:46px;padding:6px 10px;border-radius:15px;font-size:14px;font-weight:700;color:#c9d0ea}
+.fc-seg button.on{background:#fff;color:#141b3d}
+.fc-ticks{position:relative;height:16px;margin:2px 8px 6px 56px;font-size:11.5px;color:#c9d0ea;font-variant-numeric:tabular-nums}
+.fc-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.fc-ticks span:first-child{color:#fff;font-weight:700}
+.fc-legend{display:block;padding:0 2px}
+.fc-legend i{display:block;height:7px;border-radius:4px}
+.fc-labs{position:relative;height:15px;margin-top:3px}
+.fc-labs span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.fc-labs span:last-child{transform:translateX(-70%)}
+.fc-out{margin:0 0 6px;font-size:12px;color:#ffd27a;text-align:center}
 
 /* ---------------- bottom navigation ---------------- */
 /* --dock-h is the bar's real height: everything that keeps clear of it
@@ -619,8 +636,14 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .sbar .dry{fill:rgba(255,255,255,.22)}
 .sline polyline{fill:none;stroke:#2ec5d3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sline .wband{fill:rgba(46,197,211,.22);stroke:none}
-.day .bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2);position:relative;min-width:34px}
+.day .bar{flex:1;height:5px;border-radius:3px;background:rgba(0,0,0,.18);position:relative;min-width:34px}
 .day .bar i{position:absolute;height:100%;border-radius:3px;background:linear-gradient(90deg,#8ed0ff,#ffd76e)}
+/* the temperature now on today's bar, as Apple draws it */
+.day .bar .bdot{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 2px rgba(20,30,70,.55)}
+.day .dlo,.day .dhi{flex:0 0 36px;width:36px;font-size:15px;font-variant-numeric:tabular-nums}
+.day .dlo{text-align:right;color:#9cc8ff}
+.day .dhi{text-align:right;font-weight:600}
 .day .dt{font-size:15px;font-variant-numeric:tabular-nums;width:74px;text-align:right}
 .day .dt i{font-style:normal;color:rgba(255,255,255,.6);margin-right:8px}
 .pillrow{display:flex;gap:8px;margin-bottom:12px;padding:5px;border-radius:22px;background:rgba(20,30,60,.4)}
@@ -1010,7 +1033,7 @@ svg.chart{width:100%;display:block;touch-action:pan-y}
    seen, so every file always matches the page, and nothing needs a version
    number bumped by hand. Loaded in order, app.js last. */
 (function(){
-  const APP_SCRIPTS = ['daylogic.js', 'maplogic.js', 'listlogic.js', 'notifylogic.js', 'inbox.js', 'overlaylogic.js', 'metlogic.js', 'sharelogic.js', 'summary.js',
+  const APP_SCRIPTS = ['daylogic.js', 'maplogic.js', 'listlogic.js', 'notifylogic.js', 'inbox.js', 'overlaylogic.js', 'forecastlogic.js', 'metlogic.js', 'sharelogic.js', 'summary.js',
                      'layout.js', 'reqlogic.js', 'updatelogic.js', 'app.js'];
   var r = encodeURIComponent(document.lastModified || '');
   APP_SCRIPTS.forEach(function(src){
