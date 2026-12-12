@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.45.2';
+const APP_VERSION = '3.46.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.45.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.46.0', date:'2026-12-13', time:'05:20',
+   zh:['地点详情页的背景会动了，像苹果天气那样：晴天有太阳光，晚上有星星，云会飘，下雨有雨滴，雷阵雨会闪电，还有雾和雪。跟着页面上方显示的天气（模式的现在天气）换。手机开了「减少动态效果」就不会动；离开页面或 App 在背景时会停，省电。'],
+   en:['The place page background now moves, like Apple Weather: sunlight on clear days, stars at night, drifting clouds, falling rain, lightning in thunderstorms, and fog and snow. It follows the weather shown at the top of the page (the model\u2019s current weather). It stays still when the phone has Reduce Motion on, and stops when you leave the page or the app is in the background, to save battery.'],
+   ms:['Latar halaman tempat kini bergerak, seperti Apple Weather: cahaya matahari ketika cerah, bintang pada waktu malam, awan berarak, hujan turun, kilat ketika ribut petir, serta kabus dan salji. Ia mengikut cuaca yang ditunjukkan di atas halaman (cuaca semasa model). Ia tidak bergerak apabila telefon menghidupkan Kurangkan Gerakan, dan berhenti apabila anda meninggalkan halaman atau aplikasi di latar belakang, untuk menjimatkan bateri.']},
   {v:'3.45.2', date:'2026-12-13', time:'05:05',
    zh:['温度图和降雨机率图按住拖动时，也不会再跳出 iPhone 的放大镜。手指在这些图表上往上或往下滑，照样可以滑动页面，左右拖是看每个时间的数值。下一小时降雨的图表也一样可以上下滑页面了。'],
    en:['Holding and dragging on the temperature and rain-chance charts no longer brings up the iPhone magnifier. Swiping up or down on these charts still scrolls the page, and dragging sideways reads each time. The next-hour rain chart now scrolls the page the same way.'],
@@ -2943,12 +2947,14 @@ function openDetail(id){
   const page = $('#detail');
   page.scrollTop = 0;
   page.classList.add('on');
+  skyRun();
   document.body.style.overflow = 'hidden';
   try{ history.pushState({pw:'detail'}, ''); }catch(e){}
   loadDetail();
 }
 function closeDetail(){
   $('#detail').classList.remove('on');
+  skyStop();
   document.body.style.overflow = '';
 }
 /* always leave through here so the history entry pushed on open is consumed */
@@ -2982,16 +2988,193 @@ function paintHead(){
     $('#d-temp').innerHTML = nz(tc)
       ? `${Math.round(tc)}<span style="font-size:30px;letter-spacing:-1px">${uT()}</span>` : '—';
     $('#d-cond').textContent = w[S.lang];
+    skySet(code, day);
     if(day === 0) page.classList.add('night');
     else if(w.s === 'rain') page.classList.add('rain');
     else if(w.s === 'cloud') page.classList.add('cloud');
     else page.classList.add('clear');   /* sunny had no class at all before */
   } else {
+    skySet(null, 1);
     $('#d-icon').innerHTML = icon('cloud', 110);
     $('#d-temp').textContent = '—'; $('#d-cond').textContent = t('loading');
   }
   paintUpdated();
 }
+/* ----- Sky: weather that moves behind the place page -----
+   Apple Weather style (Bryan, 2026-12-12): sun, stars, clouds, rain,
+   thunder, fog or snow behind the place page, from the same weather code the
+   header shows, so the picture never says something the header does not.
+   One canvas, at most 30 frames a second, stopped whenever the page is shut,
+   the app is in the background, or the phone has Reduce Motion on. */
+const SKY = {cv:null, cx:null, k:'', amt:0, night:false, raf:0, last:0, w:0, h:0, dpr:1,
+             drops:[], flakes:[], clouds:[], stars:[], flash:0, nextFlash:0, bolt:null, sprites:null};
+const skyReduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function skyKind(code){
+  if(code >= 95) return {k:'storm', amt:1.3};
+  if([71, 73, 75, 77, 85, 86].includes(code)) return {k:'snow', amt:code === 75 || code === 86 ? 1.4 : 0.8};
+  if([51, 53, 55, 56, 57].includes(code)) return {k:'rain', amt:0.35};
+  if([61, 66, 80].includes(code)) return {k:'rain', amt:0.7};
+  if([63, 81].includes(code)) return {k:'rain', amt:1};
+  if([65, 67, 82].includes(code)) return {k:'rain', amt:1.5};
+  if(code === 45 || code === 48) return {k:'fog', amt:1};
+  if(code === 3) return {k:'cloud', amt:1};
+  if(code === 2) return {k:'cloud', amt:0.5};
+  return {k:'clear', amt:code === 1 ? 0.25 : 0};
+}
+/* a soft cloud drawn once and stamped, cheaper than gradients every frame */
+function skySprite(rgb){
+  const c = document.createElement('canvas');
+  c.width = 320; c.height = 140;
+  const x = c.getContext('2d');
+  /* every puff stays inside the sprite, or its edge shows as a straight cut */
+  [[80, 82, 52], [155, 70, 64], [235, 82, 52], [120, 88, 48], [195, 90, 48]].forEach(([cx, cy, r]) => {
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, `rgba(${rgb},.55)`); g.addColorStop(0.6, `rgba(${rgb},.3)`); g.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+  });
+  return c;
+}
+function skySet(code, day){
+  if(!SKY.cv){
+    SKY.cv = $('#d-sky');
+    if(!SKY.cv || !SKY.cv.getContext) return;
+    SKY.cx = SKY.cv.getContext('2d');
+    if(!SKY.cx) return;
+    SKY.sprites = {light:skySprite('255,255,255'), dark:skySprite('70,82,104')};
+  }
+  const s = typeof code === 'number' ? skyKind(code) : {k:'', amt:0};
+  const night = day === 0;
+  if(s.k !== SKY.k || s.amt !== SKY.amt || night !== SKY.night){
+    SKY.k = s.k; SKY.amt = s.amt; SKY.night = night; SKY.w = 0;   // rebuild on the next frame
+  }
+  skyRun();
+}
+function skyStop(){
+  cancelAnimationFrame(SKY.raf); SKY.raf = 0;
+}
+function skyRun(){
+  skyStop();
+  if(!SKY.cx) return;
+  if(!SKY.k || skyReduce() || document.hidden || !$('#detail').classList.contains('on')){
+    SKY.cx.clearRect(0, 0, SKY.cv.width, SKY.cv.height);
+    return;
+  }
+  SKY.raf = requestAnimationFrame(skyFrame);
+}
+function skyBuild(){
+  const cv = SKY.cv, w = cv.clientWidth, h = cv.clientHeight;
+  SKY.dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * SKY.dpr); cv.height = Math.round(h * SKY.dpr);
+  SKY.w = w; SKY.h = h;
+  const r = Math.random, area = w * h / (390 * 844);
+  const wet = SKY.k === 'rain' || SKY.k === 'storm';
+  const nc = SKY.k === 'clear' ? Math.round(SKY.amt * 8) : SKY.k === 'fog' ? 0 : Math.round(3 + 5 * Math.min(1, SKY.amt));
+  SKY.clouds = Array.from({length:nc}, () => ({x:r() * (w + 320) - 320, y:r() * h * (wet ? 0.35 : 0.45) - 40,
+    s:0.7 + r() * 0.9, v:4 + r() * 8, a:0.35 + r() * 0.4}));
+  SKY.stars = SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))
+    ? Array.from({length:Math.round(70 * area)}, () => ({x:r() * w, y:r() * h * 0.6, r:0.5 + r() * 1.1, p:r() * 6.3, f:0.6 + r() * 1.6})) : [];
+  SKY.drops = wet ? Array.from({length:Math.round(110 * SKY.amt * area)}, () => ({x:r() * w, y:r() * h, l:10 + r() * 14, v:620 + r() * 380})) : [];
+  SKY.flakes = SKY.k === 'snow' ? Array.from({length:Math.round(80 * SKY.amt * area)}, () => ({x:r() * w, y:r() * h, r:1 + r() * 2.2, v:30 + r() * 40, p:r() * 6.3})) : [];
+  SKY.nextFlash = performance.now() + 2500 + r() * 5000;
+}
+function skyFrame(now){
+  SKY.raf = requestAnimationFrame(skyFrame);
+  if(now - SKY.last < 32) return;            // about 30 frames a second
+  const dt = Math.min(0.1, (now - (SKY.last || now)) / 1000);
+  SKY.last = now;
+  const cv = SKY.cv, x = SKY.cx;
+  if(!SKY.w || cv.clientWidth !== SKY.w || cv.clientHeight !== SKY.h) skyBuild();
+  const w = SKY.w, h = SKY.h, t = now / 1000;
+  x.setTransform(SKY.dpr, 0, 0, SKY.dpr, 0, 0);
+  x.clearRect(0, 0, w, h);
+  /* the sun: a slow glow and turning rays, top right */
+  if(!SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))){
+    const sx = w * 0.8, sy = h * 0.1, pulse = 1 + Math.sin(t * 0.8) * 0.04;
+    const g = x.createRadialGradient(sx, sy, 0, sx, sy, w * 0.55 * pulse);
+    g.addColorStop(0, 'rgba(255,244,214,.55)'); g.addColorStop(0.25, 'rgba(255,236,190,.18)'); g.addColorStop(1, 'rgba(255,236,190,0)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.save(); x.translate(sx, sy); x.rotate(t * 0.05);
+    /* rays that fade out with distance, so they read as light, not spokes */
+    const rg = x.createRadialGradient(0, 0, 0, 0, 0, w * 0.8);
+    rg.addColorStop(0, 'rgba(255,248,225,.09)'); rg.addColorStop(1, 'rgba(255,248,225,0)');
+    x.fillStyle = rg;
+    for(let i = 0; i < 10; i++){
+      x.rotate(Math.PI / 5);
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(w * 0.8, -14); x.lineTo(w * 0.8, 14); x.closePath(); x.fill();
+    }
+    x.restore();
+  }
+  SKY.stars.forEach(s => {
+    x.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, Math.PI * 2); x.fill();
+  });
+  x.globalAlpha = 1;
+  /* clouds drift right and come back round */
+  const dark = SKY.k === 'rain' || SKY.k === 'storm' || (SKY.k === 'cloud' && SKY.amt >= 1);
+  const spr = dark ? SKY.sprites.dark : SKY.sprites.light;
+  SKY.clouds.forEach(c => {
+    c.x += c.v * dt;
+    if(c.x > w + 20) c.x = -320 * c.s;
+    x.globalAlpha = c.a * (SKY.night ? 0.6 : 1);
+    x.drawImage(spr, c.x, c.y, 320 * c.s, 140 * c.s);
+  });
+  x.globalAlpha = 1;
+  if(SKY.k === 'fog'){
+    for(let i = 0; i < 4; i++){
+      const y = h * (0.15 + i * 0.2), off = ((t * (8 + i * 3)) % (w * 2)) - w;
+      const g = x.createLinearGradient(0, y - 60, 0, y + 60);
+      g.addColorStop(0, 'rgba(230,236,245,0)'); g.addColorStop(0.5, 'rgba(230,236,245,.16)'); g.addColorStop(1, 'rgba(230,236,245,0)');
+      x.fillStyle = g; x.fillRect(off, y - 60, w * 2, 120);
+    }
+  }
+  if(SKY.drops.length){
+    x.strokeStyle = 'rgba(210,225,245,.45)'; x.lineWidth = 1.1; x.lineCap = 'round';
+    x.beginPath();
+    SKY.drops.forEach(d => {
+      d.y += d.v * dt; d.x -= d.v * dt * 0.08;
+      if(d.y > h){ d.y = -d.l; d.x = Math.random() * (w + 40); }
+      x.moveTo(d.x, d.y); x.lineTo(d.x + d.l * 0.08, d.y - d.l);
+    });
+    x.stroke();
+  }
+  if(SKY.flakes.length){
+    x.fillStyle = 'rgba(255,255,255,.8)';
+    SKY.flakes.forEach(f => {
+      f.y += f.v * dt; f.x += Math.sin(t + f.p) * 12 * dt;
+      if(f.y > h){ f.y = -4; f.x = Math.random() * w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI * 2); x.fill();
+    });
+  }
+  /* thunder: a flash, sometimes a second flicker, now and then a bolt */
+  if(SKY.k === 'storm'){
+    if(now > SKY.nextFlash){
+      SKY.flash = 1;
+      SKY.bolt = Math.random() < 0.6 ? skyBolt(w, h) : null;
+      SKY.nextFlash = now + (Math.random() < 0.3 ? 180 : 3000 + Math.random() * 6000);
+    }
+    if(SKY.flash > 0){
+      x.fillStyle = `rgba(235,240,255,${(0.32 * SKY.flash).toFixed(3)})`;
+      x.fillRect(0, 0, w, h);
+      if(SKY.bolt && SKY.flash > 0.4){
+        x.strokeStyle = `rgba(255,255,255,${SKY.flash.toFixed(3)})`; x.lineWidth = 2;
+        x.beginPath(); SKY.bolt.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke();
+      }
+      SKY.flash = Math.max(0, SKY.flash - dt * 3.5);
+    }
+  }
+}
+function skyBolt(w, h){
+  let px = w * (0.2 + Math.random() * 0.6), py = 0;
+  const pts = [[px, py]];
+  while(py < h * 0.45){ py += 18 + Math.random() * 26; px += (Math.random() - 0.5) * 40; pts.push([px, py]); }
+  return pts;
+}
+document.addEventListener('visibilitychange', skyRun);
+if(window.matchMedia){
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  if(mq.addEventListener) mq.addEventListener('change', skyRun);
+}
+
 function paintUpdated(){
   const sum = D.main || cache[D.loc && D.loc.id], el = $('#d-upd');
   if(el) el.textContent = sum && sum._at ? updLabel(sum._at) : '';

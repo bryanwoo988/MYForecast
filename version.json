@@ -1,6 +1,20 @@
 {
- "v": "3.45.2",
+ "v": "3.46.0",
  "releases": [
+  {
+   "v": "3.46.0",
+   "date": "2026-12-13",
+   "time": "05:20",
+   "zh": [
+    "地点详情页的背景会动了，像苹果天气那样：晴天有太阳光，晚上有星星，云会飘，下雨有雨滴，雷阵雨会闪电，还有雾和雪。跟着页面上方显示的天气（模式的现在天气）换。手机开了「减少动态效果」就不会动；离开页面或 App 在背景时会停，省电。"
+   ],
+   "en": [
+    "The place page background now moves, like Apple Weather: sunlight on clear days, stars at night, drifting clouds, falling rain, lightning in thunderstorms, and fog and snow. It follows the weather shown at the top of the page (the model’s current weather). It stays still when the phone has Reduce Motion on, and stops when you leave the page or the app is in the background, to save battery."
+   ],
+   "ms": [
+    "Latar halaman tempat kini bergerak, seperti Apple Weather: cahaya matahari ketika cerah, bintang pada waktu malam, awan berarak, hujan turun, kilat ketika ribut petir, serta kabus dan salji. Ia mengikut cuaca yang ditunjukkan di atas halaman (cuaca semasa model). Ia tidak bergerak apabila telefon menghidupkan Kurangkan Gerakan, dan berhenti apabila anda meninggalkan halaman atau aplikasi di latar belakang, untuk menjimatkan bateri."
+   ]
+  },
   {
    "v": "3.45.2",
    "date": "2026-12-13",
@@ -118,20 +132,6 @@
    ],
    "ms": [
     "Menekan atau menyeret pada carta atau kad, termasuk menekan kad lokasi untuk mengalihkannya ke atas atau ke bawah, tidak lagi memilih teks atau memaparkan Salin; kotak carian dan nama lokasi masih boleh memilih teks."
-   ]
-  },
-  {
-   "v": "3.43.1",
-   "date": "2026-12-12",
-   "time": "22:30",
-   "zh": [
-    "拿掉了地点下面「接下来几小时」那一格，只留「＋ 新增地点」。"
-   ],
-   "en": [
-    "Removed the “Next few hours” box under the places; only “＋ Add a place” stays."
-   ],
-   "ms": [
-    "Kotak “Beberapa jam lagi” di bawah lokasi dibuang; hanya “＋ Tambah lokasi” kekal."
    ]
   }
  ]
