@@ -57,7 +57,7 @@ npx wrangler login
 - 只同步地点；语言、单位、提醒设定留在各自的手机上。
 - 合并规则在 `placesync.js`（有测试）：两边都有的保留这支手机的版本；一边删掉的两边都删；两支手机在同一个位置各加了一个，只留一个。
 
-Firestore 规则要有这一段，否则登录成功但同步会显示「云端还没开通」：
+Firestore 规则要有这一段，否则登录成功但同步会显示「云端还没开通」（整份规则在 `firestore.rules`，换成 CompareCast 自己的 Firebase 项目时直接贴进 Firestore → Rules）：
 
 ```
 match /comparecast/{uid} {
