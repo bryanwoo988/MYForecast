@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.44.1';
+const APP_VERSION = '3.44.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.44.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.44.2', date:'2026-12-12', time:'22:50',
+   zh:['天气字眼按正式来源：英文 Overcast 改成 Apple 天气资料用的 Cloudy，Thunderstorm 改成 Thunderstorms；中文「雷雨」改成中国天气网用的「雷阵雨」。', '雷达图的时间前面加上「约」：气象局的雷达图没有写每一张的时间，App 是按图的更新时间算的。'],
+   en:['Weather words follow official sources: Overcast is now Cloudy and Thunderstorm is Thunderstorms, the names Apple’s weather data uses.', 'Radar times now say “about”: MetMalaysia’s radar image does not give each frame’s time, so the app works it out from when the image was updated.'],
+   ms:['Perkataan cuaca mengikut sumber rasmi: dalam bahasa Inggeris Overcast kini Cloudy dan Thunderstorm kini Thunderstorms, nama yang digunakan data cuaca Apple.', 'Masa radar kini berbunyi “kira-kira”: imej radar MetMalaysia tidak memberi masa setiap imej, jadi aplikasi mengiranya daripada masa imej dikemas kini.']},
   {v:'3.44.1', date:'2026-12-12', time:'22:45',
    zh:['资料来源写清楚了：雨图「过去」那几张标「雷达实测 · MetMalaysia」，「未来 1 小时」标「雷达推算（App 算的）」，因为往前推算是本 App 自己做的，不是气象局的预报；「未来 12 小时」写出用的模式和 Open-Meteo。', '「下一小时降雨」的说明也改了：写明推算是 App 做的，图上的毫米数是按雷达颜色估的。设置里的「资料来源」写明卡片「现在」的温度、风、湿度是模式算出的值，不是气象站实测。'],
    en:['Sources are now stated plainly: the rain map’s past frames say “radar, observed · MetMalaysia”, the next hour says “radar carried forward by the app”, because this app does the carrying forward and it is not MetMalaysia’s forecast, and the next 12 hours name the model and Open-Meteo.', 'The next-hour rain note now says the app does the carrying forward and that the mm on the chart are estimated from the radar colours. Data sources in Settings say that Now on the cards (temperature, wind, humidity) is the model’s value, not a weather-station reading.'],
@@ -643,7 +647,7 @@ zh:{
   unavail:'这个地点没有该模式数据', avail:'可用',
   now:'当前实况', humid:'湿度', wind:'风速', gust:'阵风', press:'气压',
   myTime:'马来西亚时间', hiLo:'最高/最低', modelWord:'模式', chanceBM:'机率 Best Match', lyNextHour:'下一小时降雨', lyAir:'空气质量',
-  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRadarDry:'雷达这一小时没看到雨云', nhDryWin:(a, b) => a + ' 到 ' + b + ' 不会下雨', nhRadarDryWin:(a, b) => '雷达看 ' + a + ' 到 ' + b + ' 没有雨云', nhAllWin:(lv, a, b) => a + ' 到 ' + b + ' 都是' + lv, nhStill:b => '到 ' + b + ' 还在下', nhUpd:h => '雷达更新于 ' + h, nhNoRain:'没有雨', nhTouch:'按住图表左右拖，可以看每个时间的雨量。', nhButModel:p => '不过预报说这个钟头有 ' + p + '% 机率下雨。雷达只看得到已经形成的雨云，雷雨可能突然冒出来，出门最好带伞。', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
+  nhTitle:'下一小时降雨', nhDry:'未来一小时不会下雨', nhRadarDry:'雷达这一小时没看到雨云', nhDryWin:(a, b) => a + ' 到 ' + b + ' 不会下雨', nhRadarDryWin:(a, b) => '雷达看 ' + a + ' 到 ' + b + ' 没有雨云', nhAllWin:(lv, a, b) => a + ' 到 ' + b + ' 都是' + lv, nhStill:b => '到 ' + b + ' 还在下', nhUpd:h => '雷达最新一张约 ' + h, nhNoRain:'没有雨', nhTouch:'按住图表左右拖，可以看每个时间的雨量。', nhButModel:p => '不过预报说这个钟头有 ' + p + '% 机率下雨。雷达只看得到已经形成的雨云，雷雨可能突然冒出来，出门最好带伞。', nhRain:'未来一小时都会下雨', nhStarts:h => '约 ' + h + ' 开始下雨', nhStops:h => '雨约 ' + h + ' 停',
   nhLv:['', '小雨', '中雨', '大雨', '暴雨'], nhStartAt:(h, lv) => h + ' 开始' + lv, nhTurnAt:(h, lv) => h + ' 转' + lv,
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达实测（' + h + '）。往后一小时是本 App 按最近 20 分钟雨的移动往前推算的，不是气象局的预报，算不出雨变大或变小；图上的毫米数是按雷达颜色估的。首页卡片「几点起有雨」用的是模式预报，所以两者可能不同',
@@ -683,7 +687,7 @@ zh:{
   ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari；12 小时预报 Open-Meteo（跟卡片一样，用你设定的默认模式）。1 小时预报是把雷达上的雨按它现在的方向和速度往前推，算不出雨变大或变小。',
   ovSub:{fc:'未来 1 小时和 12 小时', radar:'正在下的雨 · 过去 1 小时', ir:'云，日夜都看得到 · 过去 3 小时', vis:'云，只有白天 · 过去 3 小时'},
   ovFcWhat:{'1h':'未来 1 小时 · MetMalaysia 雷达，由 App 按雨的移动往前推算', '12h':m => '未来 12 小时 · ' + m + ' 模式（Open-Meteo）'},
-  ovObserved:'雷达实测 · MetMalaysia', ovPredicted:'雷达推算（App 算的）', ovNow:'现在', ovIn:m => `+${m} 分`,
+  ovAbout:'约 ', ovObserved:'雷达实测 · MetMalaysia', ovPredicted:'雷达推算（App 算的）', ovNow:'现在', ovIn:m => `+${m} 分`,
   ovLv:['小雨', '中雨', '大雨', '暴雨'], ovFcOut:'这里在雷达范围外：雷达只看得到马来西亚、新加坡和汶莱一带。',
   ovWhat:{radar:'雷达实测（MetMalaysia）：正在下的雨', ir:'卫星红外：云（越白越高越冷）', vis:'卫星可见光：云（只有白天）'}, ovNewest:'最新',
   ovLoading:'正在载入图层…', ovFail:'读不到这个图层，稍后再试。', ovAgo:m => m < 1 ? '刚刚' : `${m} 分钟前`,
@@ -797,7 +801,7 @@ en:{
   unavail:'No data for this location', avail:'Available',
   now:'Right now', humid:'Humidity', wind:'Wind', gust:'Gusts', press:'Pressure',
   myTime:'Malaysia time', hiLo:'High/Low', modelWord:'Model', chanceBM:'chance Best Match', lyNextHour:'Next-hour rain', lyAir:'Air quality',
-  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRadarDry:'Radar sees no rain clouds for the next hour', nhDryWin:(a, b) => 'No rain from ' + a + ' to ' + b, nhRadarDryWin:(a, b) => 'Radar sees no rain clouds from ' + a + ' to ' + b, nhAllWin:(lv, a, b) => lv + ' from ' + a + ' to ' + b, nhStill:b => 'still raining at ' + b, nhUpd:h => 'Radar updated ' + h, nhNoRain:'No rain', nhTouch:'Touch and drag along the chart to read the rain at each time. ', nhButModel:p => 'But the forecast gives this hour a ' + p + '% chance of rain. Radar only sees rain clouds that have already formed, and a storm can build quickly, so an umbrella is a good idea.', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
+  nhTitle:'Next-hour rain', nhDry:'No rain in the next hour', nhRadarDry:'Radar sees no rain clouds for the next hour', nhDryWin:(a, b) => 'No rain from ' + a + ' to ' + b, nhRadarDryWin:(a, b) => 'Radar sees no rain clouds from ' + a + ' to ' + b, nhAllWin:(lv, a, b) => lv + ' from ' + a + ' to ' + b, nhStill:b => 'still raining at ' + b, nhUpd:h => 'Newest radar frame about ' + h, nhNoRain:'No rain', nhTouch:'Touch and drag along the chart to read the rain at each time. ', nhButModel:p => 'But the forecast gives this hour a ' + p + '% chance of rain. Radar only sees rain clouds that have already formed, and a storm can build quickly, so an umbrella is a good idea.', nhRain:'Rain for the whole next hour', nhStarts:h => 'Rain starting around ' + h, nhStops:h => 'Rain stopping around ' + h,
   nhLv:['', 'light rain', 'moderate rain', 'heavy rain', 'extreme rain'], nhStartAt:(h, lv) => lv + ' from ' + h, nhTurnAt:(h, lv) => lv + ' from ' + h,
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar, observed (' + h + '). The hour ahead is carried forward by this app along the rain\u2019s motion over the last 20 minutes; it is not MetMalaysia\u2019s forecast and cannot show rain growing or dying out. The mm on the chart are estimated from the radar colours. The home card\u2019s \u201cRain from\u201d comes from the model forecast, so the two can differ',
@@ -837,7 +841,7 @@ en:{
   ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari; the 12-hour forecast from Open-Meteo (the same default model as your cards). The 1-hour forecast moves the rain on the radar along its current track and speed, so it cannot show rain growing or dying out.',
   ovSub:{fc:'next hour and next 12 hours', radar:'rain falling now · last hour', ir:'cloud, day and night · last 3 hours', vis:'cloud, daylight only · last 3 hours'},
   ovFcWhat:{'1h':'Next hour · MetMalaysia radar, carried forward by the app along the rain\u2019s motion', '12h':m => 'Next 12 hours · ' + m + ' model (Open-Meteo)'},
-  ovObserved:'radar, observed · MetMalaysia', ovPredicted:'radar carried forward by the app', ovNow:'Now', ovIn:m => `+${m} min`,
+  ovAbout:'about ', ovObserved:'radar, observed · MetMalaysia', ovPredicted:'radar carried forward by the app', ovNow:'Now', ovIn:m => `+${m} min`,
   ovLv:['Light', 'Moderate', 'Heavy', 'Extreme'], ovFcOut:'This area is outside the radar: it covers only Malaysia, Singapore and Brunei.',
   ovWhat:{radar:'Radar, observed (MetMalaysia): rain falling now', ir:'Satellite infrared: cloud (whiter = higher, colder)', vis:'Satellite visible: cloud (daylight only)'}, ovNewest:'latest',
   ovLoading:'Loading the layer\u2026', ovFail:'Could not load this layer. Try again shortly.', ovAgo:m => m < 1 ? 'just now' : `${m} min ago`,
@@ -951,7 +955,7 @@ ms:{
   unavail:'Tiada data untuk lokasi ini', avail:'Ada',
   now:'Sekarang', humid:'Kelembapan', wind:'Angin', gust:'Tiupan', press:'Tekanan',
   myTime:'waktu Malaysia', hiLo:'Tinggi/Rendah', modelWord:'Model', chanceBM:'peluang Best Match', lyNextHour:'Hujan sejam akan datang', lyAir:'Kualiti udara',
-  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRadarDry:'Radar tidak nampak awan hujan untuk sejam akan datang', nhDryWin:(a, b) => 'Tiada hujan dari ' + a + ' hingga ' + b, nhRadarDryWin:(a, b) => 'Radar tidak nampak awan hujan dari ' + a + ' hingga ' + b, nhAllWin:(lv, a, b) => lv + ' dari ' + a + ' hingga ' + b, nhStill:b => 'masih hujan pada ' + b, nhUpd:h => 'Radar dikemas kini ' + h, nhNoRain:'Tiada hujan', nhTouch:'Sentuh dan seret sepanjang carta untuk melihat hujan pada setiap masa. ', nhButModel:p => 'Tetapi ramalan memberi jam ini ' + p + '% peluang hujan. Radar hanya nampak awan hujan yang sudah terbentuk, dan ribut boleh terbentuk dengan cepat, jadi baik bawa payung.', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
+  nhTitle:'Hujan sejam akan datang', nhDry:'Tiada hujan dalam sejam akan datang', nhRadarDry:'Radar tidak nampak awan hujan untuk sejam akan datang', nhDryWin:(a, b) => 'Tiada hujan dari ' + a + ' hingga ' + b, nhRadarDryWin:(a, b) => 'Radar tidak nampak awan hujan dari ' + a + ' hingga ' + b, nhAllWin:(lv, a, b) => lv + ' dari ' + a + ' hingga ' + b, nhStill:b => 'masih hujan pada ' + b, nhUpd:h => 'Imej radar terbaru kira-kira ' + h, nhNoRain:'Tiada hujan', nhTouch:'Sentuh dan seret sepanjang carta untuk melihat hujan pada setiap masa. ', nhButModel:p => 'Tetapi ramalan memberi jam ini ' + p + '% peluang hujan. Radar hanya nampak awan hujan yang sudah terbentuk, dan ribut boleh terbentuk dengan cepat, jadi baik bawa payung.', nhRain:'Hujan sepanjang sejam akan datang', nhStarts:h => 'Hujan bermula kira-kira ' + h, nhStops:h => 'Hujan berhenti kira-kira ' + h,
   nhLv:['', 'hujan ringan', 'hujan sederhana', 'hujan lebat', 'hujan sangat lebat'], nhStartAt:(h, lv) => lv + ' dari ' + h, nhTurnAt:(h, lv) => 'menjadi ' + lv + ' pada ' + h,
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia, cerapan (' + h + '). Sejam ke hadapan diunjurkan oleh aplikasi ini mengikut pergerakan hujan dalam 20 minit terakhir; ia bukan ramalan MetMalaysia dan tidak dapat menunjukkan hujan membesar atau reda. Nilai mm pada carta dianggarkan daripada warna radar. \u201cHujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
@@ -991,7 +995,7 @@ ms:{
   ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA; ramalan 12 jam dari Open-Meteo (model lalai yang sama seperti kad anda). Ramalan 1 jam menggerakkan hujan pada radar mengikut arah dan laju semasa, jadi ia tidak dapat menunjukkan hujan membesar atau reda.',
   ovSub:{fc:'sejam dan 12 jam akan datang', radar:'hujan yang sedang turun · sejam lepas', ir:'awan, siang dan malam · 3 jam lepas', vis:'awan, siang sahaja · 3 jam lepas'},
   ovFcWhat:{'1h':'Sejam akan datang · radar MetMalaysia, diunjurkan oleh aplikasi mengikut pergerakan hujan', '12h':m => '12 jam akan datang · model ' + m + ' (Open-Meteo)'},
-  ovObserved:'radar, cerapan · MetMalaysia', ovPredicted:'radar diunjurkan oleh aplikasi', ovNow:'Kini', ovIn:m => `+${m} min`,
+  ovAbout:'kira-kira ', ovObserved:'radar, cerapan · MetMalaysia', ovPredicted:'radar diunjurkan oleh aplikasi', ovNow:'Kini', ovIn:m => `+${m} min`,
   ovLv:['Ringan', 'Sederhana', 'Lebat', 'Sangat lebat'], ovFcOut:'Kawasan ini di luar radar: radar hanya meliputi Malaysia, Singapura dan Brunei.',
   ovWhat:{radar:'Radar, cerapan (MetMalaysia): hujan yang sedang turun', ir:'Satelit inframerah: awan (lebih putih = lebih tinggi, lebih sejuk)', vis:'Satelit cahaya nampak: awan (siang sahaja)'}, ovNewest:'terkini',
   ovLoading:'Memuatkan lapisan\u2026', ovFail:'Lapisan ini tidak dapat dimuatkan. Cuba sebentar lagi.', ovAgo:m => m < 1 ? 'baru sahaja' : `${m} minit lalu`,
@@ -1013,7 +1017,7 @@ const WMO = {
   0:{zh:'晴',en:'Clear',ms:'Cerah',i:'sun',s:'clear'},
   1:{zh:'大致晴朗',en:'Mostly clear',ms:'Cerah berawan',i:'sun',s:'clear'},
   2:{zh:'局部多云',en:'Partly cloudy',ms:'Sebahagian berawan',i:'part',s:'cloud'},
-  3:{zh:'阴',en:'Overcast',ms:'Mendung',i:'cloud',s:'cloud'},
+  3:{zh:'阴',en:'Cloudy',ms:'Mendung',i:'cloud',s:'cloud'},
   45:{zh:'雾',en:'Fog',ms:'Kabus',i:'fog',s:'cloud'},
   48:{zh:'冻雾',en:'Rime fog',ms:'Kabus beku',i:'fog',s:'cloud'},
   51:{zh:'小毛毛雨',en:'Light drizzle',ms:'Gerimis ringan',i:'driz',s:'rain'},
@@ -1035,9 +1039,9 @@ const WMO = {
   82:{zh:'强阵雨',en:'Violent showers',ms:'Hujan lebat',i:'rain',s:'rain'},
   85:{zh:'阵雪',en:'Snow showers',ms:'Salji renyai',i:'snow',s:'rain'},
   86:{zh:'强阵雪',en:'Snow showers',ms:'Salji renyai',i:'snow',s:'rain'},
-  95:{zh:'雷雨',en:'Thunderstorm',ms:'Ribut petir',i:'storm',s:'rain'},
-  96:{zh:'雷雨伴冰雹',en:'Thunderstorm, hail',ms:'Ribut petir, hujan batu',i:'storm',s:'rain'},
-  99:{zh:'强雷雨伴冰雹',en:'Severe thunderstorm',ms:'Ribut petir kuat',i:'storm',s:'rain'}
+  95:{zh:'雷阵雨',en:'Thunderstorms',ms:'Ribut petir',i:'storm',s:'rain'},
+  96:{zh:'雷阵雨伴有冰雹',en:'Thunderstorm, hail',ms:'Ribut petir, hujan batu',i:'storm',s:'rain'},
+  99:{zh:'雷阵雨伴有大冰雹',en:'Severe thunderstorm',ms:'Ribut petir kuat',i:'storm',s:'rain'}
 };
 const wmo = c => WMO[c] || {zh:'—',en:'—',ms:'—',i:'cloud',s:'cloud'};
 
@@ -2402,7 +2406,7 @@ function paintFcWhen(f, el2){
   const now = OVL.i === fcNowIndex() ? ` <span class="ovl-new">${esc(t('ovNow'))}</span>` : '';
   const tz = myTimeTag();
   if(OVL.fcMode === '12h') el2.innerHTML = `<b>${hhmm(f.ms)}–${hhmm(f.end)}</b>${tz}${now}`;
-  else if(!f.k) el2.innerHTML = `${esc(t('ovObserved'))} · <b>${hhmm(f.ms)}</b>${tz} · ${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))}${now}`;
+  else if(!f.k) el2.innerHTML = `${esc(t('ovObserved'))} · ${esc(t('ovAbout'))}<b>${hhmm(f.ms)}</b>${tz} · ${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))}${now}`;
   else el2.innerHTML = `${esc(t('ovPredicted'))} · <b>${hhmm(f.ms)}</b>${tz}${now}`;
   const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
 }
@@ -2411,7 +2415,11 @@ function paintOvlWhen(){
   if(!f || !el2) return;
   if(OVL.kind === 'fc'){ paintFcWhen(f, el2); return; }
   const newest = OVL.i === OVL.frames.length - 1;
-  el2.innerHTML = `${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))} · <b>${hhmm(f.ms)}</b>${myTimeTag()}`
+  /* MetMalaysia's GIF carries no frame times: they are worked out from the
+     file's update time (radarFrameTimes), so the radar's are marked as about.
+     The satellite's come from JMA's own list and are exact. */
+  const about = OVL.kind === 'radar' ? esc(t('ovAbout')) : '';
+  el2.innerHTML = `${esc(t('ovAgo')(Math.max(0, Math.round((Date.now() - f.ms) / 60000))))} · ${about}<b>${hhmm(f.ms)}</b>${myTimeTag()}`
     + (newest ? ` <span class="ovl-new">${esc(t('ovNewest'))}</span>` : '');
   const rg = $('#ovl-range'); if(rg) rg.value = String(OVL.i);
 }
