@@ -1,6 +1,23 @@
 {
- "v": "3.40.0",
+ "v": "3.40.1",
  "releases": [
+  {
+   "v": "3.40.1",
+   "date": "2026-12-12",
+   "time": "22:05",
+   "zh": [
+    "「下一小时降雨」没有雨时不再画一张空的图，只写一句话。",
+    "雷达没看到雨云、但预报说这个钟头机率很高时，卡片会直接写出来，例如「不过预报说这个钟头有 89% 机率下雨」，不会跟下面的每小时预报看起来互相矛盾。"
+   ],
+   "en": [
+    "When no rain is coming in the next hour, the next-hour card now says so in one line instead of drawing an empty chart.",
+    "When radar sees no rain clouds but the forecast gives this hour a high chance, the card says so, such as “But the forecast gives this hour an 89% chance of rain”, so it no longer looks like it disagrees with the hourly forecast below."
+   ],
+   "ms": [
+    "Apabila tiada hujan dalam sejam akan datang, kad itu kini menyebutnya dalam satu ayat dan tidak lagi melukis carta kosong.",
+    "Apabila radar tidak nampak awan hujan tetapi ramalan memberi jam ini peluang yang tinggi, kad itu menyebutnya, seperti “Tetapi ramalan memberi jam ini 89% peluang hujan”, jadi ia tidak lagi nampak bercanggah dengan ramalan setiap jam di bawahnya."
+   ]
+  },
   {
    "v": "3.40.0",
    "date": "2026-12-12",
@@ -139,26 +156,6 @@
    ],
    "ms": [
     "Ikon cuaca setiap jam kini seperti Apple Weather: jam dengan peluang hujan bawah 30% menunjukkan awan, bukan hujan, dan jam hujan menunjukkan peluang hujannya di antara ikon dan suhu. Senarai sepuluh hari juga begitu untuk setiap hari: ikon mengikut jam paling basah dan peluang tertinggi hari itu, dan hari hujan menunjukkan peluangnya di bawah ikon. Peluang itu daripada Open-Meteo Padanan Terbaik, jadi model seperti ECMWF, yang hujannya datang setiap 3 jam dan dibahagikan ke setiap jam, tidak lagi menunjukkan hujan sepanjang hari."
-   ]
-  },
-  {
-   "v": "3.35.0",
-   "date": "2026-12-12",
-   "time": "11:30",
-   "zh": [
-    "降雨提醒先讲雨有多大：毛毛雨、小雨、中雨、大雨或雷雨，并写大约几点最大（雷雨写几点开始），后面才是降雨机率和每小时最多几 mm。分级看时段里最湿的那一小时，用美国气象学会的标准：小雨每小时到 2.5 mm，中雨 2.6 到 7.6 mm，大雨超过 7.6 mm；预报有雷暴就算雷雨。",
-    "提醒条件新增「雨势」，默认中雨或以上就提醒。「降雨机率」照旧；如果不想只有毛毛雨也收到提醒，可以把它关掉。",
-    "每小时的天气图标和文字也用同一套标准：一小时不到 0.1 mm 不再显示「小雨」，不到 0.5 mm 显示毛毛雨。以前预报只要有一点点雨就标成小雨，大热天也每小时都是小雨。"
-   ],
-   "en": [
-    "Rain reminders now say how heavy the rain is first: drizzle, light, moderate or heavy rain, or a thunderstorm, with about when it peaks (or when a storm starts), then the chance of rain and the most rain in one hour. The level comes from the wettest hour in the window, on the American Meteorological Society’s scale: light up to 2.5 mm an hour, moderate 2.6 to 7.6 mm, heavy above 7.6 mm; a forecast thunderstorm counts as a thunderstorm.",
-    "New “Rain level” condition, on by default at moderate rain or heavier. “Rain chance” stays as it was; switch it off if you want no reminder for a mere drizzle.",
-    "Hourly weather icons and labels use the same scale: an hour with under 0.1 mm no longer shows “light rain”, and under 0.5 mm shows drizzle. Before, any trace of forecast rain was labelled light rain, so even a hot dry day showed light rain every hour."
-   ],
-   "ms": [
-    "Peringatan hujan kini menyebut dahulu betapa lebat hujannya: gerimis, hujan ringan, sederhana atau lebat, atau ribut petir, dengan kira-kira bila paling lebat (atau bila ribut bermula), kemudian peluang hujan dan hujan paling banyak dalam sejam. Tahapnya diambil daripada jam paling basah dalam tempoh itu, mengikut skala American Meteorological Society: ringan sehingga 2.5 mm sejam, sederhana 2.6 hingga 7.6 mm, lebat melebihi 7.6 mm; ribut petir dalam ramalan dikira sebagai ribut petir.",
-    "Syarat baharu “Tahap hujan”, aktif secara lalai pada hujan sederhana atau lebih lebat. “Peluang hujan” kekal seperti dahulu; matikannya jika anda tidak mahu peringatan untuk gerimis sahaja.",
-    "Ikon dan label cuaca setiap jam menggunakan skala yang sama: jam dengan kurang 0.1 mm tidak lagi menunjukkan “hujan ringan”, dan kurang 0.5 mm menunjukkan gerimis. Dahulu, sedikit sahaja hujan dalam ramalan sudah dilabel hujan ringan, jadi hari panas dan kering pun menunjukkan hujan ringan setiap jam."
    ]
   }
  ]
