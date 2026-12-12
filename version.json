@@ -1,6 +1,23 @@
 {
- "v": "3.44.1",
+ "v": "3.44.2",
  "releases": [
+  {
+   "v": "3.44.2",
+   "date": "2026-12-12",
+   "time": "22:50",
+   "zh": [
+    "天气字眼按正式来源：英文 Overcast 改成 Apple 天气资料用的 Cloudy，Thunderstorm 改成 Thunderstorms；中文「雷雨」改成中国天气网用的「雷阵雨」。",
+    "雷达图的时间前面加上「约」：气象局的雷达图没有写每一张的时间，App 是按图的更新时间算的。"
+   ],
+   "en": [
+    "Weather words follow official sources: Overcast is now Cloudy and Thunderstorm is Thunderstorms, the names Apple’s weather data uses.",
+    "Radar times now say “about”: MetMalaysia’s radar image does not give each frame’s time, so the app works it out from when the image was updated."
+   ],
+   "ms": [
+    "Perkataan cuaca mengikut sumber rasmi: dalam bahasa Inggeris Overcast kini Cloudy dan Thunderstorm kini Thunderstorms, nama yang digunakan data cuaca Apple.",
+    "Masa radar kini berbunyi “kira-kira”: imej radar MetMalaysia tidak memberi masa setiap imej, jadi aplikasi mengiranya daripada masa imej dikemas kini."
+   ]
+  },
   {
    "v": "3.44.1",
    "date": "2026-12-12",
@@ -115,26 +132,6 @@
     "Pada log masuk pertama, lokasi yang sudah ada di telefon ini ditambah ke akaun anda, tidak hilang; lokasi yang dipadam di satu telefon dipadam di telefon lain juga.",
     "Semasa log masuk, butang Tetapan di kanan bawah menunjukkan gambar Google anda.",
     "Selepas skrin pembuka kini ada halaman alu-aluan untuk memilih bahasa, log masuk dengan Google, atau pilih Bukan sekarang."
-   ]
-  },
-  {
-   "v": "3.40.2",
-   "date": "2026-12-12",
-   "time": "22:20",
-   "zh": [
-    "「下一小时降雨」现在写明是几点到几点，例如「21:55 到 22:55 不会下雨」或「22:10 开始小雨，22:30 停」。",
-    "图从「现在」开始，画到一小时后，不再从过去的时间开始。",
-    "卡片下面写着雷达是几点更新的；App 开着的时候，每 10 分钟自动读一次最新雷达，打开 App 时也会更新。"
-   ],
-   "en": [
-    "Next-hour rain now names the exact times, such as “No rain from 21:55 to 22:55” or “Light rain from 22:10, stopping around 22:30”.",
-    "The chart starts at Now and runs one hour ahead, instead of starting in the past.",
-    "The card shows when the radar was last updated, and while the app is open it reads the newest radar every 10 minutes, and again when you come back to the app."
-   ],
-   "ms": [
-    "Hujan sejam akan datang kini menyebut masa yang tepat, seperti “Tiada hujan dari 21:55 hingga 22:55” atau “Hujan ringan dari 22:10, berhenti kira-kira 22:30”.",
-    "Carta bermula pada Kini dan menjangkau sejam ke hadapan, bukan lagi bermula pada masa lalu.",
-    "Kad itu menunjukkan bila radar dikemas kini, dan semasa aplikasi terbuka ia membaca radar terbaru setiap 10 minit, dan sekali lagi apabila anda kembali ke aplikasi."
    ]
   }
  ]
