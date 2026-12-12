@@ -237,36 +237,6 @@ function cardOutlook(nowTime, nowCode, nowMm, times, codes, mm, prob){
   return {code:now.code, p:pMax, from:first.slice(11, 16)};
 }
 
-/* The places list's "next few hours" line: is it raining now and when does it
-   stop, or when does rain start, over the next `hours` hours (crossing
-   midnight, unlike cardOutlook, which keeps to today). Same wet test as the
-   hourly strip. p is the highest chance in that spell, or null. */
-function glanceRain(nowTime, times, codes, mm, prob, hours){
-  const P = prob && typeof prob === 'object' ? prob : null;
-  const out = {state:'dry', at:null, until:null, p:null};
-  if(typeof nowTime !== 'string' || !Array.isArray(times) || !Array.isArray(codes)) return out;
-  const hour = nowTime.slice(0, 13) + ':00';
-  const i0 = times.findIndex(tm => typeof tm === 'string' && tm >= hour);
-  if(i0 < 0) return out;
-  const end = Math.min(times.length, i0 + (hours || 12));
-  const pAt = tm => P && typeof P[tm] === 'number' && Number.isFinite(P[tm]) ? P[tm] : null;
-  const wet = i => isWetCode(shownCodeP(codes[i], Array.isArray(mm) ? mm[i] : null, pAt(times[i])));
-  const spell = from => {
-    let p = null, k = from;
-    for(; k < end && wet(k); k++){ const q = pAt(times[k]); if(q !== null && (p === null || q > p)) p = q; }
-    return {p, stop:k < end ? k : -1};
-  };
-  if(wet(i0)){
-    const r = spell(i0);
-    return {state:'now', at:null, until:r.stop >= 0 ? String(times[r.stop]).slice(11, 16) : null, p:r.p};
-  }
-  for(let i = i0 + 1; i < end; i++){
-    if(!wet(i)) continue;
-    return {state:'later', at:String(times[i]).slice(11, 16), until:null, p:spell(i).p};
-  }
-  return out;
-}
-
 function aggregate(hourly, idx){
   const pick = name => {
     const arr = hourly && hourly[name];
@@ -370,4 +340,4 @@ function notesSince(releases, seen){
   return releases.filter(r => cmpVersion(r.v, seen) > 0);
 }
 
-if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, CHANCE_MIN, isWetCode, shownCodeP, shownCodesP, cardOutlook, glanceRain, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
+if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, CHANCE_MIN, isWetCode, shownCodeP, shownCodesP, cardOutlook, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
