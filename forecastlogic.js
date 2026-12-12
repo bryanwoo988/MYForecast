@@ -446,7 +446,7 @@ function fcRainLevel(mm){
   for(var i = FC_BANDS.length - 1; i >= 1; i--) if(mm >= FC_BANDS[i][1]) return i + 1;
   return 1;
 }
-/* What the next hour does, for its title: the level now, and up to two
+/* What the next hour does, for its title: the level now, and up to three
    changes after it ({ms, level}, level 0 being the rain stopping). Steps
    more than ten minutes old are not looked at. */
 function fcNextHourEvents(steps, nowMs){
@@ -455,11 +455,39 @@ function fcNextHourEvents(steps, nowMs){
   });
   if(!list.length) return null;
   var cur = fcRainLevel(list[0].mm), now = cur, events = [];
-  for(var i = 1; i < list.length && events.length < 2; i++){
+  for(var i = 1; i < list.length && events.length < 3; i++){
     var lv = fcRainLevel(list[i].mm);
     if(lv !== cur){ events.push({ms:list[i].ms, level:lv}); cur = lv; }
   }
   return {now:now, events:events};
+}
+/* The next hour seen from now: radar steps start at the newest radar image,
+   up to twenty minutes in the past, so the card used to begin before now
+   and could not say which hour it meant. This keeps the steps from now to
+   now + minutes, with a point at each end read between its neighbours. */
+function fcWindowSteps(steps, nowMs, minutes){
+  var end = nowMs + (minutes || 60) * 60000;
+  var list = (Array.isArray(steps) ? steps : []).filter(function(s){ return s && isFinite(s.ms); })
+    .slice().sort(function(a, b){ return a.ms - b.ms; });
+  if(!list.length || !isFinite(nowMs)) return [];
+  var num = function(v){ return typeof v === 'number' && isFinite(v); };
+  var at = function(ms){
+    for(var i = 0; i < list.length; i++){
+      if(list[i].ms === ms) return list[i].mm;
+      if(list[i].ms > ms){
+        if(i === 0) return list[0].mm;
+        var a = list[i - 1], b = list[i];
+        if(!num(a.mm) && !num(b.mm)) return null;
+        var va = num(a.mm) ? a.mm : 0, vb = num(b.mm) ? b.mm : 0;
+        return va + (vb - va) * (ms - a.ms) / (b.ms - a.ms);
+      }
+    }
+    return list[list.length - 1].mm;
+  };
+  var out = [{ms:nowMs, mm:at(nowMs)}];
+  list.forEach(function(s){ if(s.ms > nowMs && s.ms < end) out.push({ms:s.ms, mm:s.mm}); });
+  out.push({ms:end, mm:at(end)});
+  return out;
 }
 /* Height in the next-hour chart, 0 to 1, on a log scale from the wet
    threshold to 30 mm an hour, so the light, moderate and heavy lines sit
@@ -500,4 +528,4 @@ var AQI_COLORS = ['#3ecf6e', '#f2d33c', '#f59a3a', '#ef4d4d', '#a15ad8', '#8b2a3
 if(typeof module !== 'undefined') module.exports = {FC_STOPS, FC_BANDS, FC_MIN_MM, FC_GRID_N, FC_HOURS, fcColor, fcLegendPos,
   fcLegendGradient, fcRadarBandMm, fcBandRgba, fcHalfMask, fcShrink, fcBlockShift, fcMotionField, fcSmooth, fcFieldAt, fcAdvect,
   fcNowcastTimes, fcGridFor, fcGridCovers, fcGridUrl, fcGridFrames, fcGridRgba, fcTicks,
-  fcLatLonPx, fcPointRain, fcNextHourSummary, fcRainLevel, fcNextHourEvents, fcChartPos, fcSmoothPath, aqiLevel, AQI_COLORS};
+  fcLatLonPx, fcPointRain, fcNextHourSummary, fcRainLevel, fcNextHourEvents, fcWindowSteps, fcChartPos, fcSmoothPath, aqiLevel, AQI_COLORS};
