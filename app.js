@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.46.1';
+const APP_VERSION = '3.46.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.46.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.46.2', date:'2026-12-13', time:'05:32',
+   zh:['地点详情页最上面不再有一条深色的横线：页面在最上面时，天空一直连到屏幕顶端，像苹果天气。往下滑之后，按钮后面才会出现深色底，让内容看得清楚。', '日期那一条改成半透明，云和天空会在后面继续，不再被切成上下两段。滑到顶部贴住时，才变回深色底，让下面滑过的卡片不会挡到日期。'],
+   en:['No more dark band across the top of the place page: at the top of the page the sky now runs right up to the top of the screen, like Apple Weather. The dark backing behind the buttons only appears once you scroll, so content stays readable.', 'The date strip is now see-through, so the sky and clouds carry on behind it instead of being cut in two. It turns solid only when it sticks at the top, so cards scrolling under it don’t show through the dates.'],
+   ms:['Tiada lagi jalur gelap di bahagian atas halaman tempat: di atas halaman, langit kini sampai ke bahagian atas skrin, seperti Apple Weather. Latar gelap di belakang butang hanya muncul selepas anda menatal, supaya kandungan mudah dibaca.', 'Jalur tarikh kini lut sinar, jadi langit dan awan bersambung di belakangnya dan tidak lagi terbelah dua. Ia menjadi pekat hanya apabila melekat di atas, supaya kad yang ditatal di bawahnya tidak kelihatan menembusi tarikh.']},
   {v:'3.46.1', date:'2026-12-13', time:'05:13',
    zh:['天空背景的颜色现在跟着天气换，像苹果天气：阴天是灰色，下雨更深的灰，雷阵雨最暗，晚上的阴天是深灰色，不再一律是蓝色。', '阴天、下雨、雷阵雨和雾时，整片天空都铺着会飘的云。以前晚上的云是深色画在深蓝色上，几乎看不见；现在用浅灰色的云，白天晚上都看得清楚。', '上面的按钮、日期条和卡片的底色也跟着天空变灰，不会在灰色天空上出现蓝色的方块。'],
    en:['The sky colour behind the place page now follows the weather, like Apple Weather: grey when it is cloudy, darker grey in rain, darkest in thunderstorms, and dark grey on a cloudy night, instead of always blue.', 'Cloudy, rainy, stormy and foggy skies are now covered with drifting cloud. At night the clouds used to be dark on dark blue and could hardly be seen; they are now light grey, so you can see them day and night.', 'The buttons, date strip and cards now take on the sky’s grey too, so they no longer show as blue blocks on a grey sky.'],
@@ -2943,6 +2947,14 @@ function addLocation(o, opts){
 let D = {loc:null, main:null, cmp:null, cmpIds:null, ext:null, acc:null, off:null, day:0, hvar:'temp', busy:false, seq:0};
 let detailSeq = 0;
 
+/* the bar's backing shows only once the page is scrolled, and the date strip
+   turns solid only while it is stuck under the bar (see .d-bar::before, .d-days) */
+function detailChrome(){
+  const page = $('#detail'), dd = page.querySelector('.d-days'), bar = page.querySelector('.d-bar');
+  page.classList.toggle('scrolled', page.scrollTop > 4);
+  if(dd && bar) dd.classList.toggle('stuck', dd.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom + 1);
+}
+$('#detail').addEventListener('scroll', detailChrome, {passive:true});
 function openDetail(id){
   const loc = S.locations.find(x => x.id === id); if(!loc) return;
   /* a new location always opens on today; D.day survives everything else */
@@ -2952,6 +2964,7 @@ function openDetail(id){
   page.scrollTop = 0;
   page.classList.add('on');
   skyRun();
+  detailChrome();
   document.body.style.overflow = 'hidden';
   try{ history.pushState({pw:'detail'}, ''); }catch(e){}
   loadDetail();
@@ -4489,6 +4502,7 @@ function paintDetail(){
   bindHourStrip();
   bindNextHour();
   mountRainMap();
+  detailChrome();
   bindTenDay();
   bindModelChips();
   buildChart('#ch-temp', {vari:'temp', fill:true, marks:true});
