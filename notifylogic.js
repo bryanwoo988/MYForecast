@@ -202,6 +202,39 @@ function shownCodesP(codes, mm, probs){
   return codes.map((c, i) => shownCodeP(c, Array.isArray(mm) ? mm[i] : null, probs[i]));
 }
 
+/* What a location card shows for today. The current hour, as the detail page
+   shows it, when it is raining now. When it is dry now but rain is likely
+   later today, the card says so: the rain icon of the wettest of those
+   hours, the hour the rain starts, and the highest chance among them. So a
+   card no longer reads "Partly cloudy" over "Rain today 23 mm".
+   `times`, `codes`, `mm` are the model's hourly series in the plot's own
+   time ("2026-12-12T15:00"); `prob` the hourly chance by time, or null.
+   Returns {code, p, from} — `from` is "15:00" for later rain, else null. */
+function cardOutlook(nowTime, nowCode, nowMm, times, codes, mm, prob){
+  const P = prob && typeof prob === 'object' ? prob : null;
+  const hour = typeof nowTime === 'string' ? nowTime.slice(0, 13) + ':00' : '';
+  const pAt = tm => P && typeof P[tm] === 'number' && Number.isFinite(P[tm]) ? P[tm] : null;
+  const now = {code:shownCodeP(nowCode, nowMm, pAt(hour)), p:null, from:null};
+  if(isWetCode(now.code)){ now.p = pAt(hour); return now; }
+  if(!hour || !Array.isArray(times) || !Array.isArray(codes)) return now;
+  const day = hour.slice(0, 10);
+  let first = null, best = null, bestLv = -1, pMax = null;
+  for(let i = 0; i < times.length; i++){
+    const tm = times[i];
+    if(typeof tm !== 'string' || tm <= hour) continue;
+    if(tm.slice(0, 10) !== day) break;
+    const m = Array.isArray(mm) ? mm[i] : null, p = pAt(tm);
+    const c = shownCodeP(codes[i], m, p);
+    if(!isWetCode(c)) continue;
+    if(first === null) first = tm;
+    const lv = c >= 95 ? 9 : (rainLevelOf(m, false) || 0);
+    if(lv > bestLv){ bestLv = lv; best = c; }
+    if(p !== null && (pMax === null || p > pMax)) pMax = p;
+  }
+  if(first === null) return now;
+  return {code:best, p:pMax, from:first.slice(11, 16)};
+}
+
 function aggregate(hourly, idx){
   const pick = name => {
     const arr = hourly && hourly[name];
@@ -305,4 +338,4 @@ function notesSince(releases, seen){
   return releases.filter(r => cmpVersion(r.v, seen) > 0);
 }
 
-if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, CHANCE_MIN, isWetCode, shownCodeP, shownCodesP, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};
+if(typeof module !== 'undefined') module.exports = {RAIN_LEVELS, RAIN_STORM, rainLevelOf, shownCode, shownCodes, CHANCE_MIN, isWetCode, shownCodeP, shownCodesP, cardOutlook, minutesOf, inWindow, windowSlice, breaches, dueWindows, spanDays, addDays, occurrence, windowIndices, aggregate, syncMessage, cmpVersion, notesSince, effectiveBlocks, makeDeviceId, validDeviceId};

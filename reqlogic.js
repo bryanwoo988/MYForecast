@@ -50,7 +50,7 @@ function freshness(at, now, offsetMin){
    greyed with their age, instead of "no connection" on every card.
 
    Only the card's part is kept: the current conditions and the first two
-   days. A detail-page reply holds ten days of hourly data and would fill the
+   days, with their hours and chances of rain. A detail-page reply holds ten days of hourly data and would fill the
    storage for nothing. `sig` is the model and units the reply was asked in;
    one asked in other units is never drawn. */
 const CARD_DAYS = 2;
@@ -61,6 +61,20 @@ function cardSnapshot(d, sig){
   if(d._model) out._model = d._model;
   if(typeof d.timezone === 'string') out.timezone = d.timezone;
   if(typeof d.utc_offset_seconds === 'number') out.utc_offset_seconds = d.utc_offset_seconds;
+  /* the hours of the same days, for the card's "rain later today" */
+  if(d.hourly && typeof d.hourly === 'object'){
+    out.hourly = {};
+    for(const k of Object.keys(d.hourly)){
+      const v = d.hourly[k];
+      out.hourly[k] = Array.isArray(v) ? v.slice(0, CARD_DAYS * 24) : v;
+    }
+  }
+  if(d._prob && typeof d._prob === 'object' && !Array.isArray(d._prob)){
+    const keep = out.hourly && Array.isArray(out.hourly.time) ? out.hourly.time : null;
+    out._prob = {};
+    for(const k of Object.keys(d._prob))
+      if(!keep || keep.indexOf(k) >= 0) out._prob[k] = d._prob[k];
+  }
   if(d.daily && typeof d.daily === 'object'){
     out.daily = {};
     for(const k of Object.keys(d.daily)){

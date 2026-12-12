@@ -60,4 +60,54 @@ function cleanLocations(arr){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {moveItem, targetIndex, pullOffset, cleanLocations};
+/* A plot's region line ("Selangor, Malaysia") in the app's language. The
+   line used to be kept as the search gave it, in the language the app had
+   that day, so a plot added in Chinese read 雪兰莪, 马来西亚 in English too.
+   Each language's line is now kept in `regions`, filled from a search in
+   that language. `geoLangOf` is the language the place search is asked in
+   (it has no Malay; English names are the Malay ones for states). */
+const geoLangOf = lang => lang === 'ms' ? 'en' : lang;
+/* the country in `lang` from its two-letter code, else the search's own */
+function countryName(cc, lang, fallback){
+  try{
+    if(typeof cc === 'string' && /^[A-Za-z]{2}$/.test(cc) && typeof Intl !== 'undefined' && Intl.DisplayNames){
+      const n = new Intl.DisplayNames([lang === 'zh' ? 'zh-CN' : lang], {type:'region'}).of(cc.toUpperCase());
+      if(n && n.toUpperCase() !== cc.toUpperCase()) return n;
+    }
+  }catch(e){}
+  return fallback || '';
+}
+/* a search result's region line, in `lang` */
+function regionText(r, lang){
+  if(!r || typeof r !== 'object') return '';
+  return [r.admin1, countryName(r.country_code, lang, r.country)].filter(Boolean).join(', ');
+}
+/* the kept line for `lang`, or null when there is none yet */
+function regionIn(l, lang){
+  const v = l && l.regions && typeof l.regions === 'object' ? l.regions[lang] : undefined;
+  return typeof v === 'string' && v ? v : null;
+}
+/* the search result nearest to a plot, if within `maxKm` of it */
+function nearestResult(results, lat, lon, maxKm){
+  if(!Array.isArray(results)) return null;
+  const rad = Math.PI / 180;
+  let best = null, bestKm = Infinity;
+  results.forEach(r => {
+    if(!r || typeof r.latitude !== 'number' || typeof r.longitude !== 'number') return;
+    const dLat = (r.latitude - lat) * rad, dLon = (r.longitude - lon) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat * rad) * Math.cos(r.latitude * rad) * Math.sin(dLon / 2) ** 2;
+    const km = 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
+    if(km < bestKm){ bestKm = km; best = r; }
+  });
+  return bestKm <= maxKm ? best : null;
+}
+/* the same line from an OpenStreetMap reverse lookup, for a plot with a name
+   of its own ("Home") that the place search cannot find */
+function regionFromOsm(j, lang){
+  const a = j && j.address;
+  if(!a) return '';
+  return [a.state || a.region || a.province || '', countryName(a.country_code, lang, a.country)].filter(Boolean).join(', ');
+}
+
+if(typeof module !== 'undefined') module.exports = {moveItem, targetIndex, pullOffset, cleanLocations,
+  geoLangOf, countryName, regionText, regionIn, nearestResult, regionFromOsm};

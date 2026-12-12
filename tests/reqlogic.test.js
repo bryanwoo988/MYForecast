@@ -71,9 +71,12 @@ const reply = () => ({
   hourly:{time:new Array(240).fill('x'), temperature_2m:new Array(240).fill(1)},
   daily:{time:['a','b','c','d'], precipitation_sum:[1,2,3,4], temperature_2m_max:[30,31,32,33]}
 });
-test('快照只留卡片要的部分：现况和前两天，不留逐时数据', () => {
-  const s = cardSnapshot(reply(), 'best_match|celsius|kmh|mm');
-  assert.strictEqual(s.hourly, undefined);
+test('快照只留卡片要的部分：现况和前两天，逐时也只留两天', () => {
+  const r = reply(); r._prob = {x:40, y:90};
+  const s = cardSnapshot(r, 'best_match|celsius|kmh|mm');
+  assert.strictEqual(s.hourly.time.length, CARD_DAYS * 24);
+  assert.strictEqual(s.hourly.temperature_2m.length, CARD_DAYS * 24);
+  assert.deepStrictEqual(s._prob, {x:40});
   assert.deepStrictEqual(s.daily.precipitation_sum, [1, 2].slice(0, CARD_DAYS));
   assert.strictEqual(s.current.temperature_2m, 29);
   assert.strictEqual(s._model, 'best_match');
