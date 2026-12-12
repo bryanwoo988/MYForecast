@@ -114,3 +114,23 @@ test('不是数组时得到空列表', () => {
   assert.deepStrictEqual(cleanLocations({}), []);
   assert.deepStrictEqual(cleanLocations(undefined), []);
 });
+
+test('region line follows the app language', () => {
+  const {geoLangOf, countryName, regionText, regionIn, nearestResult, regionFromOsm} = require('../listlogic.js');
+  assert.strictEqual(geoLangOf('ms'), 'en');
+  assert.strictEqual(geoLangOf('zh'), 'zh');
+  assert.strictEqual(countryName('MY', 'en', 'x'), 'Malaysia');
+  assert.strictEqual(countryName('my', 'zh', 'x'), '马来西亚');
+  assert.strictEqual(countryName('MY', 'ms', 'x'), 'Malaysia');
+  assert.strictEqual(countryName('', 'en', '马来西亚'), '马来西亚');
+  assert.strictEqual(regionText({admin1:'Selangor', country:'马来西亚', country_code:'MY'}, 'en'), 'Selangor, Malaysia');
+  assert.strictEqual(regionText({admin1:'雪兰莪', country:'马来西亚', country_code:'MY'}, 'zh'), '雪兰莪, 马来西亚');
+  assert.strictEqual(regionIn({regions:{zh:'雪兰莪, 马来西亚'}}, 'en'), null);
+  assert.strictEqual(regionIn({regions:{en:'Selangor, Malaysia'}}, 'en'), 'Selangor, Malaysia');
+  assert.strictEqual(regionIn({}, 'en'), null);
+  const rs = [{latitude:3.5, longitude:101.9, admin1:'Pahang'}, {latitude:3.1, longitude:101.5, admin1:'Selangor'}];
+  assert.strictEqual(nearestResult(rs, 3.11, 101.49, 30).admin1, 'Selangor');
+  assert.strictEqual(nearestResult(rs, 5.4, 100.3, 30), null);   // nothing near Penang
+  assert.strictEqual(regionFromOsm({address:{state:'Selangor', country:'Malaysia', country_code:'my'}}, 'en'), 'Selangor, Malaysia');
+  assert.strictEqual(regionFromOsm(null, 'en'), '');
+});

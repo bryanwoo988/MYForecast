@@ -17,9 +17,9 @@ const APP_VERSION = '3.37.1';
    telling the user what it did. */
 const RELEASES = [
   {v:'3.37.1', date:'2026-12-12', time:'12:45',
-   zh:['首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。'],
-   en:['Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain\u2019s icon and \u201cRain from 15:00 \u00b7 80%\u201d. Before, a card looked only at the weather this moment, so it could say partly cloudy above \u201cRain today 23 mm\u201d.'],
-   ms:['Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan \u201cHujan dari 15:00 \u00b7 80%\u201d ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas \u201cHujan hari ini 23 mm\u201d.']},
+   zh:['首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。', '地点名字下面的州和国家改成跟着 app 选的语言显示。以前是加地点那天 app 用什么语言就一直是那个语言，所以切到英文还写「雪兰莪, 马来西亚」；旧的地点会自动查一次换成新语言。'],
+   en:['Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain\u2019s icon and \u201cRain from 15:00 \u00b7 80%\u201d. Before, a card looked only at the weather this moment, so it could say partly cloudy above \u201cRain today 23 mm\u201d.', 'The state and country under each place name now follow the language picked in the app. Before, they stayed in whatever language the app was in when the place was added, so an English app could still show \u201c雪兰莪, 马来西亚\u201d; places already saved are looked up once in the new language.'],
+   ms:['Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan \u201cHujan dari 15:00 \u00b7 80%\u201d ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas \u201cHujan hari ini 23 mm\u201d.', 'Negeri dan negara di bawah nama setiap tempat kini mengikut bahasa yang dipilih dalam aplikasi. Dahulu ia kekal dalam bahasa aplikasi semasa tempat itu ditambah, jadi aplikasi dalam bahasa Inggeris masih boleh menunjukkan \u201c雪兰莪, 马来西亚\u201d; tempat yang sudah disimpan dicari sekali dalam bahasa baharu.']},
   {v:'3.37.0', date:'2026-12-12', time:'12:25',
    zh:['地图新增「降雨预报」图层（左下角图层按钮）：像苹果天气那样播放雨区怎样移动，可以切换 1 小时和 12 小时，下面有时间轴和播放键，图例分小雨、中雨、大雨、暴雨（跟提醒用同一套每小时 mm 标准）。', '1 小时：把气象局雷达上的雨按它现在的方向和速度往前推，每 10 分钟一帧，只限马来西亚、新加坡和汶莱一带；雨变大或变小推算不出来。12 小时：ECMWF 9 公里模式每小时的雨量，取地图上一格一格的点画成，移动地图到别处会自动换成那里的预报。', '十天预报的温度条改成像苹果天气：最低温在左、最高温在右，每一天的条放在整周最低到最高的同一条轨道上，颜色按温度（越热越橙红）；今天的条上有一个白点，标出现在的温度。'],
    en:['New \u201cRain forecast\u201d layer on the map (layer button at bottom left): it plays how the rain will move, like Apple Weather, with a 1-hour and a 12-hour view, a timeline with a play button, and a legend of light, moderate, heavy and extreme rain (the same mm-an-hour scale as the reminders).', '1 hour: the rain on MetMalaysia\u2019s radar moved along its current track and speed, a frame every 10 minutes, for Malaysia, Singapore and Brunei only; rain growing or dying out cannot be shown this way. 12 hours: hourly rain from the ECMWF 9 km model, drawn from a grid of points over the map; move the map elsewhere and it fetches the forecast there.', 'The ten-day temperature bars now look like Apple Weather\u2019s: the low on the left, the high on the right, each day\u2019s bar on one track from the week\u2019s lowest to highest, coloured by temperature (warmer is more orange and red); today\u2019s bar has a white dot at the temperature now.'],
@@ -1313,7 +1313,7 @@ function getEra5(loc, startDate, endDate){
   return jget(ARCHIVE + '?' + new URLSearchParams(p), 25000);
 }
 function geoSearch(q){
-  const p = {name:q, count:'12', language:(S.lang === 'ms' ? 'en' : S.lang), format:'json'};
+  const p = {name:q, count:'12', language:geoLangOf(S.lang), format:'json'};
   return jget(GEO + '?' + new URLSearchParams(p), 12000);
 }
 const ymd = d => d.toISOString().slice(0,10);
@@ -1356,6 +1356,64 @@ function restoreCards(){
   const sigFor = id => { const l = S.locations.find(x => x.id === id); return l ? cardSig(l) : ''; };
   const ok = usableSnapshots(saved, sigFor, Date.now());
   Object.keys(ok).forEach(id => { if(cache[id] === undefined) cache[id] = ok[id]; });
+}
+
+/* The region line under a plot's name, in the app's language. A plot kept
+   from before, or saved in another language, shows its old line until the
+   line in this language has been looked up (listlogic.js regionIn). A plot
+   with no region line (a dropped pin, "My location") shows its coordinates. */
+function regionOf(l){
+  if(!l.region) return coordText(l);
+  const r = regionIn(l, S.lang);
+  if(r) return r;
+  queueRegion(l);
+  return l.region;
+}
+/* one lookup at a time, a second apart, as OpenStreetMap asks; a plot that
+   could not be found is not asked again until the app is opened anew */
+const regionTried = new Set(), regionQueue = [];
+let regionBusy = false;
+function queueRegion(l){
+  const k = l.id + '|' + S.lang;
+  if(regionTried.has(k)) return;
+  regionTried.add(k); regionQueue.push({id:l.id, lang:S.lang});
+  if(!regionBusy) runRegions();
+}
+async function runRegions(){
+  regionBusy = true;
+  try{
+    while(regionQueue.length){
+      const {id, lang} = regionQueue.shift();
+      const l = S.locations.find(x => x.id === id);
+      if(!l || regionIn(l, lang)) continue;
+      let line = '', cc = '', osm = false;
+      try{
+        const q = {name:l.name, count:'10', language:geoLangOf(lang), format:'json'};
+        const j = await jget(GEO + '?' + new URLSearchParams(q), 12000);
+        const r = nearestResult(j && j.results, l.lat, l.lon, 30);
+        if(r){ line = regionText(r, lang); cc = r.country_code || ''; }
+      }catch(e){}
+      if(!line){
+        osm = true;
+        try{
+          const lg = lang === 'zh' ? 'zh-CN' : lang;
+          const r = await fetch(`${GEO_REV}?format=jsonv2&zoom=5&accept-language=${lg}&lat=${l.lat}&lon=${l.lon}`);
+          if(r.ok){ const j = await r.json(); line = regionFromOsm(j, lang); cc = (j && j.address && j.address.country_code) || ''; }
+        }catch(e){}
+      }
+      const now = S.locations.find(x => x.id === id);
+      if(line && now){
+        now.regions = Object.assign({}, now.regions, {[lang]:line});
+        if(cc && !now.cc) now.cc = cc;
+        save();
+        if(lang === S.lang){
+          updateCard(id);
+          if(D.loc && D.loc.id === id && $('#detail').classList.contains('on')) $('#d-region').textContent = regionOf(now);
+        }
+      }
+      if(osm) await new Promise(res => setTimeout(res, 1100));
+    }
+  }finally{ regionBusy = false; }
 }
 
 /* ---------- 8. Saved list ---------- */
@@ -1401,7 +1459,7 @@ function cardHTML(l){
   }
   return `<button class="${cls}" data-id="${l.id}">
       <div class="loc-top">
-        <div class="loc-name"><h2>${esc(l.name)}</h2><p>${esc(l.region || coordText(l))}</p></div>
+        <div class="loc-name"><h2>${esc(l.name)}</h2><p>${esc(regionOf(l))}</p></div>
         <div class="loc-ico">${icon(ico, 66)}</div>
       </div>
       <div class="loc-temp">${temp}</div>
@@ -2302,7 +2360,7 @@ function placeSearch(key, q, on){
       const j = await geoSearch(q), rs = (j && j.results) || [];
       if(!fresh()) return;
       if(!rs.length) return on.empty();
-      on.results(rs.map(r => ({r, region:[r.admin1, r.country].filter(Boolean).join(', '),
+      on.results(rs.map(r => ({r, region:regionText(r, S.lang),
         at:`${(+r.latitude).toFixed(3)}°, ${(+r.longitude).toFixed(3)}°`})));
     }catch(e){
       if(!fresh()) return;
@@ -2604,7 +2662,7 @@ $('#q').addEventListener('input', e => {
         const b = el(`<button class="result"><span style="flex:1"><b>${esc(r.name)}</b>
           <small>${esc(region)} · ${at}</small></span><span class="go">›</span></button>`);
         b.addEventListener('click', () => addLocation({
-          name:r.name, region, lat:+(+r.latitude).toFixed(5), lon:+(+r.longitude).toFixed(5)}));
+          name:r.name, region, cc:r.country_code, lat:+(+r.latitude).toFixed(5), lon:+(+r.longitude).toFixed(5)}));
         out.appendChild(b);
       });
     }
@@ -2638,6 +2696,9 @@ function addLocation(o, opts){
   }
   const l = {id:'l' + Date.now() + Math.floor(Math.random()*99), name:o.name, region:o.region || '',
              lat:+o.lat, lon:+o.lon, model:S.defaultModel, notify:[]};
+  /* the region line was made in the language the app is in now */
+  if(l.region) l.regions = {[S.lang]:l.region};
+  if(typeof o.cc === 'string' && o.cc) l.cc = o.cc;
   S.locations.push(l); save(); renderList(); refreshPins();
   if(!stay){ hide(); setTab('saved'); }
   loadCard(l);
@@ -2677,7 +2738,7 @@ $('#d-modelbtn').addEventListener('click', () => { drawModelPicker(); show('#she
 function paintHead(){
   const loc = D.loc, m = M(loc.model || S.defaultModel), sum = D.main || cache[loc.id];
   $('#d-name').textContent = loc.name;
-  $('#d-region').textContent = loc.region || coordText(loc);
+  $('#d-region').textContent = regionOf(loc);
   $('#d-modelname').textContent = m.short;
   $('#d-share').setAttribute('aria-label', t('shBtn'));
   $('#d-badge').innerHTML = `<span class="dot" style="background:${m.color}"></span>${m.short}`;
@@ -3509,7 +3570,7 @@ function shareData(){
     rain:g(dd, 'precipitation_sum'), prob:ext && ext.daily ? ext.daily.precipitation_probability_max : null};
   const off = D.off && typeof D.off === 'object' ? D.off : null;
   return {
-    name:D.loc.name, region:D.loc.region || coordText(D.loc), model:m.short, at:d._at || Date.now(),
+    name:D.loc.name, region:regionOf(D.loc), model:m.short, at:d._at || Date.now(),
     days:[{date:day[0], label:t('shToday'), blocks:shareStrip(h, day[0], SH_FROM, SH_TO, SH_STEP)},
           {date:day[1], label:t('shTomorrow'), blocks:shareStrip(h, day[1], SH_FROM, SH_TO, SH_STEP)}],
     next:shareDays(daily, 2, 5),

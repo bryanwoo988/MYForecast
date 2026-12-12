@@ -6,13 +6,16 @@
    "date": "2026-12-12",
    "time": "12:45",
    "zh": [
-    "首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。"
+    "首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。",
+    "地点名字下面的州和国家改成跟着 app 选的语言显示。以前是加地点那天 app 用什么语言就一直是那个语言，所以切到英文还写「雪兰莪, 马来西亚」；旧的地点会自动查一次换成新语言。"
    ],
    "en": [
-    "Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain’s icon and “Rain from 15:00 · 80%”. Before, a card looked only at the weather this moment, so it could say partly cloudy above “Rain today 23 mm”."
+    "Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain’s icon and “Rain from 15:00 · 80%”. Before, a card looked only at the weather this moment, so it could say partly cloudy above “Rain today 23 mm”.",
+    "The state and country under each place name now follow the language picked in the app. Before, they stayed in whatever language the app was in when the place was added, so an English app could still show “雪兰莪, 马来西亚”; places already saved are looked up once in the new language."
    ],
    "ms": [
-    "Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan “Hujan dari 15:00 · 80%” ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas “Hujan hari ini 23 mm”."
+    "Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan “Hujan dari 15:00 · 80%” ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas “Hujan hari ini 23 mm”.",
+    "Negeri dan negara di bawah nama setiap tempat kini mengikut bahasa yang dipilih dalam aplikasi. Dahulu ia kekal dalam bahasa aplikasi semasa tempat itu ditambah, jadi aplikasi dalam bahasa Inggeris masih boleh menunjukkan “雪兰莪, 马来西亚”; tempat yang sudah disimpan dicari sekali dalam bahasa baharu."
    ]
   },
   {
