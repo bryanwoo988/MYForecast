@@ -1,6 +1,23 @@
 {
- "v": "3.44.0",
+ "v": "3.44.1",
  "releases": [
+  {
+   "v": "3.44.1",
+   "date": "2026-12-12",
+   "time": "22:45",
+   "zh": [
+    "资料来源写清楚了：雨图「过去」那几张标「雷达实测 · MetMalaysia」，「未来 1 小时」标「雷达推算（App 算的）」，因为往前推算是本 App 自己做的，不是气象局的预报；「未来 12 小时」写出用的模式和 Open-Meteo。",
+    "「下一小时降雨」的说明也改了：写明推算是 App 做的，图上的毫米数是按雷达颜色估的。设置里的「资料来源」写明卡片「现在」的温度、风、湿度是模式算出的值，不是气象站实测。"
+   ],
+   "en": [
+    "Sources are now stated plainly: the rain map’s past frames say “radar, observed · MetMalaysia”, the next hour says “radar carried forward by the app”, because this app does the carrying forward and it is not MetMalaysia’s forecast, and the next 12 hours name the model and Open-Meteo.",
+    "The next-hour rain note now says the app does the carrying forward and that the mm on the chart are estimated from the radar colours. Data sources in Settings say that Now on the cards (temperature, wind, humidity) is the model’s value, not a weather-station reading."
+   ],
+   "ms": [
+    "Sumber kini dinyatakan dengan jelas: imej lalu pada peta hujan berbunyi “radar, cerapan · MetMalaysia”, sejam akan datang berbunyi “radar diunjurkan oleh aplikasi”, kerana aplikasi ini yang mengunjurkannya dan ia bukan ramalan MetMalaysia, dan 12 jam akan datang menyebut model dan Open-Meteo.",
+    "Nota hujan sejam akan datang kini menyebut aplikasi yang mengunjurkan dan nilai mm pada carta dianggarkan daripada warna radar. Sumber data dalam Tetapan menyebut Kini pada kad (suhu, angin, kelembapan) ialah nilai model, bukan bacaan stesen cuaca."
+   ]
+  },
   {
    "v": "3.44.0",
    "date": "2026-12-12",
@@ -118,23 +135,6 @@
     "Hujan sejam akan datang kini menyebut masa yang tepat, seperti “Tiada hujan dari 21:55 hingga 22:55” atau “Hujan ringan dari 22:10, berhenti kira-kira 22:30”.",
     "Carta bermula pada Kini dan menjangkau sejam ke hadapan, bukan lagi bermula pada masa lalu.",
     "Kad itu menunjukkan bila radar dikemas kini, dan semasa aplikasi terbuka ia membaca radar terbaru setiap 10 minit, dan sekali lagi apabila anda kembali ke aplikasi."
-   ]
-  },
-  {
-   "v": "3.40.1",
-   "date": "2026-12-12",
-   "time": "22:05",
-   "zh": [
-    "「下一小时降雨」没有雨时不再画一张空的图，只写一句话。",
-    "雷达没看到雨云、但预报说这个钟头机率很高时，卡片会直接写出来，例如「不过预报说这个钟头有 89% 机率下雨」，不会跟下面的每小时预报看起来互相矛盾。"
-   ],
-   "en": [
-    "When no rain is coming in the next hour, the next-hour card now says so in one line instead of drawing an empty chart.",
-    "When radar sees no rain clouds but the forecast gives this hour a high chance, the card says so, such as “But the forecast gives this hour an 89% chance of rain”, so it no longer looks like it disagrees with the hourly forecast below."
-   ],
-   "ms": [
-    "Apabila tiada hujan dalam sejam akan datang, kad itu kini menyebutnya dalam satu ayat dan tidak lagi melukis carta kosong.",
-    "Apabila radar tidak nampak awan hujan tetapi ramalan memberi jam ini peluang yang tinggi, kad itu menyebutnya, seperti “Tetapi ramalan memberi jam ini 89% peluang hujan”, jadi ia tidak lagi nampak bercanggah dengan ramalan setiap jam di bawahnya."
    ]
   }
  ]
