@@ -1,6 +1,23 @@
 {
- "v": "3.45.0",
+ "v": "3.45.1",
  "releases": [
+  {
+   "v": "3.45.1",
+   "date": "2026-12-12",
+   "time": "23:05",
+   "zh": [
+    "在「下一小时降雨」图表上按住拖动，不会再跳出 iPhone 的放大镜。",
+    "拖动时显示时间和雨量的小框改在图表里面，不再盖住上面那句总结。"
+   ],
+   "en": [
+    "Holding and dragging on the Next-hour rain chart no longer brings up the iPhone magnifier.",
+    "The box with the time and rain while you drag now sits inside the chart, so it no longer covers the summary above it."
+   ],
+   "ms": [
+    "Menekan dan menyeret pada carta Hujan sejam akan datang tidak lagi memunculkan kanta pembesar iPhone.",
+    "Kotak masa dan hujan semasa menyeret kini berada di dalam carta, jadi ia tidak lagi menutup ringkasan di atasnya."
+   ]
+  },
   {
    "v": "3.45.0",
    "date": "2026-12-12",
@@ -118,20 +135,6 @@
    "ms": [
     "Tiada lagi jalur putih di bawah bar bawah, dan bar kini lebih rendah, dekat dengan bahagian bawah telefon, seperti aplikasi iPhone.",
     "Dengan satu atau dua lokasi disimpan, butang “＋ Tambah lokasi” kini ada di bawahnya."
-   ]
-  },
-  {
-   "v": "3.42.0",
-   "date": "2026-12-12",
-   "time": "22:25",
-   "zh": [
-    "「下一小时降雨」的图可以互动了：按住图表左右拖，会出现一条线，显示那个时间、小雨／中雨／大雨和大约几毫米一小时；手指放开就消失。"
-   ],
-   "en": [
-    "The next-hour rain chart is now interactive: touch and drag along it and a line shows the time, light, moderate or heavy rain, and about how many mm an hour; it goes when you lift your finger."
-   ],
-   "ms": [
-    "Carta hujan sejam akan datang kini interaktif: sentuh dan seret sepanjangnya dan satu garis menunjukkan masa, hujan ringan, sederhana atau lebat, dan kira-kira berapa mm sejam; ia hilang apabila jari diangkat."
    ]
   }
  ]
