@@ -1,6 +1,20 @@
 {
- "v": "3.37.0",
+ "v": "3.37.1",
  "releases": [
+  {
+   "v": "3.37.1",
+   "date": "2026-12-12",
+   "time": "12:45",
+   "zh": [
+    "首页的地点卡片也照每小时的规则：现在下雨就显示雨的图标和降雨机率；现在没下但今天稍后很可能有雨，就显示那场雨的图标，写「15:00 起有雨 · 80%」。以前卡片只看此刻的天气，所以「今日降雨 23 mm」上面还写局部多云。"
+   ],
+   "en": [
+    "Location cards on the home screen follow the hourly rule too: raining now shows the rain icon and the chance of rain; dry now but rain likely later today shows that rain’s icon and “Rain from 15:00 · 80%”. Before, a card looked only at the weather this moment, so it could say partly cloudy above “Rain today 23 mm”."
+   ],
+   "ms": [
+    "Kad lokasi di skrin utama juga mengikut peraturan setiap jam: jika hujan sekarang, ikon hujan dan peluang hujan ditunjukkan; jika kering sekarang tetapi hujan mungkin turun lewat hari ini, ikon hujan itu dan “Hujan dari 15:00 · 80%” ditunjukkan. Dahulu, kad hanya melihat cuaca pada saat itu, jadi ia boleh menulis sebahagian berawan di atas “Hujan hari ini 23 mm”."
+   ]
+  },
   {
    "v": "3.37.0",
    "date": "2026-12-12",
@@ -115,20 +129,6 @@
    "ms": [
     "Tab “Papan notis” baharu di halaman Makluman: poster ramalan banjir dan amaran banjir Public InfoBanjir (semua negeri) serta amaran MetMalaysia yang berkuat kuasa, dengan butang untuk membuka kedua-dua laman",
     "Anda diberitahu apabila InfoBanjir menyiarkan notis baharu (boleh dimatikan di Tetapan → Makluman); mengetiknya membuka papan notis"
-   ]
-  },
-  {
-   "v": "3.32.1",
-   "date": "2026-11-13",
-   "time": "18:55",
-   "zh": [
-    "警告通知改用最高优先级发送，手机省电时不会再被延后；万一迟到、警告已经结束，标题会写「已结束」"
-   ],
-   "en": [
-    "Warnings are now sent at the highest priority so a phone saving power does not hold them back; if one still arrives after the warning has ended, its title says “Ended”"
-   ],
-   "ms": [
-    "Amaran kini dihantar pada keutamaan tertinggi supaya telefon yang menjimatkan bateri tidak menangguhkannya; jika masih tiba selepas amaran tamat, tajuknya menyatakan “Tamat”"
    ]
   }
  ]
