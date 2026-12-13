@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.52.2';
+const APP_VERSION = '3.52.3';
 
 /* What changed, per release.
 
@@ -16,6 +16,19 @@ const APP_VERSION = '3.52.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.52.3', date:'2026-12-13', time:'10:42',
+   zh:['“使用说明与关于”里的版本时间，现在和设置里的版本卡片一样，用马来西亚时间的发布时间，两边不会再差几分钟或差几个小时。',
+       '在一个地点开着的时候点了提醒，或从已关掉的页面打开地点，按返回不会再要多按一次。更新后重新打开 App 也一样。',
+       '“添加地点”用 GPS 读取位置时关掉这一页，GPS 会马上停，不会在后面继续跑。',
+       '欢迎页往下滑，不会再拉出主画面的下拉更新。'],
+   en:['The version time in Help & about now matches the version card in Settings: the release time in Malaysian time, so the two no longer differ by minutes or hours.',
+       'Opening a place from a tapped reminder while another place is showing, or from a page already closed, no longer needs an extra Back. The same after the app reopens on an update.',
+       'Closing Add Location while it is reading your position now stops the GPS straight away instead of leaving it running.',
+       'Swiping down on the welcome page no longer pulls the main screen’s refresh.'],
+   ms:['Masa versi dalam Panduan & perihal kini sama dengan kad versi dalam Tetapan: masa keluaran dalam waktu Malaysia, jadi kedua-duanya tidak lagi berbeza beberapa minit atau jam.',
+       'Membuka tempat dari peringatan yang diketik semasa tempat lain dipaparkan, atau dari halaman yang sudah ditutup, tidak lagi memerlukan satu Kembali tambahan. Begitu juga selepas aplikasi dibuka semula kerana kemas kini.',
+       'Menutup Tambah Lokasi semasa ia membaca kedudukan anda kini menghentikan GPS serta-merta dan tidak membiarkannya terus berjalan.',
+       'Meleret ke bawah pada halaman alu-aluan tidak lagi menarik muat semula skrin utama.']},
   {v:'3.52.2', date:'2026-12-13', time:'10:23',
    zh:['从一页打开的另一页，关掉后会回到原来那一页，停在原来的位置，像 iPhone 一样：设置里的“使用说明与关于”和“更新内容”按“完成”或“知道了”会回到设置；“使用说明与关于”里的“更新记录”会回到使用说明；通知记录里打开的提醒，或从通知记录、提醒打开的地点，返回后会回到通知记录或提醒。手机的返回手势也一样。'],
    en:['A page opened from another page now closes back to that page, where you left it, like the iPhone: Help & about and What\u2019s new in Settings go back to Settings on Done or Got it; What\u2019s new inside Help & about goes back to Help & about; a reminder opened from Past notifications, or a place opened from Past notifications or a reminder, goes back there. The phone\u2019s own back gesture does the same.'],
@@ -2062,7 +2075,8 @@ function initPullRefresh(){
                       || $('#detail').classList.contains('on')
                       || $('#notify').classList.contains('on')
                       || $('#layout').classList.contains('on')
-                      || $('#setpage').classList.contains('on');
+                      || $('#setpage').classList.contains('on')
+                      || !!$('#welcome');
   const armed = () => !overlaid()
                    && !document.body.classList.contains('map-mode')
                    && !(drag && drag.on)
@@ -2953,6 +2967,8 @@ function sheetBack(){
 }
 /* closes without touching history — used by the popstate handler */
 function closeSheetNow(){
+  /* the add-location GPS stops with its sheet instead of running on */
+  if(openSheetId === '#sheet-add' && stopGps){ stopGps(); stopGps = null; }
   if(openSheetId) $(openSheetId).classList.remove('on');
   openSheetId = null; sheetStack = []; $('#scrim').classList.remove('on');
 }
@@ -3104,6 +3120,8 @@ $('#detail').addEventListener('scroll', detailChrome, {passive:true});
 function openDetail(id, fromSheet){
   const loc = S.locations.find(x => x.id === id); if(!loc) return;
   if(!fromSheet) detailFrom = null;
+  const wasOn = $('#detail').classList.contains('on');
+  const st = history.state && history.state.pw;
   /* a new location always opens on today; D.day survives everything else */
   D = {loc, main:null, cmp:null, cmpIds:null, ext:null, acc:null, off:offNow(loc), nh:null, air:null, day:0, hvar:'temp', busy:false, seq:++detailSeq};
   paintHead();
@@ -3113,7 +3131,14 @@ function openDetail(id, fromSheet){
   skyRun();
   detailChrome();
   document.body.style.overflow = 'hidden';
-  try{ history.pushState({pw:'detail'}, ''); }catch(e){}
+  try{
+    /* one place page, one history entry: opening a place while one is
+       already showing (a reminder tapped then), or over the entry of a sheet
+       that has already been closed, takes that entry over. Pushing another
+       left an entry behind that needed an extra Back to get past. */
+    if((wasOn && st === 'detail') || (!fromSheet && !openSheetId && st === 'sheet')) history.replaceState({pw:'detail'}, '');
+    else history.pushState({pw:'detail'}, '');
+  }catch(e){}
   loadDetail();
 }
 function closeDetail(){
@@ -6541,14 +6566,6 @@ const SOURCES = [
   {n:'OpenStreetMap', d:{zh:'地块所在的州和区（Nominatim 查询）· © OpenStreetMap 贡献者',en:'The state and district of each location (Nominatim) · © OpenStreetMap contributors',ms:'Negeri dan daerah setiap lokasi (Nominatim) · © penyumbang OpenStreetMap'}, u:'https://www.openstreetmap.org/copyright'},
   {n:'Esri', d:{zh:'地图底图：World Imagery、World Street Map、Dark Gray Canvas、边界与地名 · Esri、Maxar、Earthstar Geographics 及 GIS 用户社群',en:'Basemaps: World Imagery, World Street Map, Dark Gray Canvas, Boundaries & Places · Esri, Maxar, Earthstar Geographics and the GIS user community',ms:'Peta asas: World Imagery, World Street Map, Dark Gray Canvas, Sempadan & Tempat · Esri, Maxar, Earthstar Geographics dan komuniti pengguna GIS'}, u:'https://www.esri.com/'}
 ];
-/* When this build went live: index.html's Last-Modified (set by GitHub Pages
-   on every deploy), as local date and time. */
-function builtAt(){
-  const d = new Date(document.lastModified);
-  if(!isFinite(d)) return '';
-  const p = n => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
 function drawInfo(){
   $('#info-body').innerHTML = INFO[S.lang] + `
     <div class="group" style="margin-top:22px"><h4>${t('dataSrc')}</h4>
@@ -6559,7 +6576,7 @@ function drawInfo(){
       ${t('privItems').map(x => `<p style="margin-bottom:9px">${esc(x)}</p>`).join('')}
     </div>
     <div class="group"><h4>${t('about')}</h4>
-      <p style="margin-bottom:4px">${t('app')} · ${t('version')} ${APP_VERSION} · ${builtAt() || RELEASES[0].date} · <a href="#" id="rel-all">${t('relAll')}</a></p>
+      <p style="margin-bottom:4px">${t('app')} · ${t('version')} ${APP_VERSION} · ${esc(RELEASES[0].date + (RELEASES[0].time ? ' ' + RELEASES[0].time : ''))} · <a href="#" id="rel-all">${t('relAll')}</a></p>
       <p class="credit">Created by Bryan Woo</p>
       <div class="share-card">
         <img class="qr" src="qr.svg" alt="${esc(t('qrAlt'))}" width="200" height="200">
@@ -7069,6 +7086,10 @@ document.addEventListener('selectstart', e => {
 });
 
 (async function boot(){
+  /* a reload keeps the history entry of whatever was open before it (an
+     update tapped in Settings, say); nothing is open now, so it is cleared,
+     or it would count as a page and need an extra Back */
+  try{ if(history.state && history.state.pw) history.replaceState(null, ''); }catch(e){}
   const saved = await store.get(KEY);
   const firstLaunch = !saved;
   if(saved && typeof saved === 'object') S = Object.assign(S, saved);

@@ -1,6 +1,29 @@
 {
- "v": "3.52.2",
+ "v": "3.52.3",
  "releases": [
+  {
+   "v": "3.52.3",
+   "date": "2026-12-13",
+   "time": "10:42",
+   "zh": [
+    "“使用说明与关于”里的版本时间，现在和设置里的版本卡片一样，用马来西亚时间的发布时间，两边不会再差几分钟或差几个小时。",
+    "在一个地点开着的时候点了提醒，或从已关掉的页面打开地点，按返回不会再要多按一次。更新后重新打开 App 也一样。",
+    "“添加地点”用 GPS 读取位置时关掉这一页，GPS 会马上停，不会在后面继续跑。",
+    "欢迎页往下滑，不会再拉出主画面的下拉更新。"
+   ],
+   "en": [
+    "The version time in Help & about now matches the version card in Settings: the release time in Malaysian time, so the two no longer differ by minutes or hours.",
+    "Opening a place from a tapped reminder while another place is showing, or from a page already closed, no longer needs an extra Back. The same after the app reopens on an update.",
+    "Closing Add Location while it is reading your position now stops the GPS straight away instead of leaving it running.",
+    "Swiping down on the welcome page no longer pulls the main screen’s refresh."
+   ],
+   "ms": [
+    "Masa versi dalam Panduan & perihal kini sama dengan kad versi dalam Tetapan: masa keluaran dalam waktu Malaysia, jadi kedua-duanya tidak lagi berbeza beberapa minit atau jam.",
+    "Membuka tempat dari peringatan yang diketik semasa tempat lain dipaparkan, atau dari halaman yang sudah ditutup, tidak lagi memerlukan satu Kembali tambahan. Begitu juga selepas aplikasi dibuka semula kerana kemas kini.",
+    "Menutup Tambah Lokasi semasa ia membaca kedudukan anda kini menghentikan GPS serta-merta dan tidak membiarkannya terus berjalan.",
+    "Meleret ke bawah pada halaman alu-aluan tidak lagi menarik muat semula skrin utama."
+   ]
+  },
   {
    "v": "3.52.2",
    "date": "2026-12-13",
@@ -124,26 +147,6 @@
     "Versi kini juga sekeping kad: ikon CompareCast, nombor versi, tarikh dan masa ia diterbitkan, dan “Terkini” atau “Kemas kini” di sebelah kanan. Ketik untuk menyemak versi baharu dengan segera. “Apa yang baharu” di bawahnya menunjukkan apa yang berubah dalam setiap versi.",
     "Tetapan kini diakhiri dengan “Kongsi aplikasi ini”: kod QR, alamat dan butang “Kongsi pautan aplikasi”, supaya orang lain boleh membukanya dengan mengimbas menggunakan kamera telefon.",
     "Model lalai yang anda pilih kini turut diselaraskan dengan akaun anda."
-   ]
-  },
-  {
-   "v": "3.47.0",
-   "date": "2026-12-13",
-   "time": "06:17",
-   "zh": [
-    "登录 Google 后，除了地点，这些设定也会跟着你的帐号：地点页面卡片的排序和隐藏、提醒的时段（早上、下午、晚上、凌晨）和条件，还有单位和对比的模型。换新手机登录后，会自动用回你的设定。",
-    "两支手机改了不同的设定时，用最后改的那一个。每个地点勾选的提醒时段本来就跟着地点同步。",
-    "提醒开不开、语言和地图样式还是每支手机自己选，因为每支手机都要自己允许通知。"
-   ],
-   "en": [
-    "Once you sign in with Google, these settings now follow your account as well as your places: the order and hiding of the cards on the place page, the reminder times (morning, afternoon, evening, overnight) and their conditions, and the units and models compared. Sign in on a new phone and your settings come back by themselves.",
-    "If two phones change a setting differently, the latest change wins. The reminder times ticked for each place already synced with the place.",
-    "Whether reminders are on, the language and the map style are still chosen on each phone, since each phone has to allow notifications itself."
-   ],
-   "ms": [
-    "Selepas log masuk dengan Google, tetapan ini kini mengikut akaun anda selain tempat anda: susunan dan kad yang disembunyikan di halaman tempat, waktu peringatan (pagi, petang, malam, dini hari) dan syaratnya, serta unit dan model yang dibandingkan. Log masuk di telefon baharu dan tetapan anda kembali dengan sendirinya.",
-    "Jika dua telefon menukar tetapan secara berbeza, perubahan terkini yang digunakan. Waktu peringatan yang ditanda bagi setiap tempat sudah pun diselaraskan bersama tempat itu.",
-    "Sama ada peringatan dihidupkan, bahasa dan gaya peta masih dipilih di setiap telefon, kerana setiap telefon perlu membenarkan pemberitahuan sendiri."
    ]
   }
  ]
