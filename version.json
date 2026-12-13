@@ -1,6 +1,29 @@
 {
- "v": "3.55.2",
+ "v": "3.55.3",
  "releases": [
+  {
+   "v": "3.55.3",
+   "date": "2026-12-13",
+   "time": "16:27",
+   "zh": [
+    "更快、更省电：用 Best Match 的地点卡片，每张只向天气服务器发一个请求，以前是两个，所以打开 app 时的请求少了一半。",
+    "首页卡片的天气数字更新时，背景的云和雨会接着动，不再整片重新开始；卡片内容没变时（例如雷达到了但天气一样），卡片完全不重画。",
+    "设置里的全屏页面（提醒、版面、设置页）打开时，后面看不见的卡片动画会暂停，关掉后再继续。",
+    "地点页往下滑时少做一次版面计算，滑动更顺。"
+   ],
+   "en": [
+    "Faster and lighter on battery: a place card using Best Match now makes one request to the weather service instead of two, so opening the app sends half as many.",
+    "When a card’s figures update, its moving clouds and rain carry on instead of starting over; a card whose content has not changed (the radar arriving with the same weather, say) is not redrawn at all.",
+    "The card animations pause while a full-screen page from Settings (reminders, layout, a settings page) covers them, and carry on when it closes.",
+    "Scrolling a place page does one less layout pass per step, so it scrolls more smoothly."
+   ],
+   "ms": [
+    "Lebih pantas dan jimat bateri: kad tempat yang menggunakan Best Match kini membuat satu permintaan kepada perkhidmatan cuaca, bukan dua, jadi membuka aplikasi menghantar separuh permintaan.",
+    "Apabila angka kad dikemas kini, awan dan hujan yang bergerak terus bergerak, tidak bermula semula; kad yang kandungannya tidak berubah (contohnya radar tiba dengan cuaca yang sama) tidak dilukis semula langsung.",
+    "Animasi kad berhenti seketika semasa halaman skrin penuh dari Tetapan (peringatan, susun atur, halaman tetapan) menutupnya, dan bersambung apabila ditutup.",
+    "Menatal halaman tempat membuat satu kiraan susun atur kurang setiap langkah, jadi tatalan lebih lancar."
+   ]
+  },
   {
    "v": "3.55.2",
    "date": "2026-12-13",
@@ -121,20 +144,6 @@
     "Membuka tempat dari peringatan yang diketik semasa tempat lain dipaparkan, atau dari halaman yang sudah ditutup, tidak lagi memerlukan satu Kembali tambahan. Begitu juga selepas aplikasi dibuka semula kerana kemas kini.",
     "Menutup Tambah Lokasi semasa ia membaca kedudukan anda kini menghentikan GPS serta-merta dan tidak membiarkannya terus berjalan.",
     "Meleret ke bawah pada halaman alu-aluan tidak lagi menarik muat semula skrin utama."
-   ]
-  },
-  {
-   "v": "3.52.2",
-   "date": "2026-12-13",
-   "time": "10:23",
-   "zh": [
-    "从一页打开的另一页，关掉后会回到原来那一页，停在原来的位置，像 iPhone 一样：设置里的“使用说明与关于”和“更新内容”按“完成”或“知道了”会回到设置；“使用说明与关于”里的“更新记录”会回到使用说明；通知记录里打开的提醒，或从通知记录、提醒打开的地点，返回后会回到通知记录或提醒。手机的返回手势也一样。"
-   ],
-   "en": [
-    "A page opened from another page now closes back to that page, where you left it, like the iPhone: Help & about and What’s new in Settings go back to Settings on Done or Got it; What’s new inside Help & about goes back to Help & about; a reminder opened from Past notifications, or a place opened from Past notifications or a reminder, goes back there. The phone’s own back gesture does the same."
-   ],
-   "ms": [
-    "Halaman yang dibuka dari halaman lain kini ditutup kembali ke halaman itu, di tempat anda tinggalkan, seperti iPhone: Panduan & perihal dan Apa yang baharu dalam Tetapan kembali ke Tetapan apabila Selesai atau Faham ditekan; Apa yang baharu dalam Panduan & perihal kembali ke Panduan & perihal; peringatan yang dibuka dari Makluman lepas, atau tempat yang dibuka dari Makluman lepas atau peringatan, kembali ke situ. Gerak isyarat kembali telefon juga sama."
    ]
   }
  ]
