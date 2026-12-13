@@ -1,6 +1,23 @@
 {
- "v": "3.52.0",
+ "v": "3.52.1",
  "releases": [
+  {
+   "v": "3.52.1",
+   "date": "2026-12-13",
+   "time": "10:16",
+   "zh": [
+    "在“通知提醒”、“详情页排版”、“对比哪些模式”和“单位”这几页按返回，会回到设置原来的位置，像 iPhone 的设置一样，不再直接回到主画面。",
+    "“详情页排版”、“对比哪些模式”和“单位”的列表现在放在和设置一样的卡片里。"
+   ],
+   "en": [
+    "Back on Reminders, Detail page layout, Models to compare and Units now returns to Settings where you left it, like the iPhone’s own Settings, instead of going straight to the main screen.",
+    "Detail page layout, Models to compare and Units now show their lists on the same cards as Settings."
+   ],
+   "ms": [
+    "Butang Kembali pada Peringatan, Susun atur halaman butiran, Model untuk dibanding dan Unit kini kembali ke Tetapan di tempat anda tinggalkan, seperti Tetapan iPhone, dan tidak lagi terus ke skrin utama.",
+    "Susun atur halaman butiran, Model untuk dibanding dan Unit kini memaparkan senarainya dalam kad yang sama seperti Tetapan."
+   ]
+  },
   {
    "v": "3.52.0",
    "date": "2026-12-13",
@@ -130,20 +147,6 @@
    "ms": [
     "Teruskan dengan Google tidak lagi tersekat pada “Membuka Google…”. Aplikasi kini menyediakan log masuk Google apabila Tetapan atau halaman alu-aluan dibuka, jadi mengetik butang terus membuka tetingkap log masuk.",
     "Jika log masuk tidak berjaya, sebabnya kini dipaparkan di bawah butang dan butang kembali seperti biasa supaya anda boleh mengetiknya semula. Ia menunggu paling lama dua minit dan tidak akan tersekat."
-   ]
-  },
-  {
-   "v": "3.46.3",
-   "date": "2026-12-13",
-   "time": "05:57",
-   "zh": [
-    "Google 登录改用 CompareCast 自己的 Firebase 项目，不再借用 English app 的。已经登录的人会被登出一次，请在设置最上面再登录一次。手机上的地点不会不见，登录后会自动存到新的地方。"
-   ],
-   "en": [
-    "Sign in with Google now uses CompareCast’s own Firebase project instead of the English app’s. If you were signed in, you are signed out once: sign in again at the top of Settings. Your places stay on this phone and are saved to the new place once you sign in."
-   ],
-   "ms": [
-    "Log masuk dengan Google kini menggunakan projek Firebase CompareCast sendiri, bukan lagi projek aplikasi English. Jika anda sudah log masuk, anda akan dilog keluar sekali: log masuk semula di bahagian atas Tetapan. Tempat anda kekal di telefon ini dan disimpan ke tempat baharu selepas anda log masuk."
    ]
   }
  ]

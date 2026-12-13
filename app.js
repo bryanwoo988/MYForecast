@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.52.0';
+const APP_VERSION = '3.52.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.52.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.52.1', date:'2026-12-13', time:'10:16',
+   zh:['在“通知提醒”、“详情页排版”、“对比哪些模式”和“单位”这几页按返回，会回到设置原来的位置，像 iPhone 的设置一样，不再直接回到主画面。','“详情页排版”、“对比哪些模式”和“单位”的列表现在放在和设置一样的卡片里。'],
+   en:['Back on Reminders, Detail page layout, Models to compare and Units now returns to Settings where you left it, like the iPhone\u2019s own Settings, instead of going straight to the main screen.','Detail page layout, Models to compare and Units now show their lists on the same cards as Settings.'],
+   ms:['Butang Kembali pada Peringatan, Susun atur halaman butiran, Model untuk dibanding dan Unit kini kembali ke Tetapan di tempat anda tinggalkan, seperti Tetapan iPhone, dan tidak lagi terus ke skrin utama.','Susun atur halaman butiran, Model untuk dibanding dan Unit kini memaparkan senarainya dalam kad yang sama seperti Tetapan.']},
   {v:'3.52.0', date:'2026-12-13', time:'10:11',
    zh:['从旧的 CompareCast 网址或图标打开时，会跳出一个说明：App 改名为 MYForecast，教你怎样把新图标加到主屏幕（先登录 Google，复制新网址，用 Safari 打开，共享 → 添加到主屏幕，再删掉旧图标），还有一个“复制新网址”按钮。',
        '设置里的“对比哪些模式”和“单位”各收成一行：一行写着你选了哪些模式，另一行写着 °C · km/h · mm 这类单位。点进去才打开自己的一页去勾选或换单位，和“通知提醒”“详情页排版”一样，用左上角的返回键回去。'],
@@ -5270,7 +5274,7 @@ function closeNotify(){
 }
 function exitNotify(){
   if(history.state && history.state.pw === 'notify') history.back();
-  else closeNotify();
+  else { closeNotify(); backToSettings(); }
 }
 
 /* ---------- 11c. Detail-page layout ----------
@@ -5297,7 +5301,7 @@ function closeLayout(){
 }
 function exitLayout(){
   if(history.state && history.state.pw === 'layout') history.back();
-  else closeLayout();
+  else { closeLayout(); backToSettings(); }
 }
 
 function layoutRows(){
@@ -6045,14 +6049,27 @@ function drawSettings(){
   const nb = $('#set-notify');
   /* closeSheetNow, not hide: hide() rewinds history and would race the entry
      openNotify is about to take over */
-  if(nb) nb.addEventListener('click', () => { closeSheetNow(); openNotify(); });
+  if(nb) nb.addEventListener('click', () => { leaveSettings(); openNotify(); });
   const lb = $('#set-layout');
-  if(lb) lb.addEventListener('click', () => { closeSheetNow(); openLayout(); });
+  if(lb) lb.addEventListener('click', () => { leaveSettings(); openLayout(); });
   body.querySelectorAll('[data-def]').forEach(b => b.addEventListener('click', () => {
     S.defaultModel = b.dataset.def; save(); drawSettings(); resyncReminders(); fcCheckModel();
   }));
-  $('#set-cmp').addEventListener('click', () => { closeSheetNow(); openSetPage('cmp'); });
-  $('#set-units').addEventListener('click', () => { closeSheetNow(); openSetPage('units'); });
+  $('#set-cmp').addEventListener('click', () => { leaveSettings(); openSetPage('cmp'); });
+  $('#set-units').addEventListener('click', () => { leaveSettings(); openSetPage('units'); });
+}
+/* Reminders, the detail-page layout, the models and the units each open from
+   a row in Settings, and their Back goes one level up, to Settings, where it
+   was scrolled to, as in the iPhone's own Settings. */
+let setScroll = 0;
+function leaveSettings(){
+  setScroll = $('#set-body').scrollTop;
+  closeSheetNow();
+}
+function backToSettings(){
+  drawSettings();
+  show('#sheet-set');
+  $('#set-body').scrollTop = setScroll;
 }
 /* what the two summary rows show: the models ticked, in the app's order,
    and the three units in use */
@@ -6088,7 +6105,7 @@ function closeSetPage(){
 }
 function exitSetPage(){
   if(history.state && history.state.pw === 'setpage') history.back();
-  else closeSetPage();
+  else { closeSetPage(); backToSettings(); }
 }
 function paintSetPage(){
   const body = $('#sp-body');
@@ -6642,9 +6659,9 @@ window.addEventListener('resize', () => {
 });
 window.addEventListener('popstate', () => {
   if(openSheetId){ closeSheetNow(); return; }
-  if($('#layout').classList.contains('on')){ closeLayout(); return; }
-  if($('#setpage').classList.contains('on')){ closeSetPage(); return; }
-  if($('#notify').classList.contains('on')){ closeNotify(); return; }
+  if($('#layout').classList.contains('on')){ closeLayout(); backToSettings(); return; }
+  if($('#setpage').classList.contains('on')){ closeSetPage(); backToSettings(); return; }
+  if($('#notify').classList.contains('on')){ closeNotify(); backToSettings(); return; }
   if($('#detail').classList.contains('on')) closeDetail();
 });
 
@@ -6669,6 +6686,7 @@ function openFromNotice(id){
   if(openSheetId) closeSheetNow();
   if($('#notify').classList.contains('on')) closeNotify();
   if($('#layout').classList.contains('on')) closeLayout();
+  if($('#setpage').classList.contains('on')) closeSetPage();
   openDetail(id);
 }
 /* A reminder about several plots, shown in full. The banner only ever shows
@@ -6680,6 +6698,7 @@ function showNotice(n){
   if(openSheetId) closeSheetNow();
   if($('#notify').classList.contains('on')) closeNotify();
   if($('#layout').classList.contains('on')) closeLayout();
+  if($('#setpage').classList.contains('on')) closeSetPage();
   $('#notice-title').textContent = String(n.title || '');
   const when = typeof n.at === 'number'
     ? new Date(n.at).toLocaleString(locale(), {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false}) : '';
