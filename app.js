@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.51.0';
+const APP_VERSION = '3.52.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,13 @@ const APP_VERSION = '3.51.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.52.0', date:'2026-12-13', time:'10:11',
+   zh:['从旧的 CompareCast 网址或图标打开时，会跳出一个说明：App 改名为 MYForecast，教你怎样把新图标加到主屏幕（先登录 Google，复制新网址，用 Safari 打开，共享 → 添加到主屏幕，再删掉旧图标），还有一个“复制新网址”按钮。',
+       '设置里的“对比哪些模式”和“单位”各收成一行：一行写着你选了哪些模式，另一行写着 °C · km/h · mm 这类单位。点进去才打开自己的一页去勾选或换单位，和“通知提醒”“详情页排版”一样，用左上角的返回键回去。'],
+   en:['Opening the old CompareCast address or icon now shows a note that the app is now MYForecast and how to add the new icon to your home screen (sign in with Google, copy the new address, open it in Safari, Share → Add to Home Screen, then delete the old icon), with a Copy new address button.',
+       'In Settings, Models to compare and Units are now one row each: one shows the models you ticked, the other the units, such as °C · km/h · mm. Tap a row to open its own page to tick models or change units, like Reminders and Detail page layout, and use the Back button at the top left to return.'],
+   ms:['Membuka alamat atau ikon CompareCast yang lama kini memaparkan nota bahawa aplikasi ini kini MYForecast dan cara menambah ikon baharu ke skrin utama (log masuk dengan Google, salin alamat baharu, buka dalam Safari, Kongsi → Tambah ke Skrin Utama, kemudian padam ikon lama), dengan butang Salin alamat baharu.',
+       'Dalam Tetapan, Model untuk dibanding dan Unit kini satu baris setiap satu: satu menunjukkan model yang anda tanda, satu lagi unit, seperti °C · km/h · mm. Ketik baris untuk membuka halamannya sendiri bagi menanda model atau menukar unit, seperti Peringatan dan Susun atur halaman butiran, dan guna butang Kembali di kiri atas untuk kembali.']},
   {v:'3.51.0', date:'2026-12-13', time:'10:07',
    zh:['语言也跟着帐号同步了：在一支手机换了中文、English 或 Bahasa Melayu，登录同一个 Google 帐号的其他手机下次同步时也会换过去。设置里“立即同步”下面的说明也加上了“语言”。'],
    en:['The language now syncs with your account too: switch to 中文, English or Bahasa Melayu on one phone, and your other phones signed in to the same Google account switch at their next sync. The line under \u201cSync now\u201d in Settings now lists language as well.'],
@@ -737,6 +744,15 @@ zh:{
   cmpSection:'对比哪些模式', cmpD:'勾选的模式会出现在每个地点的对比图和准度核对里。',
   about:'关于', version:'版本',
   relAll:'更新记录', relTitle:'这一版有什么变化', relDone:'知道了', dataSrc:'数据来源', savedOk:'已保存', deleted:'已删除',
+  movedTitle:'CompareCast 改名为 MYForecast',
+  movedLead:'你是从旧的 CompareCast 网址或图标打开的。App 改了名字，网址也换了。旧图标暂时还能用，但以后请改用新图标：',
+  movedSignIn:'先在设置最上面登录 Google，地点和设定会存到帐号里。',
+  movedSignedIn:'你已经登录 Google，地点和设定已经存在帐号里。',
+  movedSteps:['复制下面的新网址，用 Safari 打开（Android 用 Chrome）。',
+    'iPhone：点共享 → 添加到主屏幕。Android：点右上角 ⋮ → 添加到主屏幕。',
+    '打开新图标，登录同一个 Google 帐号，地点和设定会自动回来。要收提醒的话，在新图标里再允许一次通知。',
+    '最后删掉旧的 CompareCast 图标。'],
+  movedCopy:'复制新网址',
   ovLayer:'天气图层', ovOff:'关', ovRadar:'雷达', ovIr:'卫星 · 红外', ovVis:'卫星 · 可见光', ovFc:'降雨预报',
   ovMenuNote:'来源：雷达 MetMalaysia；卫星 日本气象厅 Himawari；12 小时预报 Open-Meteo（跟卡片一样，用你设定的默认模式）。1 小时预报是把雷达上的雨按它现在的方向和速度往前推，算不出雨变大或变小。',
   ovSub:{fc:'未来 1 小时和 12 小时', radar:'正在下的雨 · 过去 1 小时', ir:'云，日夜都看得到 · 过去 3 小时', vis:'云，只有白天 · 过去 3 小时'},
@@ -893,6 +909,15 @@ en:{
   cmpSection:'Models to compare', cmpD:'Ticked models appear in the compare chart and the accuracy check.',
   about:'About', version:'Version',
   relAll:'What\'s new', relTitle:'What changed', relDone:'Got it', dataSrc:'Data sources', savedOk:'Saved', deleted:'Removed',
+  movedTitle:'CompareCast is now MYForecast',
+  movedLead:'You opened the old CompareCast address or icon. The app has a new name and a new address. The old icon still works for now, but please switch to a new one:',
+  movedSignIn:'First sign in with Google at the top of Settings, so your places and settings are saved to your account.',
+  movedSignedIn:'You are signed in with Google, so your places and settings are already saved to your account.',
+  movedSteps:['Copy the new address below and open it in Safari (Chrome on Android).',
+    'iPhone: tap Share → Add to Home Screen. Android: tap ⋮ at the top right → Add to Home screen.',
+    'Open the new icon and sign in with the same Google account; your places and settings come back by themselves. For reminders, allow notifications again in the new icon.',
+    'Then delete the old CompareCast icon.'],
+  movedCopy:'Copy new address',
   ovLayer:'Weather layer', ovOff:'Off', ovRadar:'Radar', ovIr:'Satellite · infrared', ovVis:'Satellite · visible', ovFc:'Rain forecast',
   ovMenuNote:'Sources: radar from MetMalaysia; satellite from JMA Himawari; the 12-hour forecast from Open-Meteo (the same default model as your cards). The 1-hour forecast moves the rain on the radar along its current track and speed, so it cannot show rain growing or dying out.',
   ovSub:{fc:'next hour and next 12 hours', radar:'rain falling now · last hour', ir:'cloud, day and night · last 3 hours', vis:'cloud, daylight only · last 3 hours'},
@@ -1049,6 +1074,15 @@ ms:{
   cmpSection:'Model untuk dibanding', cmpD:'Model bertanda muncul dalam carta banding dan semakan ketepatan.',
   about:'Perihal', version:'Versi',
   relAll:'Apa yang baharu', relTitle:'Apa yang berubah', relDone:'Faham', dataSrc:'Sumber data', savedOk:'Disimpan', deleted:'Dibuang',
+  movedTitle:'CompareCast kini MYForecast',
+  movedLead:'Anda membuka alamat atau ikon CompareCast yang lama. Aplikasi ini ada nama baharu dan alamat baharu. Ikon lama masih berfungsi buat masa ini, tetapi sila tukar kepada ikon baharu:',
+  movedSignIn:'Mula-mula log masuk dengan Google di bahagian atas Tetapan, supaya tempat dan tetapan anda disimpan dalam akaun.',
+  movedSignedIn:'Anda sudah log masuk dengan Google, jadi tempat dan tetapan anda sudah disimpan dalam akaun.',
+  movedSteps:['Salin alamat baharu di bawah dan bukanya dalam Safari (Chrome pada Android).',
+    'iPhone: ketik Kongsi → Tambah ke Skrin Utama. Android: ketik ⋮ di penjuru kanan atas → Tambah ke skrin Utama.',
+    'Buka ikon baharu dan log masuk dengan akaun Google yang sama; tempat dan tetapan anda kembali dengan sendirinya. Untuk peringatan, benarkan pemberitahuan semula dalam ikon baharu.',
+    'Kemudian padam ikon CompareCast yang lama.'],
+  movedCopy:'Salin alamat baharu',
   ovLayer:'Lapisan cuaca', ovOff:'Tutup', ovRadar:'Radar', ovIr:'Satelit · inframerah', ovVis:'Satelit · cahaya nampak', ovFc:'Ramalan hujan',
   ovMenuNote:'Sumber: radar dari MetMalaysia; satelit dari Himawari JMA; ramalan 12 jam dari Open-Meteo (model lalai yang sama seperti kad anda). Ramalan 1 jam menggerakkan hujan pada radar mengikut arah dan laju semasa, jadi ia tidak dapat menunjukkan hujan membesar atau reda.',
   ovSub:{fc:'sejam dan 12 jam akan datang', radar:'hujan yang sedang turun · sejam lepas', ir:'awan, siang dan malam · 3 jam lepas', vis:'awan, siang sahaja · 3 jam lepas'},
@@ -1943,6 +1977,7 @@ async function checkForUpdate(opts){
 function appBusy(){
   const a = document.activeElement;
   return !!openSheetId || $('#notify').classList.contains('on') || $('#layout').classList.contains('on')
+    || $('#setpage').classList.contains('on')
     || !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))
     || !!(drag && drag.on) || !!(lyDrag && lyDrag.on) || !!pull || !!(P && P.on);
 }
@@ -2018,7 +2053,8 @@ function initPullRefresh(){
   const overlaid = () => !!openSheetId
                       || $('#detail').classList.contains('on')
                       || $('#notify').classList.contains('on')
-                      || $('#layout').classList.contains('on');
+                      || $('#layout').classList.contains('on')
+                      || $('#setpage').classList.contains('on');
   const armed = () => !overlaid()
                    && !document.body.classList.contains('map-mode')
                    && !(drag && drag.on)
@@ -3041,6 +3077,7 @@ function exitDetail(){
 $('#d-back').addEventListener('click', exitDetail);
 $('#nt-back').addEventListener('click', exitNotify);
 $('#ly-back').addEventListener('click', exitLayout);
+$('#sp-back').addEventListener('click', exitSetPage);
 $('#d-modelbtn').addEventListener('click', () => { drawModelPicker(); show('#sheet-model'); });
 
 function paintHead(){
@@ -5951,7 +5988,9 @@ function unitBlock(kind, label){
 const SET_IC = {
   bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   layout:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="7" height="6" rx="1.5"/><rect x="13" y="14" width="7" height="6" rx="1.5"/></svg>',
-  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>'
+  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M6 19v-7M12 19V5M18 19v-10"/></svg>',
+  ruler:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v3"/></svg>'
 };
 const setRow = (id, ic, label, val) => `<button class="lrow" id="${id}"><span class="mi">${SET_IC[ic]}</span>
   <span class="lbl">${label}${val ? `<small>${esc(val)}</small>` : ''}</span><span class="chev">›</span></button>`;
@@ -5977,17 +6016,10 @@ function drawSettings(){
         ${MODELS.map(m => `<button class="${m.id === S.defaultModel ? 'on' : ''}" data-def="${m.id}">
           <span class="mdot" style="background:${m.color}"></span>${m.short}</button>`).join('')}
       </div>
-      <div class="sub sep"><b>${t('cmpSection')}</b><p>${t('cmpD')}</p></div>
-      ${MODELS.map(m => `<div class="row">
-        <span class="mdot" style="background:${m.color}"></span>
-        <span class="txt"><b>${m.short}</b><small>${m.org[S.lang]}</small></span>
-        <button class="check ${S.compare.includes(m.id) ? 'on' : ''}" data-cmp="${m.id}">
-          <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>`).join('')}
+      <div class="in-row">${setRow('set-cmp', 'chart', t('cmpSection'), cmpSummary())}</div>
     </div>
     <h4 class="set-h">${t('unitSection')}</h4>
-    <div class="group units">
-      ${unitBlock('temp', t('tempU'))}${unitBlock('wind', t('windU'))}${unitBlock('rain', t('rainU'))}
-    </div>
+    <div class="group list">${setRow('set-units', 'ruler', t('unitSection'), unitSummary())}</div>
     <h4 class="set-h">${t('langSection')}</h4>
     <div class="group">
       <div class="lang-row">${[['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']].map(([k, n]) =>
@@ -6016,22 +6048,79 @@ function drawSettings(){
   if(nb) nb.addEventListener('click', () => { closeSheetNow(); openNotify(); });
   const lb = $('#set-layout');
   if(lb) lb.addEventListener('click', () => { closeSheetNow(); openLayout(); });
+  body.querySelectorAll('[data-def]').forEach(b => b.addEventListener('click', () => {
+    S.defaultModel = b.dataset.def; save(); drawSettings(); resyncReminders(); fcCheckModel();
+  }));
+  $('#set-cmp').addEventListener('click', () => { closeSheetNow(); openSetPage('cmp'); });
+  $('#set-units').addEventListener('click', () => { closeSheetNow(); openSetPage('units'); });
+}
+/* what the two summary rows show: the models ticked, in the app's order,
+   and the three units in use */
+function cmpSummary(){
+  return MODELS.filter(m => S.compare.includes(m.id)).map(m => m.short).join(', ');
+}
+function unitSummary(){
+  return ['temp', 'wind', 'rain'].map(k => {
+    const o = UNIT_SETS[k].opts.find(([v]) => v === S.units[k]);
+    return o ? o[1] : '';
+  }).filter(Boolean).join(' \u00B7 ');
+}
+
+/* ---------- 13a. Models to compare / Units pages ----------
+   Each opens from its one row in Settings, the same way Reminders and the
+   detail-page layout do: a page of its own with a round Back button. */
+let setPageKind = 'cmp';
+function openSetPage(kind){
+  setPageKind = kind;
+  const page = $('#setpage');
+  page.scrollTop = 0;
+  page.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  try{
+    if(history.state && history.state.pw === 'sheet') history.replaceState({pw:'setpage'}, '');
+    else history.pushState({pw:'setpage'}, '');
+  }catch(e){}
+  paintSetPage();
+}
+function closeSetPage(){
+  $('#setpage').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function exitSetPage(){
+  if(history.state && history.state.pw === 'setpage') history.back();
+  else closeSetPage();
+}
+function paintSetPage(){
+  const body = $('#sp-body');
+  if(setPageKind === 'units'){
+    $('#sp-title').textContent = t('unitSection');
+    body.innerHTML = `<div class="group units">
+      ${unitBlock('temp', t('tempU'))}${unitBlock('wind', t('windU'))}${unitBlock('rain', t('rainU'))}
+    </div>`;
+  }else{
+    $('#sp-title').textContent = t('cmpSection');
+    body.innerHTML = `<p class="nt-note sp-lead">${t('cmpD')}</p>
+    <div class="group">
+      ${MODELS.map(m => `<div class="row">
+        <span class="mdot" style="background:${m.color}"></span>
+        <span class="txt"><b>${m.short}</b><small>${m.org[S.lang]}</small></span>
+        <button class="check ${S.compare.includes(m.id) ? 'on' : ''}" data-cmp="${m.id}">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>`).join('')}
+    </div>`;
+  }
   body.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.unit;
     if(S.units[k] === b.dataset.val) return;
-    S.units[k] = b.dataset.val; save(); drawSettings(); resyncReminders();
+    S.units[k] = b.dataset.val; save(); paintSetPage(); resyncReminders();
     Object.keys(cache).forEach(x => delete cache[x]);
     renderList(); refreshPins(); loadAll();
     if(D.loc && $('#detail').classList.contains('on')){ D.acc = null; D.ext = null; loadDetail(); }
-  }));
-  body.querySelectorAll('[data-def]').forEach(b => b.addEventListener('click', () => {
-    S.defaultModel = b.dataset.def; save(); drawSettings(); resyncReminders(); fcCheckModel();
   }));
   body.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.cmp;
     if(S.compare.includes(id)){ if(S.compare.length > 1) S.compare = S.compare.filter(x => x !== id); }
     else S.compare = MODELS.map(m => m.id).filter(x => S.compare.includes(x) || x === id);
-    save(); drawSettings();
+    save(); paintSetPage();
     if(D.loc && $('#detail').classList.contains('on')){
       /* the accuracy table is derived from the same model list, so it has to be
          thrown away and rebuilt too, not just the compare chart */
@@ -6203,6 +6292,7 @@ function acctApplySettings(take){
   }else if('layout' in take && D.loc && D.main && $('#detail').classList.contains('on')) paintDetail();
   if($('#layout').classList.contains('on')) paintLayout();
   if($('#notify').classList.contains('on')) paintNotify();
+  if($('#setpage').classList.contains('on')) paintSetPage();
   if(openSheetId === '#sheet-set') drawSettings();
   if('reminders' in take || 'prefs' in take || S.lang !== lang) resyncReminders();
 }
@@ -6283,7 +6373,8 @@ function closeWelcome(){
   S.welcomed = APP_VERSION; save();
   w.classList.remove('on'); w.classList.add('away');
   setTimeout(() => w.remove(), 320);
-  if(!welcomeFirst) setTimeout(maybeShowReleaseNotes, 360);
+  if(movedPending) setTimeout(showMoved, 360);
+  else if(!welcomeFirst) setTimeout(maybeShowReleaseNotes, 360);
 }
 window.addEventListener('online', () => { if($('#welcome')) drawWelcome(); });
 window.addEventListener('offline', () => { if($('#welcome')) drawWelcome(); });
@@ -6429,6 +6520,39 @@ async function shareApp(){
   catch(e){ toast(APP_URL); }
 }
 
+/* ---------- 14c. Moved from CompareCast ----------
+   The old /CompareCast/ address forwards here with ?from=comparecast. People
+   who come that way are still on the old home screen icon or bookmark, so
+   they get a sheet on how to add the new one. It shows each time they come
+   through the old address, since using the new icon is what ends it. */
+let movedPending = false;
+function takeMovedFlag(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('from') !== 'comparecast') return;
+  movedPending = true;
+  q.delete('from');
+  const rest = q.toString();
+  try{ history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }catch(e){}
+}
+function showMoved(){
+  if(!movedPending) return;
+  movedPending = false;
+  const steps = [acctUser() ? t('movedSignedIn') : t('movedSignIn')].concat(t('movedSteps'));
+  $('#moved-body').innerHTML = `
+    <p class="moved-lead">${esc(t('movedLead'))}</p>
+    <ol class="rel-l">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <div class="share-card">
+      <p class="share-url">${esc(APP_URL.replace(/^https:\/\//, '').replace(/\/$/, ''))}</p>
+      <button class="cta ghost" id="moved-copy">${esc(t('movedCopy'))}</button>
+    </div>`;
+  $('#moved-copy').addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText(APP_URL); toast(t('linkCopied')); }
+    catch(e){ toast(APP_URL); }
+  });
+  show('#sheet-moved');
+}
+$('#moved-done').addEventListener('click', hide);
+
 /* ---------- 14b. Release notes ----------
    An update lands by itself — the service worker swaps the shell and the next
    load is simply different. Without this the user has no idea anything moved,
@@ -6519,6 +6643,7 @@ window.addEventListener('resize', () => {
 window.addEventListener('popstate', () => {
   if(openSheetId){ closeSheetNow(); return; }
   if($('#layout').classList.contains('on')){ closeLayout(); return; }
+  if($('#setpage').classList.contains('on')){ closeSetPage(); return; }
   if($('#notify').classList.contains('on')){ closeNotify(); return; }
   if($('#detail').classList.contains('on')) closeDetail();
 });
@@ -6892,11 +7017,14 @@ document.addEventListener('selectstart', e => {
   hideSplash();
   /* a first launch goes from the splash to the welcome page, which also
      asks the language; people who already use the app see it once */
+  takeMovedFlag();
   if(firstLaunch){
     S.seenVersion = APP_VERSION;
     S.lang = guessLang(); applyLang(); save();
     openWelcome(true);
   }else if(!S.welcomed && !acctUser()) openWelcome(false);
+  /* the release notes wait for the next launch; seenVersion is left as it is */
+  else if(movedPending) setTimeout(showMoved, 900);
   else maybeShowReleaseNotes();
   /* a page served from the offline copy may be older than the live build */
   setTimeout(checkForUpdate, 1500);
