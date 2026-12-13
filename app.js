@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.55.1';
+const APP_VERSION = '3.55.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.55.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.55.2', date:'2026-12-13', time:'15:57',
+   zh:['首页卡片上的“实时 · 雷达”标签移到右上角天气图标下面。雷达只决定图标和背景动画；“几点可能下雨”那句是模型预报，原来标签放在那句下面，看起来像那句也来自雷达。'],
+   en:['On the home cards, the “Live · Radar” label now sits under the weather icon at the top right. Radar decides only the icon and the moving sky; the “Rain possible from…” line is the model’s forecast, and the label under it made it look as if that line came from radar.'],
+   ms:['Pada kad skrin utama, label “Langsung · Radar” kini di bawah ikon cuaca di kanan atas. Radar hanya menentukan ikon dan langit bergerak; ayat “Mungkin hujan dari…” ialah ramalan model, dan label di bawahnya membuat ayat itu nampak seperti dari radar.']},
   {v:'3.55.1', date:'2026-12-13', time:'15:55',
    zh:['修正：在 iPhone 主屏幕上的 app 里往下滑，底部导航栏有时会跑到屏幕中间，要切出去再回来才恢复。这是 iPhone 系统（WebKit）已知的问题，不是 app 移动了导航栏；现在每次滑动停下或回到 app 时，app 会检查导航栏是不是贴在屏幕底部，不对就马上把它放回去。'],
    en:['Fixed: in the iPhone home-screen app, the bottom tab bar could jump to the middle of the screen after scrolling and stay there until you switched away and back. This is a known iPhone (WebKit) problem, not the app moving the bar. Now, each time scrolling stops or you come back to the app, it checks that the bar sits at the bottom of the screen and puts it back if not.'],
@@ -1716,7 +1720,7 @@ function cardHTML(l){
     /* the chance is always Best Match's (it is the one source that has it
        everywhere), so a card on another model says so */
     showsBM = nz(o.p) && m.id !== 'best_match';
-    temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}${live ? `<em class="live">${esc(t('liveRadar'))}</em>` : ''}</span>`;
+    temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}</span>`;
     const hi = pick(d.daily,'temperature_2m_max',m.id,true), lo = pick(d.daily,'temperature_2m_min',m.id,true);
     meta = `<span><i>${t('hiLo')}</i> ${fT(hi && hi[0])} / ${fT(lo && lo[0])}</span>
             <span><i>${t('rainToday')}</i> ${ps && nz(ps[0]) ? fR(ps[0]) : '—'}</span>
@@ -1732,7 +1736,7 @@ function cardHTML(l){
   return `<button class="${cls}" data-id="${l.id}"${sky}>${sky ? '<canvas class="loc-sky" aria-hidden="true"></canvas>' : ''}
       <div class="loc-top">
         <div class="loc-name"><h2>${esc(l.name)}</h2><p>${esc(regionOf(l))}</p></div>
-        <div class="loc-ico">${icon(ico, 66)}</div>
+        <div class="loc-side"><div class="loc-ico">${icon(ico, 66)}</div>${live ? `<em class="live">${esc(t('liveRadar'))}</em>` : ''}</div>
       </div>
       <div class="loc-temp">${temp}</div>
       <div class="loc-meta">${meta}</div>
