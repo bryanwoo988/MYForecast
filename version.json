@@ -1,6 +1,23 @@
 {
- "v": "3.53.1",
+ "v": "3.54.0",
  "releases": [
+  {
+   "v": "3.54.0",
+   "date": "2026-12-13",
+   "time": "13:55",
+   "zh": [
+    "首页的地点卡片也有和地点页一样的天空动画：晴天有阳光和光束，多云有飘动的云，下雨有雨丝，雷雨会闪电，夜晚有星星，雾和雪也一样。卡片的底色也跟地点页一样，阴天和下雨是灰色。",
+    "只有画面上看得到的卡片才会动，打开地点页、切到地图、拖动卡片或 App 在后台时都会停下，开了“减少动态效果”就不动，地点再多也不会拖慢手机。"
+   ],
+   "en": [
+    "The place cards on the home list now have the same moving sky as the place page: sunlight and rays on a clear day, drifting clouds, falling rain, lightning in a storm, stars at night, and fog and snow too. Each card also takes its place page’s sky colour, so overcast and rain are grey.",
+    "Only the cards on screen move, and they stop while a place page is open, on the map tab, while you drag a card, when the app is in the background, or with Reduce Motion on, so many places do not slow the phone down."
+   ],
+   "ms": [
+    "Kad tempat di senarai utama kini mempunyai langit bergerak yang sama seperti halaman tempat: cahaya matahari dan sinarnya pada hari cerah, awan yang berarak, hujan turun, kilat semasa ribut, bintang pada waktu malam, serta kabus dan salji. Setiap kad juga mengikut warna langit halaman tempatnya, jadi mendung dan hujan berwarna kelabu.",
+    "Hanya kad yang kelihatan di skrin akan bergerak, dan ia berhenti semasa halaman tempat dibuka, di tab peta, semasa anda mengheret kad, ketika aplikasi di latar belakang, atau apabila Kurangkan Gerakan dihidupkan, jadi banyak tempat tidak memperlahankan telefon."
+   ]
+  },
   {
    "v": "3.53.1",
    "date": "2026-12-13",
@@ -118,23 +135,6 @@
    ],
    "ms": [
     "Bahasa kini turut diselaraskan dengan akaun anda: tukar kepada 中文, English atau Bahasa Melayu pada satu telefon, dan telefon lain yang log masuk dengan akaun Google yang sama akan bertukar pada penyelarasan seterusnya. Baris di bawah “Selaraskan” dalam Tetapan kini turut menyenaraikan bahasa."
-   ]
-  },
-  {
-   "v": "3.50.0",
-   "date": "2026-12-13",
-   "time": "09:54",
-   "zh": [
-    "欢迎页改成和 Bible app 一样的排法：上面是图标和 MYForecast，右上角一个语言按钮，按一下会跳出中文、English、Bahasa Melayu 让你选；下面一张卡片从底部滑上来，有“使用 Google 登录”、“或”，和“先不登录，直接开始”。",
-    "登录服务一时连不上、但手机其实有网络时，账户不会再写“离线”，而是写“这次没同步成功，稍后会再试”。"
-   ],
-   "en": [
-    "The welcome page now follows the Bible app: the icon and MYForecast at the top, one language button at the top right that opens a menu with 中文, English and Bahasa Melayu, and a card that slides up from the bottom with Continue with Google, “or”, and Start without signing in.",
-    "If the sign-in service can’t be reached while the phone is online, the account no longer says “Offline”; it says the sync didn’t work this time and will try again."
-   ],
-   "ms": [
-    "Halaman alu-aluan kini mengikut aplikasi Bible: ikon dan MYForecast di atas, satu butang bahasa di penjuru kanan atas yang membuka menu 中文, English dan Bahasa Melayu, dan kad yang naik dari bawah dengan Teruskan dengan Google, “atau”, dan Mula tanpa log masuk.",
-    "Jika perkhidmatan log masuk tidak dapat dicapai semasa telefon dalam talian, akaun tidak lagi menulis “Luar talian”; ia menulis penyelarasan tidak berjaya kali ini dan akan cuba lagi."
    ]
   }
  ]

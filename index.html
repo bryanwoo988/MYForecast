@@ -223,6 +223,18 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .loc.rain{background:linear-gradient(135deg,#3f6ea8,#5486c0 55%,#7fa9d6)}
 .loc.cloud{background:linear-gradient(135deg,#4a76ad,#6390c6 55%,#8fb2d9)}
 .loc.night{background:linear-gradient(135deg,#2c4586,#3f5da3 55%,#6a80c4)}
+/* a card with weather takes its place page's sky colour, and the same moving
+   sky is drawn on a canvas under the words (app.js cardSkyAdd) */
+.loc.sky-clear{background:linear-gradient(180deg,#2f72c4,#4f97e0 55%,#86c0ee)}
+.loc.sky-cloud{background:linear-gradient(180deg,#557dae,#7295c2 55%,#93aed3)}
+.loc.sky-over{background:linear-gradient(180deg,#647384,#7d8a99 55%,#98a3b0)}
+.loc.sky-rain{background:linear-gradient(180deg,#4a5767,#5f6c7b 55%,#788491)}
+.loc.sky-storm{background:linear-gradient(180deg,#2c3441,#3f4855 55%,#56606c)}
+.loc.sky-night{background:linear-gradient(180deg,#1a2a5c,#2c407e 55%,#44579b)}
+.loc.sky-night-over{background:linear-gradient(180deg,#1d222b,#282e39 55%,#353c48)}
+.loc.sky-night-rain{background:linear-gradient(180deg,#161a21,#20252e 55%,#2b313b)}
+.loc-sky{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.loc > :not(.loc-sky){position:relative;z-index:1}
 .loc-top{display:flex;gap:12px;align-items:flex-start}
 .loc-name{flex:1;min-width:0}
 .loc-name h2{margin:0;font-size:25px;font-weight:700;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
