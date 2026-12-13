@@ -194,49 +194,65 @@ function acctSync(){
 
 function acctParse(s, fallback){ try{ const v = JSON.parse(s); return v && typeof v === 'object' ? v : fallback; }catch(e){ return fallback; } }
 
+/* One sync is one Firestore transaction: read the account, merge it with
+   this phone, write the result. If another phone writes the account between
+   the read and the write, Firestore runs the merge again on the newer copy
+   instead of letting this write cover the other phone's change. The merge
+   inside may run more than once, so it only works things out; this phone's
+   own list and settings change once, after the write has gone through. */
 async function acctRun(){
   const uid = acctAuth.currentUser.uid;
   const ref = acctFb.doc(acctDb, ACCT_COLLECTION, uid);
   acctSetState('syncing');
   try{
-    const snap = await acctFb.getDoc(ref);
     const m = acctMeta();
     const fresh = m.uid !== uid;     // the first sync of this account on this phone
-    let del = acctRead(ACCT_DEL) || {};
-    const dirty = fresh ? (S.locations.length > 0 || Object.keys(del).length > 0) : !!m.dirty;
-    let send = dirty, at = +m.syncedAt || 0;
-    let set = acctSetLocal().local;
-    if(snap.exists()){
-      const r = snap.data();
-      /* the settings are in the same document, so they are merged on every
-         sync; an account written before v3.47.0 has none and gets this phone's */
-      const sm = psMergeSettings(set, acctParse(r.settings || 'null', null));
-      if(Object.keys(sm.take).length) acctApplySet(sm.take, sm.merged);
-      if(sm.send) send = true;
-      set = sm.merged;
-      const rAt = +r.updatedAt || 0;
-      if(fresh || rAt > at){
-        const rp = acctParse(r.places, []), remote = Array.isArray(rp) ? rp : [];
-        del = psMergeDel(del, acctParse(r.del, {}), Date.now());
-        acctWrite(ACCT_DEL, del);
-        const theirs = cleanLocations(remote.filter(l => l && !(l.id in del)));
-        const list = cleanLocations(dirty ? psMergePlaces(S.locations, theirs, del, !fresh) : theirs);
-        if(psSig(list) !== psSig(S.locations)) acctApply(list);
-        if(psSig(list) !== psSig(theirs)) send = true;
-        at = rAt;
+    const del0 = acctRead(ACCT_DEL) || {};
+    const dirty = fresh ? (S.locations.length > 0 || Object.keys(del0).length > 0) : !!m.dirty;
+    const set0 = acctSetLocal().local;
+    const mine = acctRev;
+    const plan = await acctFb.runTransaction(acctDb, async tx => {
+      const snap = await tx.get(ref);
+      let send = dirty, at = +m.syncedAt || 0, del = del0, list = S.locations, set = set0, take = null, placesIn = false;
+      if(snap.exists()){
+        const r = snap.data();
+        /* the settings are in the same document, so they are merged on every
+           sync; an account written before v3.47.0 has none and gets this phone's */
+        const sm = psMergeSettings(set0, acctParse(r.settings || 'null', null));
+        if(Object.keys(sm.take).length) take = sm.take;
+        if(sm.send) send = true;
+        set = sm.merged;
+        const rAt = +r.updatedAt || 0;
+        if(fresh || rAt > at){
+          const rp = acctParse(r.places, []), remote = Array.isArray(rp) ? rp : [];
+          del = psMergeDel(del0, acctParse(r.del, {}), Date.now());
+          const theirs = cleanLocations(remote.filter(l => l && !(l.id in del)));
+          list = cleanLocations(dirty ? psMergePlaces(S.locations, theirs, del, !fresh) : theirs);
+          placesIn = true;
+          if(psSig(list) !== psSig(theirs)) send = true;
+          at = rAt;
+        }
+      }else{
+        send = true;
       }
-    }else{
-      send = true;
+      let stamp = at;
+      if(send){
+        stamp = Math.max(Date.now(), at + 1);
+        tx.set(ref, {places:JSON.stringify(list), del:JSON.stringify(del),
+                     settings:JSON.stringify(set), updatedAt:stamp, app:'comparecast'});
+      }
+      return {send, stamp, del, list, set, take, placesIn};
+    });
+    /* a change made on this phone while the sync ran still needs sending;
+       taking the account's own list and settings below is not such a change */
+    const changedHere = acctRev !== mine;
+    /* the write is in: now this phone takes what came from the account */
+    if(plan.take) acctApplySet(plan.take, plan.set);
+    if(plan.placesIn){
+      acctWrite(ACCT_DEL, plan.del);
+      if(psSig(plan.list) !== psSig(S.locations)) acctApply(plan.list);
     }
-    if(send){
-      const mine = acctRev;
-      const stamp = Math.max(Date.now(), at + 1);
-      await acctFb.setDoc(ref, {places:JSON.stringify(S.locations), del:JSON.stringify(acctRead(ACCT_DEL) || {}),
-                                settings:JSON.stringify(set), updatedAt:stamp, app:'comparecast'});
-      acctWrite(ACCT_META, {uid, syncedAt:stamp, dirty:acctRev !== mine, sig:psSig(S.locations)});
-    }else{
-      acctWrite(ACCT_META, {uid, syncedAt:at, dirty:false, sig:psSig(S.locations)});
-    }
+    acctWrite(ACCT_META, {uid, syncedAt:plan.stamp, dirty:changedHere, sig:psSig(S.locations)});
     try{ localStorage.setItem(ACCT_LAST, String(Date.now())); }catch(e){}
     acctSetState('synced');
   }catch(e){

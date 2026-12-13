@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.52.3';
+const APP_VERSION = '3.53.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,13 @@ const APP_VERSION = '3.52.3';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.53.0', date:'2026-12-13', time:'12:49',
+   zh:['两部手机几乎同时改地点或设定时，两边的改动都会留在 Google 帐号里。以前后同步的那部可能把另一部刚加的地点盖掉。',
+       '如果浏览器自己换了推送订阅，App 会马上把新的交给提醒服务器，不用等你下次打开 App。目前只有 Android 的 Chrome 这类浏览器会这样做，iPhone 还不支持。'],
+   en:['When two phones change places or settings at almost the same moment, both changes now stay in your Google account. Before, the phone that synced second could overwrite a place the other had just added.',
+       'If the browser replaces this phone’s push subscription by itself, the app now sends the new one to the reminder server straight away instead of waiting until you next open the app. Browsers such as Chrome on Android do this; iPhone does not support it yet.'],
+   ms:['Apabila dua telefon menukar tempat atau tetapan hampir serentak, kedua-dua perubahan kini kekal dalam akaun Google anda. Sebelum ini, telefon yang menyegerak kemudian boleh menimpa tempat yang baru ditambah oleh telefon lain.',
+       'Jika pelayar menukar langganan pemberitahuan telefon ini dengan sendirinya, aplikasi kini terus menghantar yang baharu kepada pelayan peringatan tanpa menunggu anda membuka aplikasi lagi. Pelayar seperti Chrome di Android berbuat begini; iPhone belum menyokongnya.']},
   {v:'3.52.3', date:'2026-12-13', time:'10:42',
    zh:['“使用说明与关于”里的版本时间，现在和设置里的版本卡片一样，用马来西亚时间的发布时间，两边不会再差几分钟或差几个小时。',
        '在一个地点开着的时候点了提醒，或从已关掉的页面打开地点，按返回不会再要多按一次。更新后重新打开 App 也一样。',
@@ -5892,6 +5899,29 @@ const b64ToBytes = b64 => {
   const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
   return Uint8Array.from(raw, c => c.charCodeAt(0));
 };
+/* The last registration the worker on the server accepted, kept where the
+   service worker can read it: if the browser swaps this phone's push
+   subscription while the app is closed, sw.js sends the new one in this
+   body's place straight away (its 'pushsubscriptionchange'). Cleared when
+   reminders are withdrawn, so a phone that turned them off is not signed up
+   again behind its back. */
+function pushRegStore(v){
+  return new Promise(res => {
+    try{
+      const o = indexedDB.open('myforecast-push', 1);
+      o.onupgradeneeded = () => o.result.createObjectStore('reg');
+      o.onerror = () => res(false);
+      o.onsuccess = () => {
+        try{
+          const db = o.result, tx = db.transaction('reg', 'readwrite'), st = tx.objectStore('reg');
+          if(v) st.put(v, 'last'); else st.delete('last');
+          tx.oncomplete = () => { db.close(); res(true); };
+          tx.onerror = () => { db.close(); res(false); };
+        }catch(e){ res(false); }
+      };
+    }catch(e){ res(false); }
+  });
+}
 const bytesToB64 = buf => btoa(String.fromCharCode.apply(null, new Uint8Array(buf)))
   .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
@@ -5925,6 +5955,7 @@ async function syncPush(){
       const old = await reg.pushManager.getSubscription();
       if(old) await old.unsubscribe();
       await withdrawDevice();
+      await pushRegStore(null);
     }catch(e){
       lastSyncError = (e && e.message) || 'withdraw';
       retrySync();
@@ -5942,7 +5973,7 @@ async function syncPush(){
   /* with no plot to report on, a phone still registers if it wants to hear
      about new versions */
   if(!blocks.length && !S.notify.app && !S.notify.board){
-    try{ await withdrawDevice(); }
+    try{ await withdrawDevice(); await pushRegStore(null); }
     catch(e){
       lastSyncError = (e && e.message) || 'withdraw';
       retrySync();
@@ -5997,6 +6028,7 @@ async function syncPush(){
       if(res.status >= 500) retrySync();
       return done('http' + res.status);
     }
+    await pushRegStore({api:PUSH_API, vapid:VAPID_PUBLIC, body});
     lastSyncError = '';
     syncRetries = 0;
     return done(blocks.length ? 'synced' : 'noblocks');

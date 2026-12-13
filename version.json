@@ -1,6 +1,23 @@
 {
- "v": "3.52.3",
+ "v": "3.53.0",
  "releases": [
+  {
+   "v": "3.53.0",
+   "date": "2026-12-13",
+   "time": "12:49",
+   "zh": [
+    "两部手机几乎同时改地点或设定时，两边的改动都会留在 Google 帐号里。以前后同步的那部可能把另一部刚加的地点盖掉。",
+    "如果浏览器自己换了推送订阅，App 会马上把新的交给提醒服务器，不用等你下次打开 App。目前只有 Android 的 Chrome 这类浏览器会这样做，iPhone 还不支持。"
+   ],
+   "en": [
+    "When two phones change places or settings at almost the same moment, both changes now stay in your Google account. Before, the phone that synced second could overwrite a place the other had just added.",
+    "If the browser replaces this phone’s push subscription by itself, the app now sends the new one to the reminder server straight away instead of waiting until you next open the app. Browsers such as Chrome on Android do this; iPhone does not support it yet."
+   ],
+   "ms": [
+    "Apabila dua telefon menukar tempat atau tetapan hampir serentak, kedua-dua perubahan kini kekal dalam akaun Google anda. Sebelum ini, telefon yang menyegerak kemudian boleh menimpa tempat yang baru ditambah oleh telefon lain.",
+    "Jika pelayar menukar langganan pemberitahuan telefon ini dengan sendirinya, aplikasi kini terus menghantar yang baharu kepada pelayan peringatan tanpa menunggu anda membuka aplikasi lagi. Pelayar seperti Chrome di Android berbuat begini; iPhone belum menyokongnya."
+   ]
+  },
   {
    "v": "3.52.3",
    "date": "2026-12-13",
@@ -121,32 +138,6 @@
     "Aplikasi ini kini bernama MYForecast. Tajuk, nama di skrin utama, pemberitahuan, perkongsian dan kad versi dalam Tetapan semuanya menggunakan nama baharu.",
     "Alamatnya kini bryanwoo988.github.io/MYForecast/, dan kod QR serta pautan kongsi di bahagian bawah Tetapan menghala ke situ.",
     "Buang ikon lama di skrin utama dan tambah alamat baharu ke skrin utama. Dalam ikon baharu, benarkan pemberitahuan semula dan log masuk dengan Google, dan tempat serta tetapan anda kembali dengan sendirinya."
-   ]
-  },
-  {
-   "v": "3.48.0",
-   "date": "2026-12-13",
-   "time": "06:27",
-   "zh": [
-    "设置页重新整理，学 Bible app：每一区的标题放在卡片上面，顺序是 账户、版本、提醒和排版、天气模式、单位、语言、关于、分享。常用的提醒和排版放到前面，两个模式设定合成一张卡。没有拿掉任何设定。",
-    "设置最上面的账户改成和 Bible app 一样：头像、名字和电邮旁边显示“已同步”；“立即同步”下面写着上次同步的日期和时间，以及同步哪些东西；登出前会先问你一次。",
-    "版本也改成一张卡片：CompareCast 的图标、版本号、发布的日期和时间，右边显示“已是最新”或“更新”。点一下会马上检查有没有新版本。下面的“更新内容”可以看每一版改了什么。",
-    "设置最下面加了“分享这个 App”：二维码、网址和“分享 App 链接”按钮，别人用手机相机扫一下就能打开。",
-    "你选的默认模型现在也会跟着帐号同步。"
-   ],
-   "en": [
-    "Settings is reorganised like the Bible app: each section’s title sits above its card, in this order: account, version, reminders and layout, weather models, units, language, about, share. Reminders and layout, the ones changed most, come first, and the two model settings share one card. No setting was removed.",
-    "The account at the top of Settings now looks like the Bible app’s: your picture, name and email with “Synced” beside them; under “Sync now”, the date and time of the last sync and what syncs; and signing out asks you first.",
-    "The version is now a card too: the CompareCast icon, the version number, the date and time it was published, and “Up to date” or “Update” on the right. Tap it to check for a new version straight away. “What’s new” below it shows what changed in each version.",
-    "Settings now ends with “Share this app”: a QR code, the address and a “Share the app link” button, so others can open it by scanning with a phone camera.",
-    "The default model you choose now syncs with your account too."
-   ],
-   "ms": [
-    "Tetapan disusun semula seperti aplikasi Bible: tajuk setiap bahagian di atas kadnya, mengikut susunan ini: akaun, versi, peringatan dan susun atur, model cuaca, unit, bahasa, perihal, kongsi. Peringatan dan susun atur, yang paling kerap ditukar, didahulukan, dan dua tetapan model berkongsi satu kad. Tiada tetapan dibuang.",
-    "Akaun di bahagian atas Tetapan kini seperti dalam aplikasi Bible: gambar, nama dan e-mel anda dengan “Diselaraskan” di sebelahnya; di bawah “Selaraskan”, tarikh dan masa penyelarasan terakhir dan apa yang diselaraskan; dan log keluar bertanya dahulu.",
-    "Versi kini juga sekeping kad: ikon CompareCast, nombor versi, tarikh dan masa ia diterbitkan, dan “Terkini” atau “Kemas kini” di sebelah kanan. Ketik untuk menyemak versi baharu dengan segera. “Apa yang baharu” di bawahnya menunjukkan apa yang berubah dalam setiap versi.",
-    "Tetapan kini diakhiri dengan “Kongsi aplikasi ini”: kod QR, alamat dan butang “Kongsi pautan aplikasi”, supaya orang lain boleh membukanya dengan mengimbas menggunakan kamera telefon.",
-    "Model lalai yang anda pilih kini turut diselaraskan dengan akaun anda."
    ]
   }
  ]

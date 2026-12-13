@@ -180,6 +180,72 @@ self.addEventListener('push', e => {
   })]));
 });
 
+/* ---- a push subscription the phone replaced ----
+   A browser can end a push subscription by itself and start a new one (a
+   renewed key, a reset of the push service). The worker on the server kept
+   only the old address, so reminders stopped until the app was next opened
+   and registered again. The page keeps a copy of its last registration in
+   IndexedDB (app.js syncPush); here the new address goes to the server in
+   its place, right away. It is the page's own body, so the plots, times and
+   language stay as they were. */
+const PUSH_DB = 'myforecast-push', PUSH_STORE = 'reg', PUSH_KEY = 'last';
+function pushRegGet(){
+  return new Promise(res => {
+    try{
+      const o = indexedDB.open(PUSH_DB, 1);
+      o.onupgradeneeded = () => o.result.createObjectStore(PUSH_STORE);
+      o.onerror = () => res(null);
+      o.onsuccess = () => {
+        try{
+          const db = o.result, q = db.transaction(PUSH_STORE).objectStore(PUSH_STORE).get(PUSH_KEY);
+          q.onsuccess = () => { db.close(); res(q.result || null); };
+          q.onerror = () => { db.close(); res(null); };
+        }catch(e){ res(null); }
+      };
+    }catch(e){ res(null); }
+  });
+}
+function pushRegPut(v){
+  return new Promise(res => {
+    try{
+      const o = indexedDB.open(PUSH_DB, 1);
+      o.onupgradeneeded = () => o.result.createObjectStore(PUSH_STORE);
+      o.onerror = () => res(false);
+      o.onsuccess = () => {
+        try{
+          const db = o.result, tx = db.transaction(PUSH_STORE, 'readwrite');
+          tx.objectStore(PUSH_STORE).put(v, PUSH_KEY);
+          tx.oncomplete = () => { db.close(); res(true); };
+          tx.onerror = () => { db.close(); res(false); };
+        }catch(e){ res(false); }
+      };
+    }catch(e){ res(false); }
+  });
+}
+const swB64ToBytes = b64 => {
+  const pad = '='.repeat((4 - b64.length % 4) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+};
+async function pushResubscribe(e){
+  const rec = await pushRegGet();
+  /* no copy: reminders are off here, or the page has not registered since
+     this version; the next registration from the page carries the new one */
+  if(!rec || !rec.body || !rec.api || !rec.vapid) return;
+  let sub = e && e.newSubscription;
+  if(!sub) sub = await self.registration.pushManager.getSubscription();
+  if(!sub) sub = await self.registration.pushManager.subscribe(
+    {userVisibleOnly:true, applicationServerKey:swB64ToBytes(rec.vapid)});
+  const keys = (sub.toJSON && sub.toJSON().keys) || {};
+  if(rec.body.sub && rec.body.sub.endpoint === sub.endpoint) return;
+  const body = Object.assign({}, rec.body, {sub:{endpoint:sub.endpoint, keys:{p256dh:keys.p256dh, auth:keys.auth}}});
+  const res = await fetch(rec.api + '/sub', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if(res.ok) await pushRegPut(Object.assign({}, rec, {body}));
+}
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil(pushResubscribe(e).catch(() => {}));
+});
+
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const data = e.notification.data || {}, loc = data.loc || '';
