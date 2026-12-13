@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.55.2';
+const APP_VERSION = '3.55.3';
 
 /* What changed, per release.
 
@@ -16,6 +16,19 @@ const APP_VERSION = '3.55.2';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.55.3', date:'2026-12-13', time:'16:27',
+   zh:['更快、更省电：用 Best Match 的地点卡片，每张只向天气服务器发一个请求，以前是两个，所以打开 app 时的请求少了一半。',
+       '首页卡片的天气数字更新时，背景的云和雨会接着动，不再整片重新开始；卡片内容没变时（例如雷达到了但天气一样），卡片完全不重画。',
+       '设置里的全屏页面（提醒、版面、设置页）打开时，后面看不见的卡片动画会暂停，关掉后再继续。',
+       '地点页往下滑时少做一次版面计算，滑动更顺。'],
+   en:['Faster and lighter on battery: a place card using Best Match now makes one request to the weather service instead of two, so opening the app sends half as many.',
+       'When a card’s figures update, its moving clouds and rain carry on instead of starting over; a card whose content has not changed (the radar arriving with the same weather, say) is not redrawn at all.',
+       'The card animations pause while a full-screen page from Settings (reminders, layout, a settings page) covers them, and carry on when it closes.',
+       'Scrolling a place page does one less layout pass per step, so it scrolls more smoothly.'],
+   ms:['Lebih pantas dan jimat bateri: kad tempat yang menggunakan Best Match kini membuat satu permintaan kepada perkhidmatan cuaca, bukan dua, jadi membuka aplikasi menghantar separuh permintaan.',
+       'Apabila angka kad dikemas kini, awan dan hujan yang bergerak terus bergerak, tidak bermula semula; kad yang kandungannya tidak berubah (contohnya radar tiba dengan cuaca yang sama) tidak dilukis semula langsung.',
+       'Animasi kad berhenti seketika semasa halaman skrin penuh dari Tetapan (peringatan, susun atur, halaman tetapan) menutupnya, dan bersambung apabila ditutup.',
+       'Menatal halaman tempat membuat satu kiraan susun atur kurang setiap langkah, jadi tatalan lebih lancar.']},
   {v:'3.55.2', date:'2026-12-13', time:'15:57',
    zh:['首页卡片上的“实时 · 雷达”标签移到右上角天气图标下面。雷达只决定图标和背景动画；“几点可能下雨”那句是模型预报，原来标签放在那句下面，看起来像那句也来自雷达。'],
    en:['On the home cards, the “Live · Radar” label now sits under the weather icon at the top right. Radar decides only the icon and the moving sky; the “Rain possible from…” line is the model’s forecast, and the label under it made it look as if that line came from radar.'],
@@ -1472,6 +1485,20 @@ async function fullOrLite(loc, days, full, lite, ms){
    can say when rain is coming. The chance of rain comes from Best Match,
    as on the detail page; the card still loads without it. */
 async function getSummary(loc){
+  /* With Best Match as the card's model, the chance of rain and the cloud
+     cover come in the same request: one call a card instead of two. */
+  if((loc.model || S.defaultModel) === 'best_match'){
+    const j = await fullOrLite(loc, '2',
+      {current:SAFE_CURRENT + ',cloud_cover', hourly:'weather_code,precipitation,precipitation_probability',
+       daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum'},
+      {current:MIN_CURRENT, hourly:'precipitation', daily:MIN_DAILY});
+    if(j && typeof j === 'object'){
+      const h = j.hourly, c = j.current;
+      if(h && Array.isArray(h.precipitation_probability)) j._prob = probByTime(h.time, h.precipitation_probability);
+      if(c && nz(c.cloud_cover)) j._cc = c.cloud_cover;
+    }
+    return j;
+  }
   const [main, ex] = await Promise.allSettled([
     fullOrLite(loc, '2',
       {current:SAFE_CURRENT, hourly:'weather_code,precipitation',
@@ -1763,10 +1790,24 @@ function cardRadar(){
   if(!S.locations.some(l => fcLatLonPx(l.lat, l.lon, OVL_LAT0, OVL_LON0, OVL_PX_LAT, OVL_PX_LON, OVL_MAP_W, OVL_MAP_H))) return;
   radarNowcast().then(() => S.locations.forEach(l => { updateCard(l.id); updatePin(l.id); })).catch(() => {});
 }
-function makeCard(l){
-  const node = el(cardHTML(l));
+function makeCard(l, prev, html){
+  html = html || cardHTML(l);
+  const node = el(html);
+  node._html = html;
   node.addEventListener('click', () => openDetail(l.id));
-  if(node.dataset.sky) cardSkyAdd(node);
+  if(node.dataset.sky){
+    /* the same sky as the card it replaces: its canvas and clouds carry on,
+       instead of a new sky starting from scratch every time a figure lands */
+    const o = prev && prev._sky, cv = node.querySelector('canvas.loc-sky');
+    if(o && cv && prev.dataset.sky === node.dataset.sky){
+      cv.replaceWith(o.cv); node._sky = o;
+      if(CSKY.io){ CSKY.io.unobserve(prev); CSKY.io.observe(node); }
+      if(CSKY.vis.delete(prev)){ CSKY.vis.add(node); cardSkyRun(); }
+    } else {
+      if(o){ cardSkyDrop(prev); if(CSKY.io) CSKY.io.unobserve(prev); }
+      cardSkyAdd(node);
+    }
+  } else if(prev && prev._sky){ cardSkyDrop(prev); if(CSKY.io) CSKY.io.unobserve(prev); }
   return node;
 }
 function renderList(){
@@ -1803,7 +1844,11 @@ function updateCard(id){
      handler holds a dead element, and the drop silently does nothing. A pull
      to refresh followed by a drag hits this every time, so the refresh waits. */
   if(drag && drag.on && drag.card === old){ deferredCards.add(id); return; }
-  old.replaceWith(makeCard(l));
+  /* nothing on the card changed (the radar arriving with the same weather,
+     say): the card is left alone */
+  const html = cardHTML(l);
+  if(old._html === html) return;
+  old.replaceWith(makeCard(l, old, html));
 }
 
 function flushDeferredCards(){
@@ -3181,8 +3226,11 @@ let detailSeq = 0;
    turns solid only while it is stuck under the bar (see .d-bar::before, .d-days) */
 function detailChrome(){
   const page = $('#detail'), dd = page.querySelector('.d-days'), bar = page.querySelector('.d-bar');
-  page.classList.toggle('scrolled', page.scrollTop > 4);
-  if(dd && bar) dd.classList.toggle('stuck', dd.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom + 1);
+  /* layout read first, classes written after: reading after a write made
+     the browser lay the page out again on every scroll event */
+  const top = page.scrollTop, stuck = dd && bar ? dd.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom + 1 : null;
+  page.classList.toggle('scrolled', top > 4);
+  if(stuck !== null) dd.classList.toggle('stuck', stuck);
 }
 $('#detail').addEventListener('scroll', detailChrome, {passive:true});
 function openDetail(id, fromSheet){
@@ -3546,7 +3594,8 @@ function cardSkyDrop(node){
 }
 function cardSkyLive(){
   const p = $('#pane-saved'), d = $('#detail');
-  return CSKY.vis.size && !skyReduce() && !document.hidden && !(d && d.classList.contains('on')) &&
+  const covered = ['#notify', '#layout', '#setpage'].some(id => { const x = $(id); return x && x.classList.contains('on'); });
+  return CSKY.vis.size && !skyReduce() && !document.hidden && !(d && d.classList.contains('on')) && !covered &&
     !!(p && p.classList.contains('on'));
 }
 function cardSkyRun(){
@@ -5583,6 +5632,7 @@ function openNotify(){
 }
 function closeNotify(){
   $('#notify').classList.remove('on');
+  cardSkyKick();
   document.body.style.overflow = '';
   if(openSheetId === '#sheet-set') drawSettings();
 }
@@ -5610,6 +5660,7 @@ function openLayout(){
 }
 function closeLayout(){
   $('#layout').classList.remove('on');
+  cardSkyKick();
   document.body.style.overflow = '';
   if(openSheetId === '#sheet-set') drawSettings();
 }
@@ -6440,6 +6491,7 @@ function openSetPage(kind){
 }
 function closeSetPage(){
   $('#setpage').classList.remove('on');
+  cardSkyKick();
   document.body.style.overflow = '';
 }
 function exitSetPage(){
