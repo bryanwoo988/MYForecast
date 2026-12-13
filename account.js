@@ -273,7 +273,7 @@ function acctStart(){
   let back = false;
   try{ back = !!sessionStorage.getItem(ACCT_REDIRECT); }catch(e){}
   /* signed in before, or back from Google's sign-in page */
-  if((acctUser() || back) && acctOnline()) acctFirebase().catch(() => acctSetState('offline'));
+  if((acctUser() || back) && acctOnline()) acctFirebase().catch(() => acctSetState(acctOnline() ? 'error' : 'offline'));
   if(acctUser() && !acctOnline()) acctSetState('offline');
   addEventListener('online', () => { if(acctUser()) acctFirebase().then(() => acctSync()).catch(() => {}); });
   addEventListener('offline', () => { if(acctUser()) acctSetState('offline'); });

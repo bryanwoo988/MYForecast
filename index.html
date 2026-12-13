@@ -294,27 +294,52 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .g-btn:disabled{opacity:.55}
 .g-btn:active{transform:scale(.98)}
 .g-logo{flex:0 0 auto}
-.wl{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;overflow-y:auto;
-  padding:calc(14px + env(safe-area-inset-top)) 26px calc(22px + env(safe-area-inset-bottom));
-  background:radial-gradient(120% 70% at 50% 18%,#2a3a86 0%,rgba(42,58,134,0) 62%),linear-gradient(180deg,#0e1430 0%,#151d45 55%,#1b2658 100%);
+/* Welcome, laid out like the Bible app's: icon and name on the background,
+   one language button at the top right with a small menu, and a sheet that
+   slides up from the bottom with the sign-in choices. */
+.wl{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 22%,#2a3a86 0%,rgba(42,58,134,0) 62%),linear-gradient(180deg,#0e1430 0%,#151d45 55%,#1b2658 100%);
   color:#fff;opacity:0;transition:opacity .3s ease,transform .3s ease}
 .wl.on{opacity:1}
 .wl.away{opacity:0;transform:translateY(18px)}
-.wl-lang{display:flex;justify-content:flex-end;gap:6px}
-.wl-lang button{padding:7px 12px;border-radius:16px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}
-.wl-lang button.on{background:rgba(255,255,255,.92);color:#141b3d}
-.wl-hero{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 0 18px}
-.wl-hero img{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:sp-in .6s cubic-bezier(.2,.8,.3,1) both}
-.wl-hero h2{margin:22px 0 6px;font-size:30px;font-weight:700;letter-spacing:.3px;animation:sp-up .6s .08s cubic-bezier(.2,.8,.3,1) both}
-.wl-hero p{margin:0;font-size:16.5px;color:rgba(255,255,255,.72);animation:sp-up .6s .14s cubic-bezier(.2,.8,.3,1) both}
-.wl-list{list-style:none;margin:0 auto 26px;padding:0;width:100%;max-width:360px;animation:sp-up .6s .2s cubic-bezier(.2,.8,.3,1) both}
-.wl-list li{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16px;line-height:1.35}
-.wl-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
-.wl-ic svg{width:22px;height:22px;fill:none;stroke:#9fd4ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.wl-act{width:100%;max-width:360px;margin:0 auto;animation:sp-up .6s .26s cubic-bezier(.2,.8,.3,1) both}
-.wl-skip{display:block;width:100%;min-height:48px;margin-top:10px;font-size:16px;font-weight:600;color:rgba(255,255,255,.82)}
-.wl-off{margin:10px 0 0;font-size:13.5px;color:#ffd27a;text-align:center}
-.wl-fine{margin:12px 4px 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.5);text-align:center}
+.wl-lang{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));right:16px;display:flex;align-items:center;gap:6px;
+  height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:15px;font-weight:700}
+.wl-lang svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.wl-lang b{font-size:12px;opacity:.85}
+.wl-dim{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.25)}
+.wl-menu{position:absolute;z-index:4;top:calc(56px + env(safe-area-inset-top));right:16px;width:210px;padding:6px;border-radius:18px;
+  background:#232a4d;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.wl-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 14px;border-radius:12px;
+  font-size:16px;font-weight:600;color:#fff}
+.wl-menu button.on{background:rgba(111,194,255,.16);color:#9fd4ff}
+.wl-hero{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(56px + env(safe-area-inset-top)) 24px 24px}
+.wl-rings{position:absolute;left:50%;top:calc(50% + 16px - 40px);pointer-events:none}
+.wl-rings i{position:absolute;left:0;top:0;border:1.5px solid rgba(255,255,255,.1);border-radius:50%;transform:translate(-50%,-50%);
+  animation:wl-pulse 2.4s ease-in-out infinite}
+.wl-rings i:nth-child(2){animation-delay:.2s}.wl-rings i:nth-child(3){animation-delay:.4s}.wl-rings i:nth-child(4){animation-delay:.6s}
+@keyframes wl-pulse{50%{border-color:rgba(255,255,255,.2)}}
+.wl-hero img{position:relative;width:104px;height:104px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:sp-in .6s cubic-bezier(.2,.8,.3,1) both}
+.wl-hero h1{position:relative;margin:20px 0 6px;font-size:30px;font-weight:800;letter-spacing:.3px}
+.wl-hero p{position:relative;margin:0;font-size:15.5px;color:rgba(255,255,255,.75)}
+.wl-card{flex:none;width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;
+  padding:26px 24px calc(22px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:#1c2348;
+  box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:wl-sheet .45s cubic-bezier(.2,.9,.25,1)}
+.wl-card.still{animation:none}
+@keyframes wl-sheet{from{transform:translateY(100%)}}
+.wl-card h2{margin:0 0 6px;font-size:24px;font-weight:800}
+.wl-lead{margin:0 0 20px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.72)}
+.wl-g{min-height:54px;border-radius:16px;font-size:17px}
+.wl-sub{margin:8px 0 0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.55);text-align:center}
+.wl-off{margin:8px 0 0;font-size:13.5px;color:#ffd27a;text-align:center}
+.wl-or{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:13px;color:rgba(255,255,255,.5)}
+.wl-or::before,.wl-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.wl-skip{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;
+  background:rgba(255,255,255,.09);font-size:17px;font-weight:700;color:#fff}
+.wl-skip:active{transform:scale(.98)}
+.wl-fine{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.5);text-align:center}
+@media (max-height:700px){.wl-hero img{width:76px;height:76px;border-radius:20px}.wl-hero h1{margin-top:12px;font-size:24px}.wl-hero p{display:none}}
 .acct-err{margin:8px 2px 0;font-size:13.5px;line-height:1.45;color:#ffc2b8}
 .acct{margin:-16px -16px -8px}
 #acct-box{overflow:hidden}

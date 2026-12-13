@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.49.0';
+const APP_VERSION = '3.50.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.49.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.50.0', date:'2026-12-13', time:'09:54',
+   zh:['欢迎页改成和 Bible app 一样的排法：上面是图标和 MYForecast，右上角一个语言按钮，按一下会跳出中文、English、Bahasa Melayu 让你选；下面一张卡片从底部滑上来，有“使用 Google 登录”、“或”，和“先不登录，直接开始”。', '登录服务一时连不上、但手机其实有网络时，账户不会再写“离线”，而是写“这次没同步成功，稍后会再试”。'],
+   en:['The welcome page now follows the Bible app: the icon and MYForecast at the top, one language button at the top right that opens a menu with 中文, English and Bahasa Melayu, and a card that slides up from the bottom with Continue with Google, \u201cor\u201d, and Start without signing in.', 'If the sign-in service can\u2019t be reached while the phone is online, the account no longer says \u201cOffline\u201d; it says the sync didn\u2019t work this time and will try again.'],
+   ms:['Halaman alu-aluan kini mengikut aplikasi Bible: ikon dan MYForecast di atas, satu butang bahasa di penjuru kanan atas yang membuka menu 中文, English dan Bahasa Melayu, dan kad yang naik dari bawah dengan Teruskan dengan Google, \u201catau\u201d, dan Mula tanpa log masuk.', 'Jika perkhidmatan log masuk tidak dapat dicapai semasa telefon dalam talian, akaun tidak lagi menulis \u201cLuar talian\u201d; ia menulis penyelarasan tidak berjaya kali ini dan akan cuba lagi.']},
   {v:'3.49.0', date:'2026-12-13', time:'06:36',
    zh:['App 改名叫 MYForecast。标题、主屏幕名字、通知、分享和设置里的版本卡片都换成新名字。', '网址也换成 bryanwoo988.github.io/MYForecast/，设置最下面的二维码和分享链接都是新网址。', '主屏幕上的旧图标请删掉，用新网址重新加到主屏幕。新图标要重新允许通知，然后登录 Google，你的地点和设定会自动回来。'],
    en:['The app is now called MYForecast. The title, home screen name, notifications, sharing and the version card in Settings all use the new name.', 'The address is now bryanwoo988.github.io/MYForecast/, and the QR code and share link at the bottom of Settings point to it.', 'Remove the old home screen icon and add the new address to your home screen. In the new icon, allow notifications again and sign in with Google, and your places and settings come back by themselves.'],
@@ -700,8 +704,8 @@ zh:{
   syncWhat:'地点、提醒、排版、单位、模型', lastSync:w => '上次同步 ' + w, notSynced:'还没同步', stOk:'已同步', stBusy:'同步中', stOff:'离线', stErr:'未同步', stDenied:'未开通', outAskT:'要登出吗？', outAsk:'这支手机上的地点和设定会留着。用同一个 Google 帐号再登录，就会继续同步。', outNo:'取消',
   syncing:'同步中…', synced:'地点已同步', syncOffline:'没有网络，联网后会同步', syncError:'这次没同步成功，稍后会再试', syncDenied:'云端还没开通，地点先存在这支手机', syncOn:'同步已开启',
   signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInSlow:'Google 太久没有回应。请再点一次按钮试试。', signInBlocked:'手机挡住了 Google 登录窗口。请再点一次按钮。', signInOffline:'要联网才能登录',
-  wTag:'各家气象预报，并排比较', wB1:'换手机也找得回你存的地点', wB2:'每支手机自动同步', wB3:'不登录也能照常使用', wSkip:'先不登录', wWait:'正在打开 Google…',
-  wFine:'登录只用来同步你存的地点，之后可以在「设置」里登出。',
+  wTag:'各家气象预报，并排比较', wWait:'正在打开 Google…',
+  wTitle:'欢迎', wLead:'全球各家气象模式的预报并排比较，还可以按地块设定下雨提醒。', wGSub:'你存的地点、提醒和排版会在每支手机之间同步', wOr:'或', wGuest:'先不登录，直接开始', wFoot:'之后也可以在「设置」里登录或登出。',
   airTitle:'空气质量', airLv:['良好','中等','对敏感人群不健康','不健康','非常不健康','危险'], airMax:v => '今天最高 ' + v,
   airFail:'暂时读不到空气质量', airSrc:'Open-Meteo 空气质量 · CAMS 模式。用美国 AQI 标准，跟大马的 API 指数不完全一样',
   rainFrom:h => h + ' 起可能有雨', rainToday:'今日降雨', rainChance:'降雨机率', rainChanceMax:'最高降雨机率', uv:'紫外线', uvMax:'最高紫外线', dir:'风向', sunrise:'日出', sunset:'日落',
@@ -856,8 +860,8 @@ en:{
   syncWhat:'places, reminders, layout, units, models', lastSync:w => 'Last synced ' + w, notSynced:'Not synced yet', stOk:'Synced', stBusy:'Syncing', stOff:'Offline', stErr:'Not synced', stDenied:'Not set up', outAskT:'Sign out?', outAsk:'Your places and settings stay on this phone. Sign in again with the same Google account to sync again.', outNo:'Cancel',
   syncing:'Syncing…', synced:'Places in sync', syncOffline:'Offline; will sync when back online', syncError:'Couldn\u2019t sync this time; will try again', syncDenied:'Cloud sync isn\u2019t switched on yet; places stay on this phone', syncOn:'Sync is on',
   signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInSlow:'Google took too long to answer. Tap the button to try again.', signInBlocked:'Your phone blocked the Google sign-in window. Tap the button again.', signInOffline:'You need a connection to sign in',
-  wTag:'Every forecast, side by side', wB1:'Your saved places come back on a new phone', wB2:'Kept in step on every phone you use', wB3:'Works just the same without signing in', wSkip:'Not now', wWait:'Opening Google…',
-  wFine:'Signing in is only used to sync your saved places. You can sign out any time in Settings.',
+  wTag:'Every forecast, side by side', wWait:'Opening Google…',
+  wTitle:'Welcome', wLead:'Forecasts from weather models around the world, side by side, with rain reminders for each plot.', wGSub:'Your saved places, reminders and layout stay in sync on every phone you use', wOr:'or', wGuest:'Start without signing in', wFoot:'You can sign in or out later in Settings.',
   airTitle:'Air quality', airLv:['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'], airMax:v => 'today\u2019s high ' + v,
   airFail:'Air quality not available right now', airSrc:'Open-Meteo air quality · CAMS model. US AQI scale, not quite the same as Malaysia\u2019s API',
   rainFrom:h => 'Rain possible from ' + h, rainToday:'Rain today', rainChance:'Rain chance', rainChanceMax:'Peak rain chance', uv:'UV index', uvMax:'Peak UV', dir:'Direction', sunrise:'Sunrise', sunset:'Sunset',
@@ -1012,8 +1016,8 @@ ms:{
   syncWhat:'lokasi, peringatan, susun atur, unit, model', lastSync:w => 'Terakhir diselaraskan ' + w, notSynced:'Belum diselaraskan', stOk:'Diselaraskan', stBusy:'Menyelaraskan', stOff:'Luar talian', stErr:'Tidak diselaraskan', stDenied:'Belum disediakan', outAskT:'Log keluar?', outAsk:'Lokasi dan tetapan anda kekal di telefon ini. Log masuk semula dengan akaun Google yang sama untuk menyelaraskan lagi.', outNo:'Batal',
   syncing:'Menyelaraskan…', synced:'Lokasi diselaraskan', syncOffline:'Tiada talian; akan diselaraskan apabila dalam talian', syncError:'Tidak dapat diselaraskan kali ini; akan cuba lagi', syncDenied:'Penyelarasan awan belum dihidupkan; lokasi kekal di telefon ini', syncOn:'Penyelarasan dihidupkan',
   signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInSlow:'Google terlalu lama menjawab. Ketik butang untuk cuba lagi.', signInBlocked:'Telefon anda menyekat tetingkap log masuk Google. Ketik butang sekali lagi.', signInOffline:'Perlu talian untuk log masuk',
-  wTag:'Semua ramalan, sebelah-menyebelah', wB1:'Lokasi simpanan anda kembali di telefon baharu', wB2:'Diselaraskan di setiap telefon anda', wB3:'Berfungsi sama tanpa log masuk', wSkip:'Bukan sekarang', wWait:'Membuka Google…',
-  wFine:'Log masuk hanya digunakan untuk menyelaraskan lokasi simpanan anda. Anda boleh log keluar bila-bila masa dalam Tetapan.',
+  wTag:'Semua ramalan, sebelah-menyebelah', wWait:'Membuka Google…',
+  wTitle:'Selamat datang', wLead:'Ramalan daripada model cuaca di seluruh dunia, bersebelahan, dengan peringatan hujan bagi setiap petak.', wGSub:'Tempat, peringatan dan susun atur anda kekal selaras di setiap telefon anda', wOr:'atau', wGuest:'Mula tanpa log masuk', wFoot:'Anda boleh log masuk atau keluar kemudian dalam Tetapan.',
   airTitle:'Kualiti udara', airLv:['Baik','Sederhana','Tidak sihat untuk golongan sensitif','Tidak sihat','Sangat tidak sihat','Berbahaya'], airMax:v => 'tertinggi hari ini ' + v,
   airFail:'Kualiti udara tidak dapat dibaca sekarang', airSrc:'Kualiti udara Open-Meteo · model CAMS. Skala AQI AS, tidak sama dengan IPU Malaysia',
   rainFrom:h => 'Mungkin hujan dari ' + h, rainToday:'Hujan hari ini', rainChance:'Peluang hujan', rainChanceMax:'Peluang hujan tertinggi', uv:'Indeks UV', uvMax:'UV tertinggi', dir:'Arah', sunrise:'Matahari naik', sunset:'Matahari turun',
@@ -6149,7 +6153,7 @@ function wireAcct(){
   const now = $('#acct-now');
   if(now) now.addEventListener('click', () => {
     if(!navigator.onLine){ acctSetState('offline'); return; }
-    acctFirebase().then(() => acctSync()).catch(() => acctSetState('offline'));
+    acctFirebase().then(() => acctSync()).catch(() => acctSetState(acctOnline() ? 'error' : 'offline'));
   });
   const inb = $('#acct-in');
   if(inb){ inb.addEventListener('click', () => acctTapSignIn(inb)); acctWarm(); }
@@ -6213,33 +6217,44 @@ acctListen(kind => {
    past it. The language can be chosen here too, so a first launch asks
    nothing else. */
 let welcomeFirst = false;
+/* Laid out like the Bible app's welcome: the icon and name on the app's own
+   background, one language button at the top right that opens a short menu,
+   and a sheet at the bottom with Google, "or", and starting without. */
+let welcomeMenu = false;
+const WL_LANGS = [['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']];
 function drawWelcome(){
   const w = $('#welcome'); if(!w) return;
   const off = navigator.onLine === false;
-  const ic = {
-    phone:'<path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/>',
-    sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/>',
-    ok:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>'
-  };
-  const row = (k, txt) => `<li><span class="wl-ic"><svg viewBox="0 0 24 24">${ic[k]}</svg></span><span>${esc(txt)}</span></li>`;
+  const cur = WL_LANGS.find(([k]) => k === S.lang) || WL_LANGS[1];
+  const globe = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+  const drawn = w.dataset.drawn === '1';
   w.innerHTML = `
-    <div class="wl-lang">${[['zh', '中文'], ['en', 'English'], ['ms', 'Melayu']].map(([k, n]) =>
-      `<button data-wlang="${k}" class="${S.lang === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <button class="wl-lang" id="wl-lang" aria-haspopup="true" aria-expanded="${welcomeMenu}">${globe}<span>${cur[1]}</span><b>\u25BE</b></button>
     <div class="wl-hero">
+      <div class="wl-rings">${[200, 300, 410, 530].map(d => `<i style="width:${d}px;height:${d}px"></i>`).join('')}</div>
       <img src="icon-512.png" alt="">
-      <h2>${esc(t('app'))}</h2>
+      <h1>${esc(t('app'))}</h1>
       <p>${esc(t('wTag'))}</p>
     </div>
-    <ul class="wl-list">${row('phone', t('wB1'))}${row('sync', t('wB2'))}${row('ok', t('wB3'))}</ul>
-    <div class="wl-act">
+    <div class="wl-card${drawn ? ' still' : ''}">
+      <h2>${esc(t('wTitle'))}</h2>
+      <p class="wl-lead">${esc(t('wLead'))}</p>
       <button class="g-btn wl-g" id="wl-in" ${off ? 'disabled' : ''}>${GOOGLE_G}<span>${esc(t('signInG'))}</span></button>
-      ${off ? `<p class="wl-off">${esc(t('signInOffline'))}</p>` : ''}
-      <button class="wl-skip" id="wl-skip">${esc(t('wSkip'))}</button>
-      <p class="wl-fine">${esc(t('wFine'))}</p>
-    </div>`;
+      ${off ? `<p class="wl-off">${esc(t('signInOffline'))}</p>` : `<p class="wl-sub">${esc(t('wGSub'))}</p>`}
+      <div class="wl-or">${esc(t('wOr'))}</div>
+      <button class="wl-skip" id="wl-skip">${esc(t('wGuest'))}</button>
+      <p class="wl-fine">${esc(t('wFoot'))}</p>
+    </div>
+    ${welcomeMenu ? `<div class="wl-dim" id="wl-dim"></div><div class="wl-menu" role="menu">${WL_LANGS.map(([k, n]) =>
+      `<button role="menuitem" data-wlang="${k}" class="${S.lang === k ? 'on' : ''}">${n}${S.lang === k ? '<span>\u2713</span>' : ''}</button>`).join('')}</div>` : ''}`;
+  w.dataset.drawn = '1';
+  $('#wl-lang').addEventListener('click', () => { welcomeMenu = !welcomeMenu; drawWelcome(); });
+  const dim = $('#wl-dim');
+  if(dim) dim.addEventListener('click', () => { welcomeMenu = false; drawWelcome(); });
   w.querySelectorAll('[data-wlang]').forEach(b => b.addEventListener('click', () => {
-    if(S.lang === b.dataset.wlang) return;
-    S.lang = b.dataset.wlang; save(); applyLang(); drawWelcome();
+    welcomeMenu = false;
+    if(S.lang !== b.dataset.wlang){ S.lang = b.dataset.wlang; save(); applyLang(); }
+    drawWelcome();
   }));
   const inb = $('#wl-in');
   inb.addEventListener('click', () => acctTapSignIn(inb));
@@ -6249,6 +6264,7 @@ function drawWelcome(){
 function openWelcome(first){
   if($('#welcome')) return;
   welcomeFirst = !!first;
+  welcomeMenu = false;
   document.body.insertAdjacentHTML('beforeend', '<div id="welcome" class="wl" role="dialog" aria-modal="true"></div>');
   drawWelcome();
   requestAnimationFrame(() => { const w = $('#welcome'); if(w) w.classList.add('on'); });
