@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.53.0';
+const APP_VERSION = '3.53.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,13 @@ const APP_VERSION = '3.53.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.53.1', date:'2026-12-13', time:'13:47',
+   zh:['晴天时，地点页背后的阳光更强了：右上角的太阳有白亮的光心，暖光照亮整片天空上方，光束更宽更亮，会慢慢转动和明暗变化，还加了淡淡的镜头光晕。晴天的蓝色也调深了一点，让阳光更显眼。',
+       '大致晴朗时，天上的云调淡了，不会盖住阳光。'],
+   en:['On a sunny day the sunlight behind the place page is much stronger: the sun at the top right has a bright white core, a warm glow lights the top of the sky, and the rays are wider and brighter, turning slowly as they brighten and fade, with a faint lens flare. The clear-sky blue is a little deeper so the light stands out.',
+       'On a mostly clear day the clouds are fainter, so they no longer dull the sunlight.'],
+   ms:['Pada hari cerah, cahaya matahari di belakang halaman tempat kini jauh lebih terang: matahari di kanan atas mempunyai teras putih yang terang, cahaya hangat menerangi bahagian atas langit, dan sinarnya lebih lebar dan terang, berpusing perlahan sambil terang dan malap, dengan silauan kanta yang samar. Biru langit cerah dibuat sedikit lebih gelap supaya cahaya lebih menonjol.',
+       'Pada hari kebanyakannya cerah, awan dibuat lebih samar supaya tidak lagi menutup cahaya matahari.']},
   {v:'3.53.0', date:'2026-12-13', time:'12:49',
    zh:['两部手机几乎同时改地点或设定时，两边的改动都会留在 Google 帐号里。以前后同步的那部可能把另一部刚加的地点盖掉。',
        '如果浏览器自己换了推送订阅，App 会马上把新的交给提醒服务器，不用等你下次打开 App。目前只有 Android 的 Chrome 这类浏览器会这样做，iPhone 还不支持。'],
@@ -3295,7 +3302,7 @@ function skyBuild(){
   } else {
     const nc = SKY.k === 'clear' ? Math.round(SKY.amt * 8) : Math.round(3 + 5 * Math.min(1, SKY.amt));
     SKY.clouds = Array.from({length:nc}, () => ({x:r() * (w + 320) - 320, y:r() * h * 0.45 - 40,
-      s:0.7 + r() * 0.9, v:4 + r() * 8, a:0.4 + r() * 0.4, spr:SKY.night ? 'grey' : 'light'}));
+      s:0.7 + r() * 0.9, v:4 + r() * 8, a:(SKY.k === 'clear' && !SKY.night ? 0.22 + r() * 0.2 : 0.4 + r() * 0.4), spr:SKY.night ? 'grey' : 'light'}));
   }
   SKY.stars = SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))
     ? Array.from({length:Math.round(70 * area)}, () => ({x:r() * w, y:r() * h * 0.6, r:0.5 + r() * 1.1, p:r() * 6.3, f:0.6 + r() * 1.6})) : [];
@@ -3313,23 +3320,11 @@ function skyFrame(now){
   const w = SKY.w, h = SKY.h, t = now / 1000;
   x.setTransform(SKY.dpr, 0, 0, SKY.dpr, 0, 0);
   x.clearRect(0, 0, w, h);
-  /* the sun: a slow glow and turning rays, top right */
-  if(!SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))){
-    const sx = w * 0.8, sy = h * 0.1, pulse = 1 + Math.sin(t * 0.8) * 0.04;
-    const g = x.createRadialGradient(sx, sy, 0, sx, sy, w * 0.55 * pulse);
-    g.addColorStop(0, 'rgba(255,244,214,.55)'); g.addColorStop(0.25, 'rgba(255,236,190,.18)'); g.addColorStop(1, 'rgba(255,236,190,0)');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.save(); x.translate(sx, sy); x.rotate(t * 0.05);
-    /* rays that fade out with distance, so they read as light, not spokes */
-    const rg = x.createRadialGradient(0, 0, 0, 0, 0, w * 0.8);
-    rg.addColorStop(0, 'rgba(255,248,225,.09)'); rg.addColorStop(1, 'rgba(255,248,225,0)');
-    x.fillStyle = rg;
-    for(let i = 0; i < 10; i++){
-      x.rotate(Math.PI / 5);
-      x.beginPath(); x.moveTo(0, 0); x.lineTo(w * 0.8, -14); x.lineTo(w * 0.8, 14); x.closePath(); x.fill();
-    }
-    x.restore();
-  }
+  /* the sun, top right: a white-hot core, a wide warm wash over the sky,
+     broad rays that turn slowly and breathe, and a faint lens flare, all
+     added as light ('lighter') so they brighten the blue instead of
+     covering it. Partly cloudy keeps the sun at about two thirds. */
+  if(!SKY.night && (SKY.k === 'clear' || (SKY.k === 'cloud' && SKY.amt < 1))) skySun(x, w, h, t, SKY.k === 'clear' ? 1 : 0.65);
   SKY.stars.forEach(s => {
     x.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
     x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, Math.PI * 2); x.fill();
@@ -3390,6 +3385,50 @@ function skyFrame(now){
       SKY.flash = Math.max(0, SKY.flash - dt * 3.5);
     }
   }
+}
+/* ray widths and phases, fixed so the rays keep their shape as they turn */
+const SKY_RAYS = [[30, 0.0], [12, 1.7], [22, 3.1], [9, 4.4], [34, 5.2], [14, 0.9], [26, 2.6], [10, 3.8], [20, 5.9], [16, 1.2], [28, 4.9], [11, 2.2]];
+function skySun(x, w, h, t, k){
+  const sx = w * 0.8, sy = h * 0.06, R = Math.max(w, h), pulse = 1 + Math.sin(t * 0.8) * 0.05;
+  x.save();
+  x.globalCompositeOperation = 'lighter';
+  /* the warm wash that lights the whole top of the sky */
+  let g = x.createRadialGradient(sx, sy, 0, sx, sy, R * 0.8 * pulse);
+  g.addColorStop(0, `rgba(255,238,190,${0.5 * k})`);
+  g.addColorStop(0.28, `rgba(255,224,160,${0.2 * k})`);
+  g.addColorStop(0.6, `rgba(255,214,150,${0.06 * k})`);
+  g.addColorStop(1, 'rgba(255,214,150,0)');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  /* rays: wide, soft at the end, each brightening and dimming on its own */
+  x.save(); x.translate(sx, sy); x.rotate(t * 0.035);
+  const L = R * 1.05;
+  SKY_RAYS.forEach(([wd, ph], i) => {
+    const a = (0.1 + 0.08 * (0.5 + 0.5 * Math.sin(t * 0.7 + ph))) * k;
+    x.save(); x.rotate(i * Math.PI * 2 / SKY_RAYS.length + ph * 0.05);
+    const rg = x.createLinearGradient(0, 0, L, 0);
+    rg.addColorStop(0, `rgba(255,250,228,${a})`); rg.addColorStop(0.45, `rgba(255,246,220,${a * 0.4})`); rg.addColorStop(1, 'rgba(255,246,220,0)');
+    x.fillStyle = rg;
+    x.beginPath(); x.moveTo(0, -2); x.lineTo(L, -wd * 1.6); x.lineTo(L, wd * 1.6); x.lineTo(0, 2); x.closePath(); x.fill();
+    x.restore();
+  });
+  x.restore();
+  /* the core: white in the middle, warm at the edge */
+  const cr = Math.min(w, 430) * 0.32 * pulse;
+  g = x.createRadialGradient(sx, sy, 0, sx, sy, cr);
+  g.addColorStop(0, `rgba(255,255,255,${0.95 * k})`);
+  g.addColorStop(0.15, `rgba(255,253,236,${0.85 * k})`);
+  g.addColorStop(0.4, `rgba(255,236,186,${0.35 * k})`);
+  g.addColorStop(1, 'rgba(255,226,170,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(sx, sy, cr, 0, Math.PI * 2); x.fill();
+  /* a faint lens flare on the line from the sun through the middle */
+  const fx = w * 0.3 - sx, fy = h * 0.5 - sy, drift = Math.sin(t * 0.3) * 0.02;
+  [[0.38, 18, '255,244,214', 0.16], [0.62, 9, '214,236,255', 0.2], [0.85, 34, '255,236,200', 0.08]].forEach(([d, r, c, a]) => {
+    const px = sx + fx * (d + drift), py = sy + fy * (d + drift);
+    const fg = x.createRadialGradient(px, py, 0, px, py, r);
+    fg.addColorStop(0, `rgba(${c},${a * k})`); fg.addColorStop(0.7, `rgba(${c},${a * 0.5 * k})`); fg.addColorStop(1, `rgba(${c},0)`);
+    x.fillStyle = fg; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+  });
+  x.restore();
 }
 function skyBolt(w, h){
   let px = w * (0.2 + Math.random() * 0.6), py = 0;

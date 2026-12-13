@@ -1,6 +1,23 @@
 {
- "v": "3.53.0",
+ "v": "3.53.1",
  "releases": [
+  {
+   "v": "3.53.1",
+   "date": "2026-12-13",
+   "time": "13:47",
+   "zh": [
+    "晴天时，地点页背后的阳光更强了：右上角的太阳有白亮的光心，暖光照亮整片天空上方，光束更宽更亮，会慢慢转动和明暗变化，还加了淡淡的镜头光晕。晴天的蓝色也调深了一点，让阳光更显眼。",
+    "大致晴朗时，天上的云调淡了，不会盖住阳光。"
+   ],
+   "en": [
+    "On a sunny day the sunlight behind the place page is much stronger: the sun at the top right has a bright white core, a warm glow lights the top of the sky, and the rays are wider and brighter, turning slowly as they brighten and fade, with a faint lens flare. The clear-sky blue is a little deeper so the light stands out.",
+    "On a mostly clear day the clouds are fainter, so they no longer dull the sunlight."
+   ],
+   "ms": [
+    "Pada hari cerah, cahaya matahari di belakang halaman tempat kini jauh lebih terang: matahari di kanan atas mempunyai teras putih yang terang, cahaya hangat menerangi bahagian atas langit, dan sinarnya lebih lebar dan terang, berpusing perlahan sambil terang dan malap, dengan silauan kanta yang samar. Biru langit cerah dibuat sedikit lebih gelap supaya cahaya lebih menonjol.",
+    "Pada hari kebanyakannya cerah, awan dibuat lebih samar supaya tidak lagi menutup cahaya matahari."
+   ]
+  },
   {
    "v": "3.53.0",
    "date": "2026-12-13",
@@ -118,26 +135,6 @@
    "ms": [
     "Halaman alu-aluan kini mengikut aplikasi Bible: ikon dan MYForecast di atas, satu butang bahasa di penjuru kanan atas yang membuka menu 中文, English dan Bahasa Melayu, dan kad yang naik dari bawah dengan Teruskan dengan Google, “atau”, dan Mula tanpa log masuk.",
     "Jika perkhidmatan log masuk tidak dapat dicapai semasa telefon dalam talian, akaun tidak lagi menulis “Luar talian”; ia menulis penyelarasan tidak berjaya kali ini dan akan cuba lagi."
-   ]
-  },
-  {
-   "v": "3.49.0",
-   "date": "2026-12-13",
-   "time": "06:36",
-   "zh": [
-    "App 改名叫 MYForecast。标题、主屏幕名字、通知、分享和设置里的版本卡片都换成新名字。",
-    "网址也换成 bryanwoo988.github.io/MYForecast/，设置最下面的二维码和分享链接都是新网址。",
-    "主屏幕上的旧图标请删掉，用新网址重新加到主屏幕。新图标要重新允许通知，然后登录 Google，你的地点和设定会自动回来。"
-   ],
-   "en": [
-    "The app is now called MYForecast. The title, home screen name, notifications, sharing and the version card in Settings all use the new name.",
-    "The address is now bryanwoo988.github.io/MYForecast/, and the QR code and share link at the bottom of Settings point to it.",
-    "Remove the old home screen icon and add the new address to your home screen. In the new icon, allow notifications again and sign in with Google, and your places and settings come back by themselves."
-   ],
-   "ms": [
-    "Aplikasi ini kini bernama MYForecast. Tajuk, nama di skrin utama, pemberitahuan, perkongsian dan kad versi dalam Tetapan semuanya menggunakan nama baharu.",
-    "Alamatnya kini bryanwoo988.github.io/MYForecast/, dan kod QR serta pautan kongsi di bahagian bawah Tetapan menghala ke situ.",
-    "Buang ikon lama di skrin utama dan tambah alamat baharu ke skrin utama. Dalam ikon baharu, benarkan pemberitahuan semula dan log masuk dengan Google, dan tempat serta tetapan anda kembali dengan sendirinya."
    ]
   }
  ]
