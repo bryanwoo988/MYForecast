@@ -10,7 +10,7 @@ Rebuild: npm install firebase@13.5.0 esbuild, then
 where entry.js is:
   export { initializeApp } from "firebase/app";
   export { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "firebase/auth";
-  export { getFirestore, doc, getDoc, setDoc } from "firebase/firestore/lite";
+  export { getFirestore, doc, getDoc, setDoc, runTransaction } from "firebase/firestore/lite";
 
 --------------------------------------------------------------------------
 
