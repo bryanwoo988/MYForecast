@@ -150,6 +150,15 @@ test('next hour at one place: pixel, rain carried forward, summary', () => {
   assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 0, 1), 0);
   assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 20, 1), 7);
   assert.strictEqual(F.fcPointRain(map, W, H, field, 20, 10, 60, 1), null);   // comes from off the radar
+  // by distance: rain one pixel east of the place (pixels 2 km across)
+  const m2 = new Uint8Array(W * H); m2[10 * W + 21] = 5;
+  const still = {nx:1, ny:1, cell:64, u:[0], v:[0], measured:[true]};
+  assert.strictEqual(F.fcPointRainKm(m2, W, H, still, 20.5, 10.5, 0, 0, 2, 2), 0);   // this spot only
+  assert.strictEqual(F.fcPointRainKm(m2, W, H, still, 20.3, 10.5, 0, 1, 2, 2), 0);   // 1.4 km from its edge: no
+  assert.strictEqual(F.fcPointRainKm(m2, W, H, still, 20.8, 10.5, 0, 1, 2, 2), 5);   // 0.4 km from its edge: yes
+  assert.strictEqual(F.fcPointRainKm(m2, W, H, still, 20.5, 10.5, 0, 2, 2, 2), 5);
+  assert.strictEqual(F.fcPointRainKm(map, W, H, field, 20.5, 10.5, 20, 0, 2, 2), 7); // carried forward
+  assert.strictEqual(F.fcPointRainKm(map, W, H, field, 20.5, 10.5, 60, 0, 2, 2), null);
   // summaries
   const T = 1e12, st = mms => mms.map((mm, k) => ({ms:T + k * 600000, mm}));
   assert.deepStrictEqual(F.fcNextHourSummary(st([0, 0, 0]), T), {state:'dry', ms:null});

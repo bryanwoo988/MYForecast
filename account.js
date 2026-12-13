@@ -135,7 +135,7 @@ function acctSetValues(){
   if(typeof S === 'undefined') return null;
   let rem = null;
   if(S.notify && typeof S.notify === 'object'){ rem = Object.assign({}, S.notify); delete rem.enabled; }
-  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare, defaultModel:S.defaultModel}, lang:S.lang || null};
+  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare, defaultModel:S.defaultModel, radarKm:S.radarKm, skyAnim:S.skyAnim}, lang:S.lang || null};
 }
 const acctSetSig = v => { try{ return JSON.stringify(v === undefined ? null : v); }catch(e){ return ''; } };
 /* This phone's side, {group:{v, at}}, with a group that changed since the

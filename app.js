@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.55.4';
+const APP_VERSION = '3.56.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,16 @@ const APP_VERSION = '3.55.4';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.56.0', date:'2026-12-13', time:'16:50',
+   zh:['“现在”有没有下雨、雨多大，现在默认只看你那一点的雷达，不再取周围约 5 公里内最大的雨，免得把旁边的大雨算到你头上。',
+       '设定里新增“雷达范围”：用滑杆从“只看这一点”调到 10 公里，每格 1 公里。范围越大越早看到附近的雨，但也可能把不在你这里的雨算进来。卡片、地点页和下一小时降雨都用这个设定。',
+       '设定里新增“天空动画”：完整、省电（天空画得清晰度低一点）、关闭（只显示一张静止的图）。'],
+   en:['Whether it is raining now, and how hard, now reads the radar at your spot only by default, instead of the heaviest rain within about 5 km, so heavy rain next door is no longer put on you.',
+       'New “Radar range” in Settings: a slider from “This spot” up to 10 km, in 1 km steps. A bigger range spots nearby rain sooner but can count rain that isn’t at your spot. The cards, the place page and the next hour all use it.',
+       'New “Sky animation” in Settings: Full, Battery saver (the sky drawn at a lower resolution) or Off (a still picture).'],
+   ms:['Sama ada hujan sekarang, dan selebat mana, kini membaca radar di titik anda sahaja secara lalai, bukan hujan paling lebat dalam lingkungan kira-kira 5 km, jadi hujan lebat di sebelah tidak lagi dikira di tempat anda.',
+       '“Julat radar” baharu dalam Tetapan: peluncur dari “Titik ini” hingga 10 km, setiap langkah 1 km. Julat lebih besar nampak hujan berdekatan lebih awal tetapi boleh mengira hujan yang tiada di tempat anda. Kad, halaman tempat dan sejam akan datang semuanya menggunakannya.',
+       '“Animasi langit” baharu dalam Tetapan: Penuh, Jimat bateri (langit dilukis pada resolusi lebih rendah) atau Tutup (gambar pegun).']},
   {v:'3.55.4', date:'2026-12-13', time:'16:45',
    zh:['原来写“实时 · 雷达”的标签，现在写雷达图的时间，例如“雷达 16:20”。气象局的雷达图大约晚十几到二十几分钟才发布，写“实时”会让人以为是现在这一刻。',
        '地点页上方和首页卡片的雨势，现在跟“下一小时降雨”用同一套说法：小雨、中雨、大雨、暴雨。以前雷达看到最大一级时，上方写“大雨”，下面却写“暴雨”。'],
@@ -853,6 +863,10 @@ zh:{
     '关掉「启用提醒」，服务器会删除你的记录；用来避免重复通知的少量标记（只含随机编号）会自动过期，最长半年。'],
   tabInbox:'通知', inboxTitle:'通知记录', inboxClear:'清除', inboxEmpty:'还没有通知。\n从 3.27.0 起，这台手机收到的每条通知都会留在这里 30 天（最多 100 条）。',
   inboxNote:'只存在这台手机里；删掉 App 或清除 Safari 网站数据会一并清空。', inboxCleared:'通知记录已清除',
+  saSection:'天空动画', saOpts:['完整', '省电', '关闭'],
+  saNote:'省电：天空画得清晰度低一点，比较省电。关闭：天空不动，只显示一张静止的图。',
+  rrSection:'雷达范围', rrSpot:'只看这一点',
+  rrNote:'“现在”的雨看这个范围内最大的雨。范围越大，越早看到附近的雨，但可能把不在你这里的雨也算进来。',
   langSection:'语言', aboutEntry:'使用说明与关于', yesterday:'昨天'
 },
 en:{
@@ -1020,6 +1034,10 @@ en:{
     'Turning Reminders off deletes your record from the server; the few markers that stop repeat notices (a random ID only) expire by themselves, after six months at most.'],
   tabInbox:'Alerts', inboxTitle:'Past notifications', inboxClear:'Clear', inboxEmpty:'No notifications yet.\nFrom 3.27.0 on, every notification this phone receives stays here for 30 days (100 at most).',
   inboxNote:'Kept on this phone only; deleting the app or clearing Safari\u2019s website data empties it.', inboxCleared:'Notifications cleared',
+  saSection:'Sky animation', saOpts:['Full', 'Battery saver', 'Off'],
+  saNote:'Battery saver draws the sky at a lower resolution to use less power. Off shows a still picture instead.',
+  rrSection:'Radar range', rrSpot:'This spot',
+  rrNote:'The rain now is the heaviest rain within this range. A bigger range spots nearby rain sooner, but can count rain that isn\u2019t at your spot.',
   langSection:'Language', aboutEntry:'Help & about', yesterday:'Yesterday'
 },
 ms:{
@@ -1187,6 +1205,10 @@ ms:{
     'Mematikan Peringatan memadam rekod anda daripada pelayan; beberapa penanda yang menghalang makluman berulang (ID rawak sahaja) tamat sendiri, selepas enam bulan paling lama.'],
   tabInbox:'Makluman', inboxTitle:'Makluman lepas', inboxClear:'Kosongkan', inboxEmpty:'Belum ada makluman.\nMulai 3.27.0, setiap makluman yang diterima telefon ini disimpan di sini selama 30 hari (paling banyak 100).',
   inboxNote:'Disimpan dalam telefon ini sahaja; memadam aplikasi atau mengosongkan data laman web Safari akan mengosongkannya.', inboxCleared:'Makluman dikosongkan',
+  saSection:'Animasi langit', saOpts:['Penuh', 'Jimat bateri', 'Tutup'],
+  saNote:'Jimat bateri melukis langit pada resolusi lebih rendah untuk menjimatkan kuasa. Tutup menunjukkan gambar pegun sahaja.',
+  rrSection:'Julat radar', rrSpot:'Titik ini',
+  rrNote:'Hujan sekarang ialah hujan paling lebat dalam julat ini. Julat lebih besar nampak hujan berdekatan lebih awal, tetapi boleh mengira hujan yang tiada di tempat anda.',
   langSection:'Bahasa', aboutEntry:'Panduan & perihal', yesterday:'Semalam'
 }};
 
@@ -1270,6 +1292,12 @@ let S = {
   compare:MODELS.map(m => m.id),
   units:{temp:'celsius', wind:'kmh', rain:'mm'},
   basemap:'sat',
+  /* how far round a place the radar's "now" looks for rain, in km; 0 is
+     the place's own radar pixel (Bryan, 2026-12-13) */
+  radarKm:0,
+  /* the moving sky: 'full', 'save' (drawn at lower resolution) or 'off'
+     (one still picture) (Bryan, 2026-12-13) */
+  skyAnim:'full',
   /* null means "whatever the build's default order is" — resolved against the
      section registry on every render, never frozen into a list (layout.js) */
   layout:null
@@ -3400,11 +3428,19 @@ function skyRun(){
     SKY.cx.clearRect(0, 0, SKY.cv.width, SKY.cv.height);
     return;
   }
+  /* animation off in Settings: one still picture, drawn once */
+  if(S.skyAnim === 'off'){
+    SKY.raf = requestAnimationFrame(now => { SKY.raf = 0; skyDraw(SKY, now, 0); });
+    return;
+  }
   SKY.raf = requestAnimationFrame(skyFrame);
 }
 function skyBuild(o){
   const cv = o.cv, w = cv.clientWidth, h = cv.clientHeight;
-  o.dpr = Math.min(o.dprMax || 2, window.devicePixelRatio || 1);
+  /* battery saver in Settings: the page's sky at 1.5x instead of 2x, a
+     card's at 1x instead of 1.5x */
+  const dmax = S.skyAnim === 'save' ? (o.dprMax ? 1 : 1.5) : (o.dprMax || 2);
+  o.dpr = Math.min(dmax, window.devicePixelRatio || 1);
   cv.width = Math.round(w * o.dpr); cv.height = Math.round(h * o.dpr);
   o.w = w; o.h = h;
   const r = Math.random, area = w * h / (390 * 844) * (o.dens || 1), sc = o.sc || 1;
@@ -3604,10 +3640,11 @@ function cardSkyDrop(node){
 function cardSkyLive(){
   const p = $('#pane-saved'), d = $('#detail');
   const covered = ['#notify', '#layout', '#setpage'].some(id => { const x = $(id); return x && x.classList.contains('on'); });
-  return CSKY.vis.size && !skyReduce() && !document.hidden && !(d && d.classList.contains('on')) && !covered &&
+  return CSKY.vis.size && S.skyAnim !== 'off' && !skyReduce() && !document.hidden && !(d && d.classList.contains('on')) && !covered &&
     !!(p && p.classList.contains('on'));
 }
 function cardSkyRun(){
+  if(S.skyAnim === 'off'){ cardSkyStill(); return; }
   if(CSKY.raf || !cardSkyLive()) return;
   CSKY.last = 0;
   CSKY.raf = requestAnimationFrame(cardSkyFrame);
@@ -3624,6 +3661,26 @@ function cardSkyFrame(now){
     if(!n.isConnected){ CSKY.vis.delete(n); if(CSKY.io) CSKY.io.unobserve(n); return; }
     if(n._sky) skyDraw(n._sky, now, dt);
   });
+}
+/* animation off in Settings: each card on screen gets one still picture,
+   drawn when it comes into view */
+function cardSkyStill(){
+  if(CSKY.raf){ cancelAnimationFrame(CSKY.raf); CSKY.raf = 0; }   // a moving loop or an earlier still
+  if(skyReduce() || document.hidden) return;
+  CSKY.raf = requestAnimationFrame(now => {
+    CSKY.raf = 0;
+    CSKY.vis.forEach(n => {
+      if(!n.isConnected){ CSKY.vis.delete(n); if(CSKY.io) CSKY.io.unobserve(n); return; }
+      if(n._sky && !n._sky.w) skyDraw(n._sky, now, 0);
+    });
+  });
+}
+const rrLabel = k => k ? k + ' km' : t('rrSpot');
+/* the sky setting changed: every card and the page sky start again */
+function skyAnimChanged(){
+  renderList();
+  SKY.w = 0;
+  if(SKY.cx && $('#detail').classList.contains('on')) skyRun();
 }
 function cardSkyKick(){ cardSkyRun(); }
 document.addEventListener('visibilitychange', skyRun);
@@ -4662,7 +4719,7 @@ function loadNextHour(loc, current){
   if(!(D.nh && typeof D.nh === 'object')) D.nh = 'loading';
   radarNowcast().then(nc => {
     if(!current()) return;
-    const steps = radarSteps(px, nc);
+    const steps = radarSteps(loc, nc);
     D.nh = {steps, sum:fcNextHourSummary(steps, Date.now()), tNewest:nc.tNewest, at:Date.now()};
     paintHead();
     if(D.main) paintDetail();
@@ -4671,9 +4728,14 @@ function loadNextHour(loc, current){
     D.nh = 'fail'; if(D.main) paintDetail();
   });
 }
-function radarSteps(px, nc){
+/* The place's rain every ten minutes, read within the radar range set in
+   Settings (S.radarKm), at the place's exact spot in its pixel. */
+const RADAR_KM_MAX = 10;
+function radarSteps(loc, nc){
+  const fx = (loc.lon - OVL_LON0) * OVL_PX_LON, fy = (OVL_LAT0 - loc.lat) * OVL_PX_LAT;
+  const kmX = 111.32 * Math.cos(loc.lat * Math.PI / 180) / OVL_PX_LON, kmY = 110.57 / OVL_PX_LAT;
   return fcNowcastTimes(nc.tNewest, Date.now()).map(st => {
-    const v = fcPointRain(nc.newest, OVL_MAP_W, OVL_MAP_H, nc.field, px.x, px.y, st.k * 10, 2);
+    const v = fcPointRainKm(nc.newest, OVL_MAP_W, OVL_MAP_H, nc.field, fx, fy, st.k * 10, S.radarKm, kmX, kmY);
     return {ms:st.ms, k:st.k, mm:v === null ? null : FC_RADAR_MM[v]};
   });
 }
@@ -4715,7 +4777,17 @@ function radarCode(code, lv, cc){
 function radarLevelFor(l){
   if(!NC || Date.now() - NC.at > 15 * 60000) return null;
   const px = fcLatLonPx(l.lat, l.lon, OVL_LAT0, OVL_LON0, OVL_PX_LAT, OVL_PX_LON, OVL_MAP_W, OVL_MAP_H);
-  return px ? radarLevelNow(radarSteps(px, NC)) : null;
+  return px ? radarLevelNow(radarSteps(l, NC)) : null;
+}
+/* The radar range changed in Settings: the cards and the open place page
+   read the radar again at the new range, from the radar already loaded. */
+function radarRangeChanged(){
+  S.locations.forEach(l => updateCard(l.id));
+  if(!D.loc || !NC || !(D.nh && typeof D.nh === 'object')) return;
+  const steps = radarSteps(D.loc, NC);
+  D.nh = {steps, sum:fcNextHourSummary(steps, Date.now()), tNewest:NC.tNewest, at:Date.now()};
+  paintHead();
+  if(D.main) paintDetail();
 }
 /* The title says the whole hour in one line: when rain starts, what it
    turns into and when it stops, so the chart is there to look at, not to
@@ -6435,6 +6507,18 @@ function drawSettings(){
     </div>
     <h4 class="set-h">${t('unitSection')}</h4>
     <div class="group list">${setRow('set-units', 'ruler', t('unitSection'), unitSummary())}</div>
+    <h4 class="set-h">${t('rrSection')}</h4>
+    <div class="group">
+      <div class="rr-row"><b id="rr-val">${rrLabel(S.radarKm)}</b>
+        <input type="range" id="rr-in" min="0" max="${RADAR_KM_MAX}" step="1" value="${S.radarKm}" aria-label="${esc(t('rrSection'))}"></div>
+      <div class="sub"><p>${t('rrNote')}</p></div>
+    </div>
+    <h4 class="set-h">${t('saSection')}</h4>
+    <div class="group">
+      <div class="lang-row">${['full', 'save', 'off'].map((k, i) =>
+        `<button data-sanim="${k}" class="${S.skyAnim === k ? 'on' : ''}">${t('saOpts')[i]}</button>`).join('')}</div>
+      <div class="sub"><p>${t('saNote')}</p></div>
+    </div>
     <h4 class="set-h">${t('langSection')}</h4>
     <div class="group">
       <div class="lang-row">${[['zh', '中文'], ['en', 'English'], ['ms', 'Bahasa Melayu']].map(([k, n]) =>
@@ -6450,6 +6534,18 @@ function drawSettings(){
       <button class="cta" id="set-share">${t('shareApp')}</button>
     </div>`;
   wireAcct();
+  /* the label follows the finger; the range is saved and applied on release */
+  const rr = $('#rr-in');
+  rr.addEventListener('input', () => { $('#rr-val').textContent = rrLabel(+rr.value); });
+  rr.addEventListener('change', () => {
+    const k = +rr.value;
+    if(S.radarKm === k) return;
+    S.radarKm = k; save(); radarRangeChanged();
+  });
+  $$('#set-body [data-sanim]').forEach(b => b.addEventListener('click', () => {
+    if(S.skyAnim === b.dataset.sanim) return;
+    S.skyAnim = b.dataset.sanim; save(); drawSettings(); skyAnimChanged();
+  }));
   $$('#set-body [data-setlang]').forEach(b => b.addEventListener('click', () => {
     if(S.lang === b.dataset.setlang) return;
     S.lang = b.dataset.setlang; save(); applyLang(); resyncReminders();
@@ -6699,7 +6795,7 @@ function acctApplyPlaces(list){
    reminders are on stays this phone's, since each phone asks its own
    permission. */
 function acctApplySettings(take){
-  const units = JSON.stringify(S.units), model = S.defaultModel, lang = S.lang;
+  const units = JSON.stringify(S.units), model = S.defaultModel, lang = S.lang, rkm = S.radarKm, sanim = S.skyAnim;
   if('lang' in take && typeof take.lang === 'string' && T[take.lang]) S.lang = take.lang;
   if('layout' in take) S.layout = take.layout && typeof take.layout === 'object' ? take.layout : null;
   if('reminders' in take && take.reminders && typeof take.reminders === 'object')
@@ -6708,6 +6804,8 @@ function acctApplySettings(take){
     if(take.prefs.units && typeof take.prefs.units === 'object') S.units = Object.assign({}, take.prefs.units);
     if(Array.isArray(take.prefs.compare)) S.compare = take.prefs.compare.slice();
     if(typeof take.prefs.defaultModel === 'string') S.defaultModel = take.prefs.defaultModel;
+    if('radarKm' in take.prefs) S.radarKm = take.prefs.radarKm;
+    if('skyAnim' in take.prefs) S.skyAnim = take.prefs.skyAnim;
   }
   sanitizeState(); saveNow();
   if(S.lang !== lang){
@@ -6719,6 +6817,8 @@ function acctApplySettings(take){
     renderList(); refreshPins(); loadAll();
     if(D.loc && $('#detail').classList.contains('on')){ D.acc = null; D.ext = null; loadDetail(); }
   }else if('layout' in take && D.loc && D.main && $('#detail').classList.contains('on')) paintDetail();
+  if(S.radarKm !== rkm) radarRangeChanged();
+  if(S.skyAnim !== sanim) skyAnimChanged();
   if($('#layout').classList.contains('on')) paintLayout();
   if($('#notify').classList.contains('on')) paintNotify();
   if($('#setpage').classList.contains('on')) paintSetPage();
@@ -7308,6 +7408,8 @@ function sanitizeState(){
   Object.keys(OK).forEach(k => { if(!OK[k].includes(S.units[k])) S.units[k] = FB[k]; });
   if(!T[S.lang]) S.lang = 'zh';
   if(!BASEMAPS[S.basemap]) S.basemap = 'sat';
+  if(!(Number.isInteger(S.radarKm) && S.radarKm >= 0 && S.radarKm <= RADAR_KM_MAX)) S.radarKm = 0;
+  if(!['full', 'save', 'off'].includes(S.skyAnim)) S.skyAnim = 'full';
   normalizeNotify();
 }
 
