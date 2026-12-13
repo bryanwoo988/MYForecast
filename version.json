@@ -1,6 +1,23 @@
 {
- "v": "3.55.3",
+ "v": "3.55.4",
  "releases": [
+  {
+   "v": "3.55.4",
+   "date": "2026-12-13",
+   "time": "16:45",
+   "zh": [
+    "原来写“实时 · 雷达”的标签，现在写雷达图的时间，例如“雷达 16:20”。气象局的雷达图大约晚十几到二十几分钟才发布，写“实时”会让人以为是现在这一刻。",
+    "地点页上方和首页卡片的雨势，现在跟“下一小时降雨”用同一套说法：小雨、中雨、大雨、暴雨。以前雷达看到最大一级时，上方写“大雨”，下面却写“暴雨”。"
+   ],
+   "en": [
+    "The “Live · Radar” label now shows the time of the radar image instead, for example “Radar 16:20”. MetMalaysia publishes each radar image some ten to twenty-odd minutes late, so “live” suggested this very moment.",
+    "The rain at the top of the place page and on the home cards now uses the same words as the next-hour card: light, moderate, heavy and extreme rain. Before, at the radar’s top level the top said “Heavy rain” while the card below said “Extreme rain”."
+   ],
+   "ms": [
+    "Label “Langsung · Radar” kini menunjukkan masa imej radar, contohnya “Radar 16:20”. MetMalaysia menerbitkan setiap imej radar kira-kira sepuluh hingga dua puluh lebih minit lewat, jadi “langsung” memberi gambaran masa sekarang.",
+    "Hujan di bahagian atas halaman tempat dan pada kad utama kini menggunakan perkataan yang sama dengan kad hujan sejam akan datang: hujan ringan, sederhana, lebat dan sangat lebat. Sebelum ini, pada tahap tertinggi radar, bahagian atas menulis “Hujan lebat” manakala kad di bawah menulis “Hujan sangat lebat”."
+   ]
+  },
   {
    "v": "3.55.3",
    "date": "2026-12-13",
@@ -121,29 +138,6 @@
    "ms": [
     "Apabila dua telefon menukar tempat atau tetapan hampir serentak, kedua-dua perubahan kini kekal dalam akaun Google anda. Sebelum ini, telefon yang menyegerak kemudian boleh menimpa tempat yang baru ditambah oleh telefon lain.",
     "Jika pelayar menukar langganan pemberitahuan telefon ini dengan sendirinya, aplikasi kini terus menghantar yang baharu kepada pelayan peringatan tanpa menunggu anda membuka aplikasi lagi. Pelayar seperti Chrome di Android berbuat begini; iPhone belum menyokongnya."
-   ]
-  },
-  {
-   "v": "3.52.3",
-   "date": "2026-12-13",
-   "time": "10:42",
-   "zh": [
-    "“使用说明与关于”里的版本时间，现在和设置里的版本卡片一样，用马来西亚时间的发布时间，两边不会再差几分钟或差几个小时。",
-    "在一个地点开着的时候点了提醒，或从已关掉的页面打开地点，按返回不会再要多按一次。更新后重新打开 App 也一样。",
-    "“添加地点”用 GPS 读取位置时关掉这一页，GPS 会马上停，不会在后面继续跑。",
-    "欢迎页往下滑，不会再拉出主画面的下拉更新。"
-   ],
-   "en": [
-    "The version time in Help & about now matches the version card in Settings: the release time in Malaysian time, so the two no longer differ by minutes or hours.",
-    "Opening a place from a tapped reminder while another place is showing, or from a page already closed, no longer needs an extra Back. The same after the app reopens on an update.",
-    "Closing Add Location while it is reading your position now stops the GPS straight away instead of leaving it running.",
-    "Swiping down on the welcome page no longer pulls the main screen’s refresh."
-   ],
-   "ms": [
-    "Masa versi dalam Panduan & perihal kini sama dengan kad versi dalam Tetapan: masa keluaran dalam waktu Malaysia, jadi kedua-duanya tidak lagi berbeza beberapa minit atau jam.",
-    "Membuka tempat dari peringatan yang diketik semasa tempat lain dipaparkan, atau dari halaman yang sudah ditutup, tidak lagi memerlukan satu Kembali tambahan. Begitu juga selepas aplikasi dibuka semula kerana kemas kini.",
-    "Menutup Tambah Lokasi semasa ia membaca kedudukan anda kini menghentikan GPS serta-merta dan tidak membiarkannya terus berjalan.",
-    "Meleret ke bawah pada halaman alu-aluan tidak lagi menarik muat semula skrin utama."
    ]
   }
  ]
