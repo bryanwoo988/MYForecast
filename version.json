@@ -1,6 +1,20 @@
 {
- "v": "3.50.0",
+ "v": "3.51.0",
  "releases": [
+  {
+   "v": "3.51.0",
+   "date": "2026-12-13",
+   "time": "10:07",
+   "zh": [
+    "语言也跟着帐号同步了：在一支手机换了中文、English 或 Bahasa Melayu，登录同一个 Google 帐号的其他手机下次同步时也会换过去。设置里“立即同步”下面的说明也加上了“语言”。"
+   ],
+   "en": [
+    "The language now syncs with your account too: switch to 中文, English or Bahasa Melayu on one phone, and your other phones signed in to the same Google account switch at their next sync. The line under “Sync now” in Settings now lists language as well."
+   ],
+   "ms": [
+    "Bahasa kini turut diselaraskan dengan akaun anda: tukar kepada 中文, English atau Bahasa Melayu pada satu telefon, dan telefon lain yang log masuk dengan akaun Google yang sama akan bertukar pada penyelarasan seterusnya. Baris di bawah “Selaraskan” dalam Tetapan kini turut menyenaraikan bahasa."
+   ]
+  },
   {
    "v": "3.50.0",
    "date": "2026-12-13",
@@ -130,26 +144,6 @@
    "ms": [
     "Tiada lagi jalur gelap di bahagian atas halaman tempat: di atas halaman, langit kini sampai ke bahagian atas skrin, seperti Apple Weather. Latar gelap di belakang butang hanya muncul selepas anda menatal, supaya kandungan mudah dibaca.",
     "Jalur tarikh kini lut sinar, jadi langit dan awan bersambung di belakangnya dan tidak lagi terbelah dua. Ia menjadi pekat hanya apabila melekat di atas, supaya kad yang ditatal di bawahnya tidak kelihatan menembusi tarikh."
-   ]
-  },
-  {
-   "v": "3.46.1",
-   "date": "2026-12-13",
-   "time": "05:13",
-   "zh": [
-    "天空背景的颜色现在跟着天气换，像苹果天气：阴天是灰色，下雨更深的灰，雷阵雨最暗，晚上的阴天是深灰色，不再一律是蓝色。",
-    "阴天、下雨、雷阵雨和雾时，整片天空都铺着会飘的云。以前晚上的云是深色画在深蓝色上，几乎看不见；现在用浅灰色的云，白天晚上都看得清楚。",
-    "上面的按钮、日期条和卡片的底色也跟着天空变灰，不会在灰色天空上出现蓝色的方块。"
-   ],
-   "en": [
-    "The sky colour behind the place page now follows the weather, like Apple Weather: grey when it is cloudy, darker grey in rain, darkest in thunderstorms, and dark grey on a cloudy night, instead of always blue.",
-    "Cloudy, rainy, stormy and foggy skies are now covered with drifting cloud. At night the clouds used to be dark on dark blue and could hardly be seen; they are now light grey, so you can see them day and night.",
-    "The buttons, date strip and cards now take on the sky’s grey too, so they no longer show as blue blocks on a grey sky."
-   ],
-   "ms": [
-    "Warna langit di belakang halaman tempat kini mengikut cuaca, seperti Apple Weather: kelabu ketika mendung, kelabu lebih gelap ketika hujan, paling gelap ketika ribut petir, dan kelabu gelap pada malam mendung, bukan lagi sentiasa biru.",
-    "Langit mendung, hujan, ribut dan berkabus kini dilitupi awan yang berarak. Pada waktu malam awan dahulu gelap di atas biru gelap dan hampir tidak kelihatan; kini ia kelabu cerah, jadi anda boleh melihatnya siang dan malam.",
-    "Butang, jalur tarikh dan kad kini turut menjadi kelabu mengikut langit, jadi ia tidak lagi kelihatan seperti blok biru di atas langit kelabu."
    ]
   }
  ]

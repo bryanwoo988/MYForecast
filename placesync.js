@@ -82,12 +82,14 @@ function psMergePlaces(local, remote, del, localFirst){
      their rules; whether reminders are switched on stays per phone, since
      each phone needs its own permission to show them
    - prefs: units, the default model and the models compared
+   - lang: the app's language, its own group so that changing it on one
+     phone does not carry that phone's units or models along with it
    Each side is {group:{v, at}}, at being ms of the last change (0 for a
    value set before changes were timed). The newer side wins, and the
    account wins a tie, so phones that never changed a setting since this
    began take whatever the first phone to sync put in the account, instead of
    each writing its own over the others. */
-const PS_SET_GROUPS = ['layout', 'reminders', 'prefs'];
+const PS_SET_GROUPS = ['layout', 'reminders', 'prefs', 'lang'];
 
 function psMergeSettings(local, remote){
   const L = local && typeof local === 'object' ? local : {};
@@ -107,6 +109,9 @@ function psMergeSettings(local, remote){
       if(!r || rat !== lat || sig(r.v) !== sig(l.v)) send = true;
     }
   });
+  /* groups this version does not know (added by a newer version) are kept
+     as the account has them, so an older phone's write does not drop them */
+  Object.keys(R).forEach(g => { if(!PS_SET_GROUPS.includes(g) && has(R, g)) merged[g] = R[g]; });
   return {merged, take, send};
 }
 
