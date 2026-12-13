@@ -1,6 +1,20 @@
 {
- "v": "3.55.0",
+ "v": "3.55.1",
  "releases": [
+  {
+   "v": "3.55.1",
+   "date": "2026-12-13",
+   "time": "15:55",
+   "zh": [
+    "修正：在 iPhone 主屏幕上的 app 里往下滑，底部导航栏有时会跑到屏幕中间，要切出去再回来才恢复。这是 iPhone 系统（WebKit）已知的问题，不是 app 移动了导航栏；现在每次滑动停下或回到 app 时，app 会检查导航栏是不是贴在屏幕底部，不对就马上把它放回去。"
+   ],
+   "en": [
+    "Fixed: in the iPhone home-screen app, the bottom tab bar could jump to the middle of the screen after scrolling and stay there until you switched away and back. This is a known iPhone (WebKit) problem, not the app moving the bar. Now, each time scrolling stops or you come back to the app, it checks that the bar sits at the bottom of the screen and puts it back if not."
+   ],
+   "ms": [
+    "Dibaiki: dalam aplikasi skrin utama iPhone, bar tab bawah kadang-kadang melompat ke tengah skrin selepas menatal dan kekal di situ sehingga anda keluar dan kembali. Ini masalah iPhone (WebKit) yang diketahui, bukan aplikasi yang mengalihkan bar. Kini, setiap kali tatalan berhenti atau anda kembali ke aplikasi, ia menyemak bar berada di bawah skrin dan meletakkannya semula jika tidak."
+   ]
+  },
   {
    "v": "3.55.0",
    "date": "2026-12-13",
@@ -124,23 +138,6 @@
    "ms": [
     "Butang Kembali pada Peringatan, Susun atur halaman butiran, Model untuk dibanding dan Unit kini kembali ke Tetapan di tempat anda tinggalkan, seperti Tetapan iPhone, dan tidak lagi terus ke skrin utama.",
     "Susun atur halaman butiran, Model untuk dibanding dan Unit kini memaparkan senarainya dalam kad yang sama seperti Tetapan."
-   ]
-  },
-  {
-   "v": "3.52.0",
-   "date": "2026-12-13",
-   "time": "10:11",
-   "zh": [
-    "从旧的 CompareCast 网址或图标打开时，会跳出一个说明：App 改名为 MYForecast，教你怎样把新图标加到主屏幕（先登录 Google，复制新网址，用 Safari 打开，共享 → 添加到主屏幕，再删掉旧图标），还有一个“复制新网址”按钮。",
-    "设置里的“对比哪些模式”和“单位”各收成一行：一行写着你选了哪些模式，另一行写着 °C · km/h · mm 这类单位。点进去才打开自己的一页去勾选或换单位，和“通知提醒”“详情页排版”一样，用左上角的返回键回去。"
-   ],
-   "en": [
-    "Opening the old CompareCast address or icon now shows a note that the app is now MYForecast and how to add the new icon to your home screen (sign in with Google, copy the new address, open it in Safari, Share → Add to Home Screen, then delete the old icon), with a Copy new address button.",
-    "In Settings, Models to compare and Units are now one row each: one shows the models you ticked, the other the units, such as °C · km/h · mm. Tap a row to open its own page to tick models or change units, like Reminders and Detail page layout, and use the Back button at the top left to return."
-   ],
-   "ms": [
-    "Membuka alamat atau ikon CompareCast yang lama kini memaparkan nota bahawa aplikasi ini kini MYForecast dan cara menambah ikon baharu ke skrin utama (log masuk dengan Google, salin alamat baharu, buka dalam Safari, Kongsi → Tambah ke Skrin Utama, kemudian padam ikon lama), dengan butang Salin alamat baharu.",
-    "Dalam Tetapan, Model untuk dibanding dan Unit kini satu baris setiap satu: satu menunjukkan model yang anda tanda, satu lagi unit, seperti °C · km/h · mm. Ketik baris untuk membuka halamannya sendiri bagi menanda model atau menukar unit, seperti Peringatan dan Susun atur halaman butiran, dan guna butang Kembali di kiri atas untuk kembali."
    ]
   }
  ]

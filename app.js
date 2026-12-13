@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.55.0';
+const APP_VERSION = '3.55.1';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.55.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.55.1', date:'2026-12-13', time:'15:55',
+   zh:['修正：在 iPhone 主屏幕上的 app 里往下滑，底部导航栏有时会跑到屏幕中间，要切出去再回来才恢复。这是 iPhone 系统（WebKit）已知的问题，不是 app 移动了导航栏；现在每次滑动停下或回到 app 时，app 会检查导航栏是不是贴在屏幕底部，不对就马上把它放回去。'],
+   en:['Fixed: in the iPhone home-screen app, the bottom tab bar could jump to the middle of the screen after scrolling and stay there until you switched away and back. This is a known iPhone (WebKit) problem, not the app moving the bar. Now, each time scrolling stops or you come back to the app, it checks that the bar sits at the bottom of the screen and puts it back if not.'],
+   ms:['Dibaiki: dalam aplikasi skrin utama iPhone, bar tab bawah kadang-kadang melompat ke tengah skrin selepas menatal dan kekal di situ sehingga anda keluar dan kembali. Ini masalah iPhone (WebKit) yang diketahui, bukan aplikasi yang mengalihkan bar. Kini, setiap kali tatalan berhenti atau anda kembali ke aplikasi, ia menyemak bar berada di bawah skrin dan meletakkannya semula jika tidak.']},
   {v:'3.55.0', date:'2026-12-13', time:'15:48',
    zh:['在马来西亚气象局雷达范围内，地点页上方的天气、首页卡片和地图上的图标，现在以雷达看到的“现在”为准：雷达没看到雨，就不再显示毛毛雨或下雨，改用云量显示晴、少云、多云或阴天；雷达看到雨，就按雨的大小显示小雨、中雨或大雨。不管选哪个预报模型都一样，旁边会标“实时 · 雷达”；温度和预报还是用你选的模型。雷达范围外，或雷达还没载入时，照旧用预报模型，也不会显示这个标签。雷达可能漏掉很小的毛毛雨，最新雷达图大约有二三十分钟的延迟。',
        '地点页的一句话摘要上面多了一个小标签，写这句话说的是哪一天，加上那天的天气图标，例如“今天 · 12月13日”。摘要直接写几点到几点可能下雨，例如“15:00–17:00 可能下雨，最高 100%”，不再只写“下午有雨”。',
@@ -7330,6 +7334,42 @@ function fitDock(){
 }
 window.addEventListener('resize', () => fitDock());
 window.addEventListener('orientationchange', () => setTimeout(fitDock, 300));
+
+/* iOS home-screen apps have a known WebKit bug (Apple developer forums, WebKit
+   bug 297779): a bar fixed to the bottom of the screen can be drawn too high
+   after scrolling, and stays there until the app is switched away and back.
+   Nothing in this app moves the bar; it is fixed to the bottom of <body>, with
+   no transformed parent. So after each scroll settles, and when the app comes
+   back, the bar's drawn edge is compared with the bottom of the screen. When
+   they differ, the bar is laid out again and the page nudged by a pixel, which
+   makes WebKit place fixed layers afresh. When they agree, nothing is done. */
+let dockGuardT = 0;
+function dockOff(){
+  const d = document.getElementById('dock');
+  if(!d || getComputedStyle(d).display === 'none') return 0;
+  return Math.round(window.innerHeight - d.getBoundingClientRect().bottom);
+}
+function dockFix(){
+  if(document.hidden || document.body.classList.contains('map-mode')) return;
+  /* with the keyboard up the bar is meant to stay where it is */
+  const ae = document.activeElement;
+  if(ae && ae.matches && ae.matches('input,textarea,select,[contenteditable="true"]')) return;
+  if(Math.abs(dockOff()) < 4) return;
+  const d = document.getElementById('dock');
+  const fixed = ['dock', 'upd-bar'].map(id => document.getElementById(id)).filter(Boolean)
+    .concat([...document.querySelectorAll('.toast')]);
+  fixed.forEach(el => { el.style.display = 'none'; });
+  void d.offsetHeight;
+  fixed.forEach(el => { el.style.display = ''; });
+  const y = window.scrollY;
+  if(y > 0){ window.scrollTo(window.scrollX, y - 1); window.scrollTo(window.scrollX, y); }
+  else { window.scrollTo(window.scrollX, 1); window.scrollTo(window.scrollX, 0); }
+}
+function dockGuard(){ clearTimeout(dockGuardT); dockGuardT = setTimeout(dockFix, 180); }
+window.addEventListener('scroll', dockGuard, {passive:true});
+if(window.visualViewport) visualViewport.addEventListener('resize', dockGuard);
+document.addEventListener('visibilitychange', dockGuard);
+window.addEventListener('pageshow', dockGuard);
 
 /* a long press on a chart or map opens no menu (Android, desktop); text boxes keep theirs */
 document.addEventListener('contextmenu', e => {
