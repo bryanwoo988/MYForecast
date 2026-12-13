@@ -1,6 +1,26 @@
 {
- "v": "3.54.0",
+ "v": "3.55.0",
  "releases": [
+  {
+   "v": "3.55.0",
+   "date": "2026-12-13",
+   "time": "15:46",
+   "zh": [
+    "在马来西亚气象局雷达范围内，地点页上方的天气、首页卡片和地图上的图标，现在以雷达看到的“现在”为准：雷达没看到雨，就不再显示毛毛雨或下雨，改用云量显示晴、少云、多云或阴天；雷达看到雨，就按雨的大小显示小雨、中雨或大雨。雷达范围外，或雷达还没载入时，照旧用预报模型。雷达可能漏掉很小的毛毛雨，最新雷达图大约有二三十分钟的延迟。",
+    "地点页的一句话摘要上面多了一个小标签，写这句话说的是哪一天，加上那天的天气图标，例如“今天 · 12月13日”。摘要直接写几点到几点可能下雨，例如“15:00–17:00 可能下雨，最高 100%”，不再只写“下午有雨”。",
+    "修正：大雨只剩最后一小时时，摘要会错写成“零星阵雨”。今天雨停后写“今天接下来降雨机率低”；热天时写的是接下来还会到的最高温，不再是中午已经过去的最高温。"
+   ],
+   "en": [
+    "Inside the MetMalaysia radar, the weather at the top of the place page, the home cards and the map pins now follow what the radar sees now. When the radar sees no rain they no longer show drizzle or rain, and show clear, partly cloudy, mostly cloudy or overcast from the cloud cover instead; when it sees rain they show light, moderate or heavy rain by its level. Outside the radar, or before it loads, the forecast model is used as before. The radar can miss the lightest drizzle, and its newest image is about twenty to thirty minutes old.",
+    "The one-line summary on the place page now has a small label above it saying which day it is about, with that day’s weather icon, such as “Today · 13 Dec”. The line gives the hours it may rain, such as “Rain possible 15:00–17:00, up to 100%”, instead of only “Rain in the afternoon”.",
+    "Fixed: heavy rain in its last hour was called “scattered showers”. After today’s rain it now says “Low chance of rain for the rest of today”, and on a hot day it gives the highest temperature still to come, not one from earlier in the day."
+   ],
+   "ms": [
+    "Di dalam liputan radar MetMalaysia, cuaca di bahagian atas halaman tempat, kad di senarai utama dan ikon pada peta kini mengikut apa yang radar nampak sekarang. Jika radar tidak nampak hujan, ia tidak lagi menunjukkan gerimis atau hujan, sebaliknya cerah, sebahagian berawan, banyak berawan atau mendung mengikut litupan awan; jika radar nampak hujan, ia menunjukkan hujan ringan, sederhana atau lebat mengikut tahapnya. Di luar liputan radar, atau sebelum radar dimuatkan, model ramalan digunakan seperti biasa. Radar mungkin terlepas gerimis yang sangat ringan, dan imej terbarunya lewat kira-kira dua puluh hingga tiga puluh minit.",
+    "Ringkasan satu baris di halaman tempat kini ada label kecil di atasnya yang menyebut hari mana, bersama ikon cuaca hari itu, contohnya “Hari ini · 13 Dis”. Baris itu menyebut jam yang mungkin hujan, contohnya “Mungkin hujan 15:00–17:00, sehingga 100%”, bukan sekadar “Hujan petang”.",
+    "Dibaiki: hujan lebat pada jam terakhirnya disebut “hujan renyai”. Selepas hujan hari ini ia kini menyebut “Kebarangkalian hujan rendah untuk baki hari ini”, dan pada hari panas ia memberi suhu tertinggi yang masih akan datang, bukan suhu yang sudah berlalu."
+   ]
+  },
   {
    "v": "3.54.0",
    "date": "2026-12-13",
@@ -121,20 +141,6 @@
    "ms": [
     "Membuka alamat atau ikon CompareCast yang lama kini memaparkan nota bahawa aplikasi ini kini MYForecast dan cara menambah ikon baharu ke skrin utama (log masuk dengan Google, salin alamat baharu, buka dalam Safari, Kongsi → Tambah ke Skrin Utama, kemudian padam ikon lama), dengan butang Salin alamat baharu.",
     "Dalam Tetapan, Model untuk dibanding dan Unit kini satu baris setiap satu: satu menunjukkan model yang anda tanda, satu lagi unit, seperti °C · km/h · mm. Ketik baris untuk membuka halamannya sendiri bagi menanda model atau menukar unit, seperti Peringatan dan Susun atur halaman butiran, dan guna butang Kembali di kiri atas untuk kembali."
-   ]
-  },
-  {
-   "v": "3.51.0",
-   "date": "2026-12-13",
-   "time": "10:07",
-   "zh": [
-    "语言也跟着帐号同步了：在一支手机换了中文、English 或 Bahasa Melayu，登录同一个 Google 帐号的其他手机下次同步时也会换过去。设置里“立即同步”下面的说明也加上了“语言”。"
-   ],
-   "en": [
-    "The language now syncs with your account too: switch to 中文, English or Bahasa Melayu on one phone, and your other phones signed in to the same Google account switch at their next sync. The line under “Sync now” in Settings now lists language as well."
-   ],
-   "ms": [
-    "Bahasa kini turut diselaraskan dengan akaun anda: tukar kepada 中文, English atau Bahasa Melayu pada satu telefon, dan telefon lain yang log masuk dengan akaun Google yang sama akan bertukar pada penyelarasan seterusnya. Baris di bawah “Selaraskan” dalam Tetapan kini turut menyenaraikan bahasa."
    ]
   }
  ]
