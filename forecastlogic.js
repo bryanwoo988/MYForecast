@@ -419,6 +419,28 @@ function fcPointRain(map, W, H, field, x, y, minutes, r){
     }
   return best;
 }
+/* As fcPointRain, but the range is a distance on the ground: the heaviest
+   band in any radar pixel that comes within `km` of the place. (fx, fy) is
+   the place's exact position in pixels (not rounded), and kmX, kmY how many
+   km one pixel is across and down. km 0 reads the place's own pixel only;
+   a pixel is about 2 km, so 1 km reaches a neighbour only when the place is
+   near the edge of its pixel. null when that point is off the radar. */
+function fcPointRainKm(map, W, H, field, fx, fy, minutes, km, kmX, kmY){
+  var vec = minutes ? fcFieldAt(field, Math.floor(fx), Math.floor(fy)) : [0, 0];
+  var ax = fx - vec[0] * minutes, ay = fy - vec[1] * minutes;
+  var cx = Math.floor(ax), cy = Math.floor(ay);
+  if(cx < 0 || cy < 0 || cx >= W || cy >= H) return null;
+  var rx = Math.ceil(km / kmX) + 1, ry = Math.ceil(km / kmY) + 1, best = 0;
+  for(var yy = Math.max(0, cy - ry); yy <= Math.min(H - 1, cy + ry); yy++)
+    for(var xx = Math.max(0, cx - rx); xx <= Math.min(W - 1, cx + rx); xx++){
+      var dx = Math.max(xx - ax, 0, ax - (xx + 1)) * kmX;
+      var dy = Math.max(yy - ay, 0, ay - (yy + 1)) * kmY;
+      if(dx * dx + dy * dy > km * km) continue;
+      var v = map[yy * W + xx];
+      if(v > best) best = v;
+    }
+  return best;
+}
 /* What the next hour comes to, like Apple's next-hour line: `steps` are
    {ms, mm} ten minutes apart (mm null where unknown). Only steps from ten
    minutes ago on count. Returns {state, ms}: 'dry' (no rain all hour),
@@ -528,4 +550,4 @@ var AQI_COLORS = ['#3ecf6e', '#f2d33c', '#f59a3a', '#ef4d4d', '#a15ad8', '#8b2a3
 if(typeof module !== 'undefined') module.exports = {FC_STOPS, FC_BANDS, FC_MIN_MM, FC_GRID_N, FC_HOURS, fcColor, fcLegendPos,
   fcLegendGradient, fcRadarBandMm, fcBandRgba, fcHalfMask, fcShrink, fcBlockShift, fcMotionField, fcSmooth, fcFieldAt, fcAdvect,
   fcNowcastTimes, fcGridFor, fcGridCovers, fcGridUrl, fcGridFrames, fcGridRgba, fcTicks,
-  fcLatLonPx, fcPointRain, fcNextHourSummary, fcRainLevel, fcNextHourEvents, fcWindowSteps, fcChartPos, fcSmoothPath, aqiLevel, AQI_COLORS};
+  fcLatLonPx, fcPointRain, fcPointRainKm, fcNextHourSummary, fcRainLevel, fcNextHourEvents, fcWindowSteps, fcChartPos, fcSmoothPath, aqiLevel, AQI_COLORS};

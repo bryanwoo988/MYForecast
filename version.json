@@ -1,6 +1,26 @@
 {
- "v": "3.55.4",
+ "v": "3.56.0",
  "releases": [
+  {
+   "v": "3.56.0",
+   "date": "2026-12-13",
+   "time": "16:50",
+   "zh": [
+    "“现在”有没有下雨、雨多大，现在默认只看你那一点的雷达，不再取周围约 5 公里内最大的雨，免得把旁边的大雨算到你头上。",
+    "设定里新增“雷达范围”：用滑杆从“只看这一点”调到 10 公里，每格 1 公里。范围越大越早看到附近的雨，但也可能把不在你这里的雨算进来。卡片、地点页和下一小时降雨都用这个设定。",
+    "设定里新增“天空动画”：完整、省电（天空画得清晰度低一点）、关闭（只显示一张静止的图）。"
+   ],
+   "en": [
+    "Whether it is raining now, and how hard, now reads the radar at your spot only by default, instead of the heaviest rain within about 5 km, so heavy rain next door is no longer put on you.",
+    "New “Radar range” in Settings: a slider from “This spot” up to 10 km, in 1 km steps. A bigger range spots nearby rain sooner but can count rain that isn’t at your spot. The cards, the place page and the next hour all use it.",
+    "New “Sky animation” in Settings: Full, Battery saver (the sky drawn at a lower resolution) or Off (a still picture)."
+   ],
+   "ms": [
+    "Sama ada hujan sekarang, dan selebat mana, kini membaca radar di titik anda sahaja secara lalai, bukan hujan paling lebat dalam lingkungan kira-kira 5 km, jadi hujan lebat di sebelah tidak lagi dikira di tempat anda.",
+    "“Julat radar” baharu dalam Tetapan: peluncur dari “Titik ini” hingga 10 km, setiap langkah 1 km. Julat lebih besar nampak hujan berdekatan lebih awal tetapi boleh mengira hujan yang tiada di tempat anda. Kad, halaman tempat dan sejam akan datang semuanya menggunakannya.",
+    "“Animasi langit” baharu dalam Tetapan: Penuh, Jimat bateri (langit dilukis pada resolusi lebih rendah) atau Tutup (gambar pegun)."
+   ]
+  },
   {
    "v": "3.55.4",
    "date": "2026-12-13",
@@ -121,23 +141,6 @@
    "ms": [
     "Pada hari cerah, cahaya matahari di belakang halaman tempat kini jauh lebih terang: matahari di kanan atas mempunyai teras putih yang terang, cahaya hangat menerangi bahagian atas langit, dan sinarnya lebih lebar dan terang, berpusing perlahan sambil terang dan malap, dengan silauan kanta yang samar. Biru langit cerah dibuat sedikit lebih gelap supaya cahaya lebih menonjol.",
     "Pada hari kebanyakannya cerah, awan dibuat lebih samar supaya tidak lagi menutup cahaya matahari."
-   ]
-  },
-  {
-   "v": "3.53.0",
-   "date": "2026-12-13",
-   "time": "12:49",
-   "zh": [
-    "两部手机几乎同时改地点或设定时，两边的改动都会留在 Google 帐号里。以前后同步的那部可能把另一部刚加的地点盖掉。",
-    "如果浏览器自己换了推送订阅，App 会马上把新的交给提醒服务器，不用等你下次打开 App。目前只有 Android 的 Chrome 这类浏览器会这样做，iPhone 还不支持。"
-   ],
-   "en": [
-    "When two phones change places or settings at almost the same moment, both changes now stay in your Google account. Before, the phone that synced second could overwrite a place the other had just added.",
-    "If the browser replaces this phone’s push subscription by itself, the app now sends the new one to the reminder server straight away instead of waiting until you next open the app. Browsers such as Chrome on Android do this; iPhone does not support it yet."
-   ],
-   "ms": [
-    "Apabila dua telefon menukar tempat atau tetapan hampir serentak, kedua-dua perubahan kini kekal dalam akaun Google anda. Sebelum ini, telefon yang menyegerak kemudian boleh menimpa tempat yang baru ditambah oleh telefon lain.",
-    "Jika pelayar menukar langganan pemberitahuan telefon ini dengan sendirinya, aplikasi kini terus menghantar yang baharu kepada pelayan peringatan tanpa menunggu anda membuka aplikasi lagi. Pelayar seperti Chrome di Android berbuat begini; iPhone belum menyokongnya."
    ]
   }
  ]
