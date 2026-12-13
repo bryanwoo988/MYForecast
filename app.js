@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.55.3';
+const APP_VERSION = '3.55.4';
 
 /* What changed, per release.
 
@@ -16,6 +16,13 @@ const APP_VERSION = '3.55.3';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.55.4', date:'2026-12-13', time:'16:45',
+   zh:['原来写“实时 · 雷达”的标签，现在写雷达图的时间，例如“雷达 16:20”。气象局的雷达图大约晚十几到二十几分钟才发布，写“实时”会让人以为是现在这一刻。',
+       '地点页上方和首页卡片的雨势，现在跟“下一小时降雨”用同一套说法：小雨、中雨、大雨、暴雨。以前雷达看到最大一级时，上方写“大雨”，下面却写“暴雨”。'],
+   en:['The “Live · Radar” label now shows the time of the radar image instead, for example “Radar 16:20”. MetMalaysia publishes each radar image some ten to twenty-odd minutes late, so “live” suggested this very moment.',
+       'The rain at the top of the place page and on the home cards now uses the same words as the next-hour card: light, moderate, heavy and extreme rain. Before, at the radar’s top level the top said “Heavy rain” while the card below said “Extreme rain”.'],
+   ms:['Label “Langsung · Radar” kini menunjukkan masa imej radar, contohnya “Radar 16:20”. MetMalaysia menerbitkan setiap imej radar kira-kira sepuluh hingga dua puluh lebih minit lewat, jadi “langsung” memberi gambaran masa sekarang.',
+       'Hujan di bahagian atas halaman tempat dan pada kad utama kini menggunakan perkataan yang sama dengan kad hujan sejam akan datang: hujan ringan, sederhana, lebat dan sangat lebat. Sebelum ini, pada tahap tertinggi radar, bahagian atas menulis “Hujan lebat” manakala kad di bawah menulis “Hujan sangat lebat”.']},
   {v:'3.55.3', date:'2026-12-13', time:'16:27',
    zh:['更快、更省电：用 Best Match 的地点卡片，每张只向天气服务器发一个请求，以前是两个，所以打开 app 时的请求少了一半。',
        '首页卡片的天气数字更新时，背景的云和雨会接着动，不再整片重新开始；卡片内容没变时（例如雷达到了但天气一样），卡片完全不重画。',
@@ -706,7 +713,7 @@ zh:{
   sumHot:(t)=>`全天降雨机率低，最高 ${t}`, sumCalm:'全天降雨机率低', sumUnknown:'暂无足够数据',
   sumHotRest:(t)=>`今天接下来降雨机率低，气温最高还会到 ${t}`, sumCalmRest:'今天接下来降雨机率低',
   sumRainH:(h,pk)=>`${h} 可能下雨` + (pk !== null ? `，最高 ${pk}%` : ''), sumShowersH:(h,pk)=>`${h} 可能有阵雨` + (pk !== null ? `，最高 ${pk}%` : ''),
-  sumJoin:a => a.join('、'), liveRadar:'实时 · 雷达',
+  sumJoin:a => a.join('、'), radarAt:h => '雷达 ' + h,
   pNight:'凌晨', pMorning:'早上', pAfternoon:'下午', pEvening:'晚上',
   condT:'实况', vRain:'降雨', vWind:'风速', sInten:'强度', sChance:'降雨机率',
   lyEntry:'详情页排版', lyDesc:'长按一行拖动排序，右边的开关决定显示或隐藏。顶部的温度和日期条固定不动。',
@@ -873,7 +880,7 @@ en:{
   sumHot:(t)=>`Low chance of rain, high of ${t}`, sumCalm:'Low chance of rain all day', sumUnknown:'Not enough data yet',
   sumHotRest:(t)=>`Low chance of rain for the rest of today, still up to ${t}`, sumCalmRest:'Low chance of rain for the rest of today',
   sumRainH:(h,pk)=>`Rain possible ${h}` + (pk !== null ? `, up to ${pk}%` : ''), sumShowersH:(h,pk)=>`Showers possible ${h}` + (pk !== null ? `, up to ${pk}%` : ''),
-  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''), liveRadar:'Live · Radar',
+  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''), radarAt:h => 'Radar ' + h,
   pNight:'overnight', pMorning:'in the morning', pAfternoon:'in the afternoon', pEvening:'in the evening',
   condT:'Conditions', vRain:'Precipitation', vWind:'Wind', sInten:'Intensity', sChance:'Chance of rain',
   lyEntry:'Detail page layout', lyDesc:'Press and hold a row to drag it. The switch on the right shows or hides that section. The temperature header and the date strip stay at the top.',
@@ -1040,7 +1047,7 @@ ms:{
   sumHot:(t)=>`Kebarangkalian hujan rendah, tertinggi ${t}`, sumCalm:'Kebarangkalian hujan rendah sepanjang hari', sumUnknown:'Data belum cukup',
   sumHotRest:(t)=>`Kebarangkalian hujan rendah untuk baki hari ini, suhu masih boleh mencecah ${t}`, sumCalmRest:'Kebarangkalian hujan rendah untuk baki hari ini',
   sumRainH:(h,pk)=>`Mungkin hujan ${h}` + (pk !== null ? `, sehingga ${pk}%` : ''), sumShowersH:(h,pk)=>`Mungkin hujan renyai ${h}` + (pk !== null ? `, sehingga ${pk}%` : ''),
-  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a.join(''), liveRadar:'Langsung · Radar',
+  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a.join(''), radarAt:h => 'Radar ' + h,
   pNight:'dini hari', pMorning:'pagi', pAfternoon:'petang', pEvening:'malam',
   condT:'Keadaan', vRain:'Hujan', vWind:'Angin', sInten:'Keamatan', sChance:'Kebarangkalian hujan',
   lyEntry:'Susunan halaman butiran', lyDesc:'Tekan dan tahan satu baris untuk seretnya. Suis di sebelah kanan menunjuk atau menyembunyikan bahagian itu. Suhu di atas dan jalur tarikh kekal di tempatnya.',
@@ -1737,13 +1744,13 @@ function cardHTML(l){
        same rule as the hourly strip — with the radar's now over the model's */
     const o = cardNow(l, d, m);
     const code = o.code, w = wmo(code); ico = iconFor(code, day);
-    live = o.radar;
+    live = o.radar ? o.radarAt : false;
     cls += ' ' + (w.s === 'rain' ? 'rain' : day === 0 ? 'night' : w.s === 'cloud' ? 'cloud' : '');
     /* the card's sky, colour and motion, as on its place page */
     if(typeof code === 'number'){ cls += ' sky-' + skyTone(code, day); sky = ` data-sky="${code},${day === 0 ? 0 : 1}"`; }
     const rh = pick(c,'relative_humidity_2m',m.id,true);
     const ps = pick(d.daily,'precipitation_sum',m.id,true);
-    const what = (o.from ? t('rainFrom')(o.from) : w[S.lang]) + (nz(o.p) ? ' · ' + Math.round(o.p) + '%' : '');
+    const what = (o.from ? t('rainFrom')(o.from) : condWord(code, o.lv)) + (nz(o.p) ? ' · ' + Math.round(o.p) + '%' : '');
     /* the chance is always Best Match's (it is the one source that has it
        everywhere), so a card on another model says so */
     showsBM = nz(o.p) && m.id !== 'best_match';
@@ -1763,7 +1770,7 @@ function cardHTML(l){
   return `<button class="${cls}" data-id="${l.id}"${sky}>${sky ? '<canvas class="loc-sky" aria-hidden="true"></canvas>' : ''}
       <div class="loc-top">
         <div class="loc-name"><h2>${esc(l.name)}</h2><p>${esc(regionOf(l))}</p></div>
-        <div class="loc-side"><div class="loc-ico">${icon(ico, 66)}</div>${live ? `<em class="live">${esc(t('liveRadar'))}</em>` : ''}</div>
+        <div class="loc-side"><div class="loc-ico">${icon(ico, 66)}</div>${live ? `<em class="live">${esc(t('radarAt')(hhmm(live)))}</em>` : ''}</div>
       </div>
       <div class="loc-temp">${temp}</div>
       <div class="loc-meta">${meta}</div>
@@ -1779,11 +1786,13 @@ function cardNow(l, d, m){
   const o = cardOutlook(c.time, pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true),
     dh && dh.time, dh && pick(dh,'weather_code',m.id,true), dh && pick(dh,'precipitation',m.id,true), d._prob);
   const lv = radarLevelFor(l), rc = radarCode(o.code, lv, d._cc), radar = lv !== null;
-  if(rc === o.code) return Object.assign(o, {radar});
+  /* the time of the radar image the card reads, shown in place of "live" */
+  const radarAt = radar && NC ? NC.tNewest : null;
+  if(rc === o.code) return Object.assign(o, {radar, radarAt, lv});
   /* radar sees rain now: say so, with this hour's chance if the model had it */
-  if(lv > 0) return {code:rc, p:o.from ? null : o.p, from:null, radar};
+  if(lv > 0) return {code:rc, p:o.from ? null : o.p, from:null, radar, radarAt, lv};
   /* radar sees none: read the card as a dry hour, rain later still named */
-  return Object.assign(look(rc), {radar});
+  return Object.assign(look(rc), {radar, radarAt, lv});
 }
 /* the radar for the cards: one image for all of them, then each card again */
 function cardRadar(){
@@ -3299,7 +3308,7 @@ function paintHead(){
       ? `${Math.round(tc)}<span style="font-size:30px;letter-spacing:-1px">${uT()}</span>` : '—';
     /* whatever model is chosen, "now" follows the radar where there is one,
        and says so (Bryan, 2026-12-13); the model keeps the temperature */
-    $('#d-cond').innerHTML = esc(w[S.lang]) + (lv !== null ? `<span class="live">${esc(t('liveRadar'))}</span>` : '');
+    $('#d-cond').innerHTML = esc(condWord(code, lv)) + (lv !== null ? `<span class="live">${esc(t('radarAt')(hhmm(D.nh.tNewest)))}</span>` : '');
     skySet(code, day);
     page.classList.add(skyTone(code, day));
   } else {
@@ -4681,6 +4690,18 @@ function radarSteps(px, nc){
 function radarLevelNow(steps){
   const now = Date.now(), ev = fcNextHourEvents(fcWindowSteps(steps, now, 60), now);
   return ev ? ev.now : null;
+}
+/* The words for the sky now. Where the radar sees rain, its level's own
+   name, the one the next-hour card uses, so the header and that card never
+   name the same rain twice (Bryan, 2026-12-13: 大雨 above, 暴雨 below; the
+   weather codes stop at heavy rain, the radar goes up to extreme).
+   A thunderstorm keeps its name. */
+function condWord(code, lv){
+  if(lv > 0 && !(code >= 95)){
+    const x = t('nhLv')[Math.min(4, lv)];
+    if(x) return x.charAt(0).toUpperCase() + x.slice(1);
+  }
+  return wmo(code)[S.lang];
 }
 function radarCode(code, lv, cc){
   if(lv === null || lv === undefined || typeof code !== 'number') return code;
