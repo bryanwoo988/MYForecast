@@ -16,14 +16,14 @@ const APP_VERSION = '3.55.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
-  {v:'3.55.0', date:'2026-12-13', time:'15:46',
-   zh:['在马来西亚气象局雷达范围内，地点页上方的天气、首页卡片和地图上的图标，现在以雷达看到的“现在”为准：雷达没看到雨，就不再显示毛毛雨或下雨，改用云量显示晴、少云、多云或阴天；雷达看到雨，就按雨的大小显示小雨、中雨或大雨。雷达范围外，或雷达还没载入时，照旧用预报模型。雷达可能漏掉很小的毛毛雨，最新雷达图大约有二三十分钟的延迟。',
+  {v:'3.55.0', date:'2026-12-13', time:'15:48',
+   zh:['在马来西亚气象局雷达范围内，地点页上方的天气、首页卡片和地图上的图标，现在以雷达看到的“现在”为准：雷达没看到雨，就不再显示毛毛雨或下雨，改用云量显示晴、少云、多云或阴天；雷达看到雨，就按雨的大小显示小雨、中雨或大雨。不管选哪个预报模型都一样，旁边会标“实时 · 雷达”；温度和预报还是用你选的模型。雷达范围外，或雷达还没载入时，照旧用预报模型，也不会显示这个标签。雷达可能漏掉很小的毛毛雨，最新雷达图大约有二三十分钟的延迟。',
        '地点页的一句话摘要上面多了一个小标签，写这句话说的是哪一天，加上那天的天气图标，例如“今天 · 12月13日”。摘要直接写几点到几点可能下雨，例如“15:00–17:00 可能下雨，最高 100%”，不再只写“下午有雨”。',
        '修正：大雨只剩最后一小时时，摘要会错写成“零星阵雨”。今天雨停后写“今天接下来降雨机率低”；热天时写的是接下来还会到的最高温，不再是中午已经过去的最高温。'],
-   en:['Inside the MetMalaysia radar, the weather at the top of the place page, the home cards and the map pins now follow what the radar sees now. When the radar sees no rain they no longer show drizzle or rain, and show clear, partly cloudy, mostly cloudy or overcast from the cloud cover instead; when it sees rain they show light, moderate or heavy rain by its level. Outside the radar, or before it loads, the forecast model is used as before. The radar can miss the lightest drizzle, and its newest image is about twenty to thirty minutes old.',
+   en:['Inside the MetMalaysia radar, the weather at the top of the place page, the home cards and the map pins now follow what the radar sees now. When the radar sees no rain they no longer show drizzle or rain, and show clear, partly cloudy, mostly cloudy or overcast from the cloud cover instead; when it sees rain they show light, moderate or heavy rain by its level. This holds whichever forecast model is chosen, marked “Live · Radar”; the temperature and forecasts still come from your model. Outside the radar, or before it loads, the forecast model is used as before and the label is not shown. The radar can miss the lightest drizzle, and its newest image is about twenty to thirty minutes old.',
        'The one-line summary on the place page now has a small label above it saying which day it is about, with that day’s weather icon, such as “Today · 13 Dec”. The line gives the hours it may rain, such as “Rain possible 15:00–17:00, up to 100%”, instead of only “Rain in the afternoon”.',
        'Fixed: heavy rain in its last hour was called “scattered showers”. After today’s rain it now says “Low chance of rain for the rest of today”, and on a hot day it gives the highest temperature still to come, not one from earlier in the day.'],
-   ms:['Di dalam liputan radar MetMalaysia, cuaca di bahagian atas halaman tempat, kad di senarai utama dan ikon pada peta kini mengikut apa yang radar nampak sekarang. Jika radar tidak nampak hujan, ia tidak lagi menunjukkan gerimis atau hujan, sebaliknya cerah, sebahagian berawan, banyak berawan atau mendung mengikut litupan awan; jika radar nampak hujan, ia menunjukkan hujan ringan, sederhana atau lebat mengikut tahapnya. Di luar liputan radar, atau sebelum radar dimuatkan, model ramalan digunakan seperti biasa. Radar mungkin terlepas gerimis yang sangat ringan, dan imej terbarunya lewat kira-kira dua puluh hingga tiga puluh minit.',
+   ms:['Di dalam liputan radar MetMalaysia, cuaca di bahagian atas halaman tempat, kad di senarai utama dan ikon pada peta kini mengikut apa yang radar nampak sekarang. Jika radar tidak nampak hujan, ia tidak lagi menunjukkan gerimis atau hujan, sebaliknya cerah, sebahagian berawan, banyak berawan atau mendung mengikut litupan awan; jika radar nampak hujan, ia menunjukkan hujan ringan, sederhana atau lebat mengikut tahapnya. Ini sama walau model ramalan mana yang dipilih, ditandakan “Langsung · Radar”; suhu dan ramalan masih daripada model anda. Di luar liputan radar, atau sebelum radar dimuatkan, model ramalan digunakan seperti biasa dan label itu tidak ditunjukkan. Radar mungkin terlepas gerimis yang sangat ringan, dan imej terbarunya lewat kira-kira dua puluh hingga tiga puluh minit.',
        'Ringkasan satu baris di halaman tempat kini ada label kecil di atasnya yang menyebut hari mana, bersama ikon cuaca hari itu, contohnya “Hari ini · 13 Dis”. Baris itu menyebut jam yang mungkin hujan, contohnya “Mungkin hujan 15:00–17:00, sehingga 100%”, bukan sekadar “Hujan petang”.',
        'Dibaiki: hujan lebat pada jam terakhirnya disebut “hujan renyai”. Selepas hujan hari ini ia kini menyebut “Kebarangkalian hujan rendah untuk baki hari ini”, dan pada hari panas ia memberi suhu tertinggi yang masih akan datang, bukan suhu yang sudah berlalu.']},
   {v:'3.54.0', date:'2026-12-13', time:'13:55',
@@ -685,7 +685,7 @@ zh:{
   sumHot:(t)=>`全天降雨机率低，最高 ${t}`, sumCalm:'全天降雨机率低', sumUnknown:'暂无足够数据',
   sumHotRest:(t)=>`今天接下来降雨机率低，气温最高还会到 ${t}`, sumCalmRest:'今天接下来降雨机率低',
   sumRainH:(h,pk)=>`${h} 可能下雨` + (pk !== null ? `，最高 ${pk}%` : ''), sumShowersH:(h,pk)=>`${h} 可能有阵雨` + (pk !== null ? `，最高 ${pk}%` : ''),
-  sumJoin:a => a.join('、'),
+  sumJoin:a => a.join('、'), liveRadar:'实时 · 雷达',
   pNight:'凌晨', pMorning:'早上', pAfternoon:'下午', pEvening:'晚上',
   condT:'实况', vRain:'降雨', vWind:'风速', sInten:'强度', sChance:'降雨机率',
   lyEntry:'详情页排版', lyDesc:'长按一行拖动排序，右边的开关决定显示或隐藏。顶部的温度和日期条固定不动。',
@@ -852,7 +852,7 @@ en:{
   sumHot:(t)=>`Low chance of rain, high of ${t}`, sumCalm:'Low chance of rain all day', sumUnknown:'Not enough data yet',
   sumHotRest:(t)=>`Low chance of rain for the rest of today, still up to ${t}`, sumCalmRest:'Low chance of rain for the rest of today',
   sumRainH:(h,pk)=>`Rain possible ${h}` + (pk !== null ? `, up to ${pk}%` : ''), sumShowersH:(h,pk)=>`Showers possible ${h}` + (pk !== null ? `, up to ${pk}%` : ''),
-  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''),
+  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''), liveRadar:'Live · Radar',
   pNight:'overnight', pMorning:'in the morning', pAfternoon:'in the afternoon', pEvening:'in the evening',
   condT:'Conditions', vRain:'Precipitation', vWind:'Wind', sInten:'Intensity', sChance:'Chance of rain',
   lyEntry:'Detail page layout', lyDesc:'Press and hold a row to drag it. The switch on the right shows or hides that section. The temperature header and the date strip stay at the top.',
@@ -1019,7 +1019,7 @@ ms:{
   sumHot:(t)=>`Kebarangkalian hujan rendah, tertinggi ${t}`, sumCalm:'Kebarangkalian hujan rendah sepanjang hari', sumUnknown:'Data belum cukup',
   sumHotRest:(t)=>`Kebarangkalian hujan rendah untuk baki hari ini, suhu masih boleh mencecah ${t}`, sumCalmRest:'Kebarangkalian hujan rendah untuk baki hari ini',
   sumRainH:(h,pk)=>`Mungkin hujan ${h}` + (pk !== null ? `, sehingga ${pk}%` : ''), sumShowersH:(h,pk)=>`Mungkin hujan renyai ${h}` + (pk !== null ? `, sehingga ${pk}%` : ''),
-  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a.join(''),
+  sumJoin:a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a.join(''), liveRadar:'Langsung · Radar',
   pNight:'dini hari', pMorning:'pagi', pAfternoon:'petang', pEvening:'malam',
   condT:'Keadaan', vRain:'Hujan', vWind:'Angin', sInten:'Keamatan', sChance:'Kebarangkalian hujan',
   lyEntry:'Susunan halaman butiran', lyDesc:'Tekan dan tahan satu baris untuk seretnya. Suis di sebelah kanan menunjuk atau menyembunyikan bahagian itu. Suhu di atas dan jalur tarikh kekal di tempatnya.',
@@ -1695,13 +1695,14 @@ function cardHTML(l){
   const m = M(l.model || S.defaultModel);
   /* a payload fetched for another model is not this card's data */
   if(d && d._model && d._model !== m.id) d = undefined;
-  let cls = 'loc', ico = 'cloud', temp, meta, showsBM = false, sky = '';
+  let cls = 'loc', ico = 'cloud', temp, meta, showsBM = false, sky = '', live = false;
   if(d && d.current){
     const c = d.current, day = pick(c,'is_day',m.id,true);
     /* the hour now, or the rain still to come today, with its chance — the
        same rule as the hourly strip — with the radar's now over the model's */
     const o = cardNow(l, d, m);
     const code = o.code, w = wmo(code); ico = iconFor(code, day);
+    live = o.radar;
     cls += ' ' + (w.s === 'rain' ? 'rain' : day === 0 ? 'night' : w.s === 'cloud' ? 'cloud' : '');
     /* the card's sky, colour and motion, as on its place page */
     if(typeof code === 'number'){ cls += ' sky-' + skyTone(code, day); sky = ` data-sky="${code},${day === 0 ? 0 : 1}"`; }
@@ -1711,7 +1712,7 @@ function cardHTML(l){
     /* the chance is always Best Match's (it is the one source that has it
        everywhere), so a card on another model says so */
     showsBM = nz(o.p) && m.id !== 'best_match';
-    temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}</span>`;
+    temp = `<b>${fT(pick(c,'temperature_2m',m.id,true))}</b><span>${esc(what)}${live ? `<em class="live">${esc(t('liveRadar'))}</em>` : ''}</span>`;
     const hi = pick(d.daily,'temperature_2m_max',m.id,true), lo = pick(d.daily,'temperature_2m_min',m.id,true);
     meta = `<span><i>${t('hiLo')}</i> ${fT(hi && hi[0])} / ${fT(lo && lo[0])}</span>
             <span><i>${t('rainToday')}</i> ${ps && nz(ps[0]) ? fR(ps[0]) : '—'}</span>
@@ -1742,12 +1743,12 @@ function cardNow(l, d, m){
     dh && dh.time, dh && pick(dh,'weather_code',m.id,true), dh && pick(dh,'precipitation',m.id,true), d._prob);
   const o = cardOutlook(c.time, pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true),
     dh && dh.time, dh && pick(dh,'weather_code',m.id,true), dh && pick(dh,'precipitation',m.id,true), d._prob);
-  const lv = radarLevelFor(l), rc = radarCode(o.code, lv, d._cc);
-  if(rc === o.code) return o;
+  const lv = radarLevelFor(l), rc = radarCode(o.code, lv, d._cc), radar = lv !== null;
+  if(rc === o.code) return Object.assign(o, {radar});
   /* radar sees rain now: say so, with this hour's chance if the model had it */
-  if(lv > 0) return {code:rc, p:o.from ? null : o.p, from:null};
+  if(lv > 0) return {code:rc, p:o.from ? null : o.p, from:null, radar};
   /* radar sees none: read the card as a dry hour, rain later still named */
-  return look(rc);
+  return Object.assign(look(rc), {radar});
 }
 /* the radar for the cards: one image for all of them, then each card again */
 function cardRadar(){
@@ -3231,16 +3232,18 @@ function paintHead(){
     const P = extProbs(), at = typeof c.time === 'string' ? c.time.slice(0, 13) + ':00' : '';
     const ex = D.ext && D.ext !== 'fail' ? D.ext : null;
     const cc = ex && ex.current && nz(ex.current.cloud_cover) ? ex.current.cloud_cover : sum._cc;
+    const lv = D.nh && typeof D.nh === 'object' ? radarLevelNow(D.nh.steps) : null;
     const code = radarCode(shownCodeP(pick(c,'weather_code',m.id,true), pick(c,'precipitation',m.id,true),
-                            P && nz(P[at]) ? P[at] : null),
-                           D.nh && typeof D.nh === 'object' ? radarLevelNow(D.nh.steps) : null, cc);
+                            P && nz(P[at]) ? P[at] : null), lv, cc);
     const w = wmo(code);
     $('#d-icon').innerHTML = icon(iconFor(code, day), 110);
     /* a model with no current temperature used to read as a confident 0° */
     const tc = pick(c,'temperature_2m',m.id,true);
     $('#d-temp').innerHTML = nz(tc)
       ? `${Math.round(tc)}<span style="font-size:30px;letter-spacing:-1px">${uT()}</span>` : '—';
-    $('#d-cond').textContent = w[S.lang];
+    /* whatever model is chosen, "now" follows the radar where there is one,
+       and says so (Bryan, 2026-12-13); the model keeps the temperature */
+    $('#d-cond').innerHTML = esc(w[S.lang]) + (lv !== null ? `<span class="live">${esc(t('liveRadar'))}</span>` : '');
     skySet(code, day);
     page.classList.add(skyTone(code, day));
   } else {
