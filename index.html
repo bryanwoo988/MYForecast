@@ -563,6 +563,14 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .d-now{text-align:center;margin-top:-6px}
 .d-now .t{font-size:66px;font-weight:200;letter-spacing:-3px;line-height:1}
 .d-now .c{font-size:17px;margin-top:4px;color:rgba(255,255,255,.92)}
+/* "now" came from the radar, not the model (Bryan, 2026-12-13) */
+.live{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 8px 2px 7px;border-radius:999px;
+  font-size:11px;font-weight:600;font-style:normal;letter-spacing:.3px;line-height:1.4;vertical-align:middle;
+  background:rgba(255,255,255,.16);color:#fff}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:#4cd964;animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.live::before{animation:none}}
+.loc-temp .live{display:flex;width:max-content;margin:6px 0 0}
 .d-badge{display:flex;justify-content:center;margin-top:12px}
 #detail.scrolled .d-bar::before{opacity:1}
 /* the date strip sticks directly under .d-bar, whose height is
@@ -683,6 +691,12 @@ body.map-mode .seg button{padding:8px 0;font-size:15px}
 .d-body{padding:16px 16px calc(46px + var(--safe-b))}
 .d-sum{margin:0 0 14px;padding:12px 15px;border-radius:15px;font-size:15px;line-height:1.5;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.d-sum p{margin:0}
+/* the day the line is about, with that day's icon (Bryan, 2026-12-13) */
+.d-sum-day{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:12.5px;font-weight:600;
+  letter-spacing:.3px;color:rgba(255,255,255,.72)}
+.d-sum-ic{display:inline-flex;width:22px;height:22px;flex:0 0 22px}
+.d-sum-ic svg{width:22px;height:22px}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
 .wcard{background:rgba(var(--card),.34);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px;
   border:1px solid rgba(255,255,255,.14);min-width:0}

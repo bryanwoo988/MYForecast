@@ -60,25 +60,34 @@ function summarize(o){
 
   /* `wet` is the hourly strip's own verdict (rain icon or not). When it is
      given, the sentence and the icons cannot disagree: one wet hour is a
-     shower, two or more in a row is rain. Without it, the old chance rule. */
-  const wet = Array.isArray(o.wet) ? o.wet.slice(from) : null;
-  const runs = rainRuns(ahead, RAIN_PROB, RUN_LEN, wet);
-  if(runs.length){
-    const r = runs.reduce((a, b) => (b.peak > a.peak ? b : a));
-    return {kind:'rain', rest, from:r.from + from, to:r.to + from, peak:r.peak,
-            part:partOfDay(r.from + from)};
-  }
+     shower, two or more in a row is rain. Without it, the old chance rule.
 
-  /* nothing sustained, but a single hour over the line still deserves a word */
-  let peak = 0, at = -1;
-  ahead.forEach((v, i) => {
-    if(wet && !wet[i]) return;
-    if(num(v) && v > peak){ peak = v; at = i + from; }
-  });
-  if(wet){
-    if(at < 0){ const k = wet.findIndex(Boolean); if(k >= 0) at = k + from; }
-    if(at >= 0) return {kind:'showers', rest, peak, at, part:partOfDay(at)};
-  } else if(peak >= RAIN_PROB) return {kind:'showers', rest, peak, at, part:partOfDay(at)};
+     Stretches are found over the whole day and then cut at `from`, so rain
+     that began before now keeps its length: heavy rain in its last hour used
+     to be judged on that one hour alone and called "scattered showers"
+     (Bryan, 2026-12-13). */
+  const wetAll = Array.isArray(o.wet) ? o.wet : null;
+  const isWet = i => wetAll ? !!wetAll[i] : (num(all[i]) && all[i] >= RAIN_PROB);
+  const spans = [];
+  for(let i = 0, st = -1; i <= all.length; i++){
+    if(i < all.length && isWet(i)){ if(st < 0) st = i; continue; }
+    if(st >= 0 && i - 1 >= from){
+      const a = Math.max(st, from), z = i - 1;
+      let peak = 0;
+      for(let k = a; k <= z; k++) if(num(all[k]) && all[k] > peak) peak = all[k];
+      spans.push({from:a, to:z, peak, len:i - st});
+    }
+    st = -1;
+  }
+  if(spans.length){
+    /* the chance rule without icons still asks for a real chance somewhere */
+    if(wetAll || spans.some(x => x.peak >= RAIN_PROB)){
+      const top = spans.reduce((p, q) => (q.peak > p.peak ? q : p));
+      const kind = spans.some(x => x.len >= RUN_LEN) ? 'rain' : 'showers';
+      return {kind, rest, spans, from:top.from, to:top.to, at:top.from, peak:Math.max(...spans.map(x => x.peak)),
+              part:partOfDay(top.from)};
+    }
+  }
 
   if(num(o.tMax) && o.tMax >= HOT_C) return {kind:'hot', rest, tMax:o.tMax};
   return {kind:'calm', rest};

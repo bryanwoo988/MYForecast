@@ -125,3 +125,18 @@ test('跟每小时图标同一规则：没有雨图标就不说雨，就算机�
   const s = summarize({probs, wet:probs.map(() => false), tMax:30, from:0});
   assert.strictEqual(s.kind, 'calm');
 });
+
+/* heavy rain in its last hour is still rain, not "scattered showers" */
+test('下雨最后一小时仍然算雨，不变成零星阵雨', () => {
+  const probs = [...Array(15).fill(5), 90, 100, ...Array(7).fill(5)];
+  const wet = probs.map((_, i) => i === 15 || i === 16);
+  const s = summarize({probs, wet, tMax:30, from:16});
+  assert.strictEqual(s.kind, 'rain');
+  assert.deepStrictEqual(s.spans.map(x => [x.from, x.to]), [[16, 16]]);
+  assert.strictEqual(summarize({probs, wet, tMax:30, from:17}).kind, 'calm');
+});
+test('几段雨都列出来，按时间排', () => {
+  const probs = Array(24).fill(5); [9, 10, 18, 19, 20].forEach(i => { probs[i] = 80; });
+  const s = summarize({probs, wet:probs.map(p => p > 50), tMax:30, from:0});
+  assert.deepStrictEqual(s.spans.map(x => [x.from, x.to]), [[9, 10], [18, 20]]);
+});
