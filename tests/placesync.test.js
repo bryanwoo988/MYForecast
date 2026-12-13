@@ -70,3 +70,18 @@ test('settings: an account without settings gets this phone\'s, and equal sides 
   assert.strictEqual(same.send, false);
   assert.deepStrictEqual(same.take, {});
 });
+
+test('language is its own settings group', () => {
+  assert.ok(P.PS_SET_GROUPS.includes('lang'));
+  const r = P.psMergeSettings({lang:{v:'en', at:100}, prefs:{v:{u:1}, at:900}},
+                              {lang:{v:'zh', at:500}, prefs:{v:{u:2}, at:200}});
+  assert.deepStrictEqual(r.take, {lang:'zh'});
+  assert.strictEqual(r.merged.prefs.v.u, 1);
+  assert.strictEqual(r.send, true);
+});
+
+test('groups from a newer version are kept', () => {
+  const r = P.psMergeSettings({prefs:{v:1, at:5}}, {prefs:{v:1, at:5}, future:{v:'x', at:9}});
+  assert.deepStrictEqual(r.merged.future, {v:'x', at:9});
+  assert.deepStrictEqual(r.take, {});
+});

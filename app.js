@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.50.0';
+const APP_VERSION = '3.51.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.50.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.51.0', date:'2026-12-13', time:'10:07',
+   zh:['语言也跟着帐号同步了：在一支手机换了中文、English 或 Bahasa Melayu，登录同一个 Google 帐号的其他手机下次同步时也会换过去。设置里“立即同步”下面的说明也加上了“语言”。'],
+   en:['The language now syncs with your account too: switch to 中文, English or Bahasa Melayu on one phone, and your other phones signed in to the same Google account switch at their next sync. The line under \u201cSync now\u201d in Settings now lists language as well.'],
+   ms:['Bahasa kini turut diselaraskan dengan akaun anda: tukar kepada 中文, English atau Bahasa Melayu pada satu telefon, dan telefon lain yang log masuk dengan akaun Google yang sama akan bertukar pada penyelarasan seterusnya. Baris di bawah \u201cSelaraskan\u201d dalam Tetapan kini turut menyenaraikan bahasa.']},
   {v:'3.50.0', date:'2026-12-13', time:'09:54',
    zh:['欢迎页改成和 Bible app 一样的排法：上面是图标和 MYForecast，右上角一个语言按钮，按一下会跳出中文、English、Bahasa Melayu 让你选；下面一张卡片从底部滑上来，有“使用 Google 登录”、“或”，和“先不登录，直接开始”。', '登录服务一时连不上、但手机其实有网络时，账户不会再写“离线”，而是写“这次没同步成功，稍后会再试”。'],
    en:['The welcome page now follows the Bible app: the icon and MYForecast at the top, one language button at the top right that opens a menu with 中文, English and Bahasa Melayu, and a card that slides up from the bottom with Continue with Google, \u201cor\u201d, and Start without signing in.', 'If the sign-in service can\u2019t be reached while the phone is online, the account no longer says \u201cOffline\u201d; it says the sync didn\u2019t work this time and will try again.'],
@@ -701,7 +705,7 @@ zh:{
   nhStopAt:h => h + ' 停', nhNowIs:lv => '现在' + lv, nhAll:lv => '未来一小时都是' + lv, nhJoin:'，', nhInfo:'资料说明',
   nhFail:'暂时读不到雷达', nhSrc:h => 'MetMalaysia 雷达实测（' + h + '）。往后一小时是本 App 按最近 20 分钟雨的移动往前推算的，不是气象局的预报，算不出雨变大或变小；图上的毫米数是按雷达颜色估的。首页卡片「几点起可能有雨」用的是模式预报，所以两者可能不同',
   acctTitle:'账户', acctSub:'用 Google 登录，换手机也能找回你存的地点、提醒和排版。不登录也可以照常使用。', signInG:'使用 Google 登录', signOut:'登出', syncNow:'立即同步',
-  syncWhat:'地点、提醒、排版、单位、模型', lastSync:w => '上次同步 ' + w, notSynced:'还没同步', stOk:'已同步', stBusy:'同步中', stOff:'离线', stErr:'未同步', stDenied:'未开通', outAskT:'要登出吗？', outAsk:'这支手机上的地点和设定会留着。用同一个 Google 帐号再登录，就会继续同步。', outNo:'取消',
+  syncWhat:'地点、提醒、排版、单位、模型、语言', lastSync:w => '上次同步 ' + w, notSynced:'还没同步', stOk:'已同步', stBusy:'同步中', stOff:'离线', stErr:'未同步', stDenied:'未开通', outAskT:'要登出吗？', outAsk:'这支手机上的地点和设定会留着。用同一个 Google 帐号再登录，就会继续同步。', outNo:'取消',
   syncing:'同步中…', synced:'地点已同步', syncOffline:'没有网络，联网后会同步', syncError:'这次没同步成功，稍后会再试', syncDenied:'云端还没开通，地点先存在这支手机', syncOn:'同步已开启',
   signedIn:n => '已登录 ' + n + '，地点会自动同步', signedOut:'已登出，地点还留在这支手机', signInFail:'登录没有成功，请再试一次', signInSlow:'Google 太久没有回应。请再点一次按钮试试。', signInBlocked:'手机挡住了 Google 登录窗口。请再点一次按钮。', signInOffline:'要联网才能登录',
   wTag:'各家气象预报，并排比较', wWait:'正在打开 Google…',
@@ -857,7 +861,7 @@ en:{
   nhStopAt:h => 'stopping around ' + h, nhNowIs:lv => lv + ' now', nhAll:lv => lv + ' for the whole hour', nhJoin:', ', nhInfo:'About this data',
   nhFail:'Radar not available right now', nhSrc:h => 'MetMalaysia radar, observed (' + h + '). The hour ahead is carried forward by this app along the rain\u2019s motion over the last 20 minutes; it is not MetMalaysia\u2019s forecast and cannot show rain growing or dying out. The mm on the chart are estimated from the radar colours. The home card\u2019s \u201cRain possible from\u201d comes from the model forecast, so the two can differ',
   acctTitle:'Account', acctSub:'Sign in with Google and your saved places, reminders and layout come back on a new phone. Everything works the same without signing in.', signInG:'Continue with Google', signOut:'Sign out', syncNow:'Sync now',
-  syncWhat:'places, reminders, layout, units, models', lastSync:w => 'Last synced ' + w, notSynced:'Not synced yet', stOk:'Synced', stBusy:'Syncing', stOff:'Offline', stErr:'Not synced', stDenied:'Not set up', outAskT:'Sign out?', outAsk:'Your places and settings stay on this phone. Sign in again with the same Google account to sync again.', outNo:'Cancel',
+  syncWhat:'places, reminders, layout, units, models, language', lastSync:w => 'Last synced ' + w, notSynced:'Not synced yet', stOk:'Synced', stBusy:'Syncing', stOff:'Offline', stErr:'Not synced', stDenied:'Not set up', outAskT:'Sign out?', outAsk:'Your places and settings stay on this phone. Sign in again with the same Google account to sync again.', outNo:'Cancel',
   syncing:'Syncing…', synced:'Places in sync', syncOffline:'Offline; will sync when back online', syncError:'Couldn\u2019t sync this time; will try again', syncDenied:'Cloud sync isn\u2019t switched on yet; places stay on this phone', syncOn:'Sync is on',
   signedIn:n => 'Signed in as ' + n + '; places will sync', signedOut:'Signed out; your places stay on this phone', signInFail:'Sign-in didn\u2019t work. Please try again', signInSlow:'Google took too long to answer. Tap the button to try again.', signInBlocked:'Your phone blocked the Google sign-in window. Tap the button again.', signInOffline:'You need a connection to sign in',
   wTag:'Every forecast, side by side', wWait:'Opening Google…',
@@ -1013,7 +1017,7 @@ ms:{
   nhStopAt:h => 'berhenti kira-kira ' + h, nhNowIs:lv => lv + ' sekarang', nhAll:lv => lv + ' sepanjang sejam', nhJoin:', ', nhInfo:'Tentang data ini',
   nhFail:'Radar tidak dapat dibaca sekarang', nhSrc:h => 'Radar MetMalaysia, cerapan (' + h + '). Sejam ke hadapan diunjurkan oleh aplikasi ini mengikut pergerakan hujan dalam 20 minit terakhir; ia bukan ramalan MetMalaysia dan tidak dapat menunjukkan hujan membesar atau reda. Nilai mm pada carta dianggarkan daripada warna radar. \u201cMungkin hujan dari\u201d pada kad utama datang dari ramalan model, jadi kedua-duanya boleh berbeza',
   acctTitle:'Akaun', acctSub:'Log masuk dengan Google dan lokasi simpanan, peringatan dan susun atur anda kembali di telefon baharu. Semuanya berfungsi sama tanpa log masuk.', signInG:'Teruskan dengan Google', signOut:'Log keluar', syncNow:'Selaraskan',
-  syncWhat:'lokasi, peringatan, susun atur, unit, model', lastSync:w => 'Terakhir diselaraskan ' + w, notSynced:'Belum diselaraskan', stOk:'Diselaraskan', stBusy:'Menyelaraskan', stOff:'Luar talian', stErr:'Tidak diselaraskan', stDenied:'Belum disediakan', outAskT:'Log keluar?', outAsk:'Lokasi dan tetapan anda kekal di telefon ini. Log masuk semula dengan akaun Google yang sama untuk menyelaraskan lagi.', outNo:'Batal',
+  syncWhat:'lokasi, peringatan, susun atur, unit, model, bahasa', lastSync:w => 'Terakhir diselaraskan ' + w, notSynced:'Belum diselaraskan', stOk:'Diselaraskan', stBusy:'Menyelaraskan', stOff:'Luar talian', stErr:'Tidak diselaraskan', stDenied:'Belum disediakan', outAskT:'Log keluar?', outAsk:'Lokasi dan tetapan anda kekal di telefon ini. Log masuk semula dengan akaun Google yang sama untuk menyelaraskan lagi.', outNo:'Batal',
   syncing:'Menyelaraskan…', synced:'Lokasi diselaraskan', syncOffline:'Tiada talian; akan diselaraskan apabila dalam talian', syncError:'Tidak dapat diselaraskan kali ini; akan cuba lagi', syncDenied:'Penyelarasan awan belum dihidupkan; lokasi kekal di telefon ini', syncOn:'Penyelarasan dihidupkan',
   signedIn:n => 'Log masuk sebagai ' + n + '; lokasi akan diselaraskan', signedOut:'Log keluar; lokasi anda kekal di telefon ini', signInFail:'Log masuk tidak berjaya. Sila cuba lagi', signInSlow:'Google terlalu lama menjawab. Ketik butang untuk cuba lagi.', signInBlocked:'Telefon anda menyekat tetingkap log masuk Google. Ketik butang sekali lagi.', signInOffline:'Perlu talian untuk log masuk',
   wTag:'Semua ramalan, sebelah-menyebelah', wWait:'Membuka Google…',
@@ -6172,12 +6176,13 @@ function acctApplyPlaces(list){
   if(S.notify && S.notify.enabled) scheduleSync();
 }
 /* Settings from the account (account.js acctApplySet): the card layout, the
-   reminder times and rules, the units, the default model and the models
-   compared. Whether
+   reminder times and rules, the units, the default model, the models
+   compared and the language. Whether
    reminders are on stays this phone's, since each phone asks its own
    permission. */
 function acctApplySettings(take){
-  const units = JSON.stringify(S.units), model = S.defaultModel;
+  const units = JSON.stringify(S.units), model = S.defaultModel, lang = S.lang;
+  if('lang' in take && typeof take.lang === 'string' && T[take.lang]) S.lang = take.lang;
   if('layout' in take) S.layout = take.layout && typeof take.layout === 'object' ? take.layout : null;
   if('reminders' in take && take.reminders && typeof take.reminders === 'object')
     S.notify = Object.assign({}, take.reminders, {enabled:!!(S.notify && S.notify.enabled)});
@@ -6187,6 +6192,10 @@ function acctApplySettings(take){
     if(typeof take.prefs.defaultModel === 'string') S.defaultModel = take.prefs.defaultModel;
   }
   sanitizeState(); saveNow();
+  if(S.lang !== lang){
+    applyLang();
+    if($('#welcome')) drawWelcome();
+  }
   if(JSON.stringify(S.units) !== units || S.defaultModel !== model){
     Object.keys(cache).forEach(x => delete cache[x]);
     renderList(); refreshPins(); loadAll();
@@ -6195,7 +6204,7 @@ function acctApplySettings(take){
   if($('#layout').classList.contains('on')) paintLayout();
   if($('#notify').classList.contains('on')) paintNotify();
   if(openSheetId === '#sheet-set') drawSettings();
-  if('reminders' in take || 'prefs' in take) resyncReminders();
+  if('reminders' in take || 'prefs' in take || S.lang !== lang) resyncReminders();
 }
 acctListen(kind => {
   if(kind === 'status'){ acctPaintSync(); return; }

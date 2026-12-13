@@ -12,8 +12,8 @@
    follow the account since v3.47.0, the newer change winning
    (placesync.js psMergeSettings): the place page's card layout, the
    reminder times and rules, and the units, default model and models
-   compared. Whether reminders are on, the language and the map style stay
-   per phone. */
+   compared; the language since v3.51.0. Whether reminders are on and the
+   map style stay per phone. */
 
 const ACCT_CONFIG = {
   apiKey:'AIzaSyABJimuzamrz9QsIXr14rQQZtID0bwEodY',
@@ -135,7 +135,7 @@ function acctSetValues(){
   if(typeof S === 'undefined') return null;
   let rem = null;
   if(S.notify && typeof S.notify === 'object'){ rem = Object.assign({}, S.notify); delete rem.enabled; }
-  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare, defaultModel:S.defaultModel}};
+  return {layout:S.layout || null, reminders:rem, prefs:{units:S.units, compare:S.compare, defaultModel:S.defaultModel}, lang:S.lang || null};
 }
 const acctSetSig = v => { try{ return JSON.stringify(v === undefined ? null : v); }catch(e){ return ''; } };
 /* This phone's side, {group:{v, at}}, with a group that changed since the
