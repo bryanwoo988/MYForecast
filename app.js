@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.52.1';
+const APP_VERSION = '3.52.2';
 
 /* What changed, per release.
 
@@ -16,6 +16,10 @@ const APP_VERSION = '3.52.1';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.52.2', date:'2026-12-13', time:'10:23',
+   zh:['从一页打开的另一页，关掉后会回到原来那一页，停在原来的位置，像 iPhone 一样：设置里的“使用说明与关于”和“更新内容”按“完成”或“知道了”会回到设置；“使用说明与关于”里的“更新记录”会回到使用说明；通知记录里打开的提醒，或从通知记录、提醒打开的地点，返回后会回到通知记录或提醒。手机的返回手势也一样。'],
+   en:['A page opened from another page now closes back to that page, where you left it, like the iPhone: Help & about and What\u2019s new in Settings go back to Settings on Done or Got it; What\u2019s new inside Help & about goes back to Help & about; a reminder opened from Past notifications, or a place opened from Past notifications or a reminder, goes back there. The phone\u2019s own back gesture does the same.'],
+   ms:['Halaman yang dibuka dari halaman lain kini ditutup kembali ke halaman itu, di tempat anda tinggalkan, seperti iPhone: Panduan & perihal dan Apa yang baharu dalam Tetapan kembali ke Tetapan apabila Selesai atau Faham ditekan; Apa yang baharu dalam Panduan & perihal kembali ke Panduan & perihal; peringatan yang dibuka dari Makluman lepas, atau tempat yang dibuka dari Makluman lepas atau peringatan, kembali ke situ. Gerak isyarat kembali telefon juga sama.']},
   {v:'3.52.1', date:'2026-12-13', time:'10:16',
    zh:['在“通知提醒”、“详情页排版”、“对比哪些模式”和“单位”这几页按返回，会回到设置原来的位置，像 iPhone 的设置一样，不再直接回到主画面。','“详情页排版”、“对比哪些模式”和“单位”的列表现在放在和设置一样的卡片里。'],
    en:['Back on Reminders, Detail page layout, Models to compare and Units now returns to Settings where you left it, like the iPhone\u2019s own Settings, instead of going straight to the main screen.','Detail page layout, Models to compare and Units now show their lists on the same cards as Settings.'],
@@ -2915,20 +2919,63 @@ function refreshPins(){
 }
 
 /* ---------- 10. Sheets ---------- */
+/* A sheet opened from another sheet (Help & about or What's new from
+   Settings, What's new from Help & about, a reminder from Past
+   notifications) closes back to the one it came from, scrolled where it
+   was, as on the iPhone. sheetStack holds the sheets underneath; they all
+   share the one history entry pushed when the first sheet opened. */
 let openSheetId = null;
+let sheetStack = [];
+function sheetBody(id){ return $(id + ' .sheet-body'); }
+function redrawSheet(id){
+  if(id === '#sheet-set') drawSettings();
+  else if(id === '#sheet-inbox') drawInbox();
+}
 function show(id){
-  if(openSheetId) $(openSheetId).classList.remove('on');
-  else { try{ history.pushState({pw:'sheet'}, ''); }catch(e){} }
+  if(openSheetId && openSheetId !== id){
+    const b = sheetBody(openSheetId);
+    sheetStack.push({id:openSheetId, top:b ? b.scrollTop : 0});
+    $(openSheetId).classList.remove('on');
+  }else if(!openSheetId && !(history.state && history.state.pw === 'sheet')){
+    try{ history.pushState({pw:'sheet'}, ''); }catch(e){}
+  }
   openSheetId = id; $(id).classList.add('on'); $('#scrim').classList.add('on');
+  const b = sheetBody(id); if(b) b.scrollTop = 0;
+}
+/* the sheet underneath comes back, redrawn where its figures may have changed */
+function sheetBack(){
+  const prev = sheetStack.pop();
+  if(openSheetId) $(openSheetId).classList.remove('on');
+  openSheetId = prev.id;
+  redrawSheet(prev.id);
+  $(prev.id).classList.add('on'); $('#scrim').classList.add('on');
+  const b = sheetBody(prev.id); if(b) b.scrollTop = prev.top;
 }
 /* closes without touching history — used by the popstate handler */
 function closeSheetNow(){
   if(openSheetId) $(openSheetId).classList.remove('on');
-  openSheetId = null; $('#scrim').classList.remove('on');
+  openSheetId = null; sheetStack = []; $('#scrim').classList.remove('on');
 }
 function hide(){
+  if(sheetStack.length){ sheetBack(); return; }
   if(history.state && history.state.pw === 'sheet') history.back();
   else closeSheetNow();
+}
+/* A place opened from a sheet (Past notifications, or a reminder about
+   several places) goes back to that sheet when it closes. */
+let detailFrom = null;
+function detailFromSheet(id){
+  detailFrom = openSheetId ? {id:openSheetId, stack:sheetStack.slice(), top:(sheetBody(openSheetId) || {}).scrollTop || 0} : null;
+  closeSheetNow();
+  openDetail(id, true);
+}
+function backToDetailSheet(){
+  const f = detailFrom; detailFrom = null;
+  if(!f) return;
+  redrawSheet(f.id);
+  show(f.id);
+  sheetStack = f.stack;
+  const b = sheetBody(f.id); if(b) b.scrollTop = f.top;
 }
 $('#scrim').addEventListener('click', hide);
 $$('[data-close]').forEach(b => b.addEventListener('click', hide));
@@ -3054,8 +3101,9 @@ function detailChrome(){
   if(dd && bar) dd.classList.toggle('stuck', dd.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom + 1);
 }
 $('#detail').addEventListener('scroll', detailChrome, {passive:true});
-function openDetail(id){
+function openDetail(id, fromSheet){
   const loc = S.locations.find(x => x.id === id); if(!loc) return;
+  if(!fromSheet) detailFrom = null;
   /* a new location always opens on today; D.day survives everything else */
   D = {loc, main:null, cmp:null, cmpIds:null, ext:null, acc:null, off:offNow(loc), nh:null, air:null, day:0, hvar:'temp', busy:false, seq:++detailSeq};
   paintHead();
@@ -3076,7 +3124,7 @@ function closeDetail(){
 /* always leave through here so the history entry pushed on open is consumed */
 function exitDetail(){
   if(history.state && history.state.pw === 'detail') history.back();
-  else closeDetail();
+  else { closeDetail(); backToDetailSheet(); }
 }
 $('#d-back').addEventListener('click', exitDetail);
 $('#nt-back').addEventListener('click', exitNotify);
@@ -6658,11 +6706,17 @@ window.addEventListener('resize', () => {
   }, 160);
 });
 window.addEventListener('popstate', () => {
-  if(openSheetId){ closeSheetNow(); return; }
+  if(openSheetId){
+    /* the phone's own back on a sheet opened from another sheet: back to that
+       one, which needs its history entry again */
+    if(sheetStack.length){ sheetBack(); try{ history.pushState({pw:'sheet'}, ''); }catch(e){} }
+    else closeSheetNow();
+    return;
+  }
   if($('#layout').classList.contains('on')){ closeLayout(); backToSettings(); return; }
   if($('#setpage').classList.contains('on')){ closeSetPage(); backToSettings(); return; }
   if($('#notify').classList.contains('on')){ closeNotify(); backToSettings(); return; }
-  if($('#detail').classList.contains('on')) closeDetail();
+  if($('#detail').classList.contains('on')){ closeDetail(); backToDetailSheet(); }
 });
 
 /* A reminder about a single plot opens that plot when tapped: the service
@@ -6693,9 +6747,9 @@ function openFromNotice(id){
    its first few lines, whatever the phone; this page lists every plot the
    reminder covered with its complete figures, worst first, each one a way
    into that plot. */
-function showNotice(n){
+function showNotice(n, fromInbox){
   if(!n || typeof n !== 'object') return;
-  if(openSheetId) closeSheetNow();
+  if(openSheetId && !fromInbox) closeSheetNow();
   if($('#notify').classList.contains('on')) closeNotify();
   if($('#layout').classList.contains('on')) closeLayout();
   if($('#setpage').classList.contains('on')) closeSetPage();
@@ -6719,8 +6773,7 @@ function showNotice(n){
   $('#notice-body').innerHTML = html;
   $$('#notice-body [data-notice-loc]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.noticeLoc;
-    closeSheetNow();
-    if(S.locations.some(l => l.id === id)) openDetail(id);
+    if(S.locations.some(l => l.id === id)) detailFromSheet(id);
   }));
   show('#sheet-notice');
 }
@@ -6843,8 +6896,8 @@ function drawInbox(){
     if(!e) return;
     /* one plot opens it, the way tapping the banner does; several open the
        full list of them */
-    if(e.loc && S.locations.some(l => l.id === e.loc)){ closeSheetNow(); openDetail(e.loc); return; }
-    showNotice({title:e.title, body:e.body, detail:e.detail, more:e.more, at:e.at});
+    if(e.loc && S.locations.some(l => l.id === e.loc)){ detailFromSheet(e.loc); return; }
+    showNotice({title:e.title, body:e.body, detail:e.detail, more:e.more, at:e.at}, true);
   }));
 }
 async function openInbox(){
