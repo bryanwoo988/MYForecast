@@ -1,6 +1,20 @@
 {
- "v": "3.55.1",
+ "v": "3.55.2",
  "releases": [
+  {
+   "v": "3.55.2",
+   "date": "2026-12-13",
+   "time": "15:57",
+   "zh": [
+    "首页卡片上的“实时 · 雷达”标签移到右上角天气图标下面。雷达只决定图标和背景动画；“几点可能下雨”那句是模型预报，原来标签放在那句下面，看起来像那句也来自雷达。"
+   ],
+   "en": [
+    "On the home cards, the “Live · Radar” label now sits under the weather icon at the top right. Radar decides only the icon and the moving sky; the “Rain possible from…” line is the model’s forecast, and the label under it made it look as if that line came from radar."
+   ],
+   "ms": [
+    "Pada kad skrin utama, label “Langsung · Radar” kini di bawah ikon cuaca di kanan atas. Radar hanya menentukan ikon dan langit bergerak; ayat “Mungkin hujan dari…” ialah ramalan model, dan label di bawahnya membuat ayat itu nampak seperti dari radar."
+   ]
+  },
   {
    "v": "3.55.1",
    "date": "2026-12-13",
@@ -121,23 +135,6 @@
    ],
    "ms": [
     "Halaman yang dibuka dari halaman lain kini ditutup kembali ke halaman itu, di tempat anda tinggalkan, seperti iPhone: Panduan & perihal dan Apa yang baharu dalam Tetapan kembali ke Tetapan apabila Selesai atau Faham ditekan; Apa yang baharu dalam Panduan & perihal kembali ke Panduan & perihal; peringatan yang dibuka dari Makluman lepas, atau tempat yang dibuka dari Makluman lepas atau peringatan, kembali ke situ. Gerak isyarat kembali telefon juga sama."
-   ]
-  },
-  {
-   "v": "3.52.1",
-   "date": "2026-12-13",
-   "time": "10:16",
-   "zh": [
-    "在“通知提醒”、“详情页排版”、“对比哪些模式”和“单位”这几页按返回，会回到设置原来的位置，像 iPhone 的设置一样，不再直接回到主画面。",
-    "“详情页排版”、“对比哪些模式”和“单位”的列表现在放在和设置一样的卡片里。"
-   ],
-   "en": [
-    "Back on Reminders, Detail page layout, Models to compare and Units now returns to Settings where you left it, like the iPhone’s own Settings, instead of going straight to the main screen.",
-    "Detail page layout, Models to compare and Units now show their lists on the same cards as Settings."
-   ],
-   "ms": [
-    "Butang Kembali pada Peringatan, Susun atur halaman butiran, Model untuk dibanding dan Unit kini kembali ke Tetapan di tempat anda tinggalkan, seperti Tetapan iPhone, dan tidak lagi terus ke skrin utama.",
-    "Susun atur halaman butiran, Model untuk dibanding dan Unit kini memaparkan senarainya dalam kad yang sama seperti Tetapan."
    ]
   }
  ]
