@@ -1,6 +1,23 @@
 {
- "v": "3.51.0",
+ "v": "3.52.0",
  "releases": [
+  {
+   "v": "3.52.0",
+   "date": "2026-12-13",
+   "time": "10:11",
+   "zh": [
+    "从旧的 CompareCast 网址或图标打开时，会跳出一个说明：App 改名为 MYForecast，教你怎样把新图标加到主屏幕（先登录 Google，复制新网址，用 Safari 打开，共享 → 添加到主屏幕，再删掉旧图标），还有一个“复制新网址”按钮。",
+    "设置里的“对比哪些模式”和“单位”各收成一行：一行写着你选了哪些模式，另一行写着 °C · km/h · mm 这类单位。点进去才打开自己的一页去勾选或换单位，和“通知提醒”“详情页排版”一样，用左上角的返回键回去。"
+   ],
+   "en": [
+    "Opening the old CompareCast address or icon now shows a note that the app is now MYForecast and how to add the new icon to your home screen (sign in with Google, copy the new address, open it in Safari, Share → Add to Home Screen, then delete the old icon), with a Copy new address button.",
+    "In Settings, Models to compare and Units are now one row each: one shows the models you ticked, the other the units, such as °C · km/h · mm. Tap a row to open its own page to tick models or change units, like Reminders and Detail page layout, and use the Back button at the top left to return."
+   ],
+   "ms": [
+    "Membuka alamat atau ikon CompareCast yang lama kini memaparkan nota bahawa aplikasi ini kini MYForecast dan cara menambah ikon baharu ke skrin utama (log masuk dengan Google, salin alamat baharu, buka dalam Safari, Kongsi → Tambah ke Skrin Utama, kemudian padam ikon lama), dengan butang Salin alamat baharu.",
+    "Dalam Tetapan, Model untuk dibanding dan Unit kini satu baris setiap satu: satu menunjukkan model yang anda tanda, satu lagi unit, seperti °C · km/h · mm. Ketik baris untuk membuka halamannya sendiri bagi menanda model atau menukar unit, seperti Peringatan dan Susun atur halaman butiran, dan guna butang Kembali di kiri atas untuk kembali."
+   ]
+  },
   {
    "v": "3.51.0",
    "date": "2026-12-13",
@@ -127,23 +144,6 @@
    ],
    "ms": [
     "Log masuk dengan Google kini menggunakan projek Firebase CompareCast sendiri, bukan lagi projek aplikasi English. Jika anda sudah log masuk, anda akan dilog keluar sekali: log masuk semula di bahagian atas Tetapan. Tempat anda kekal di telefon ini dan disimpan ke tempat baharu selepas anda log masuk."
-   ]
-  },
-  {
-   "v": "3.46.2",
-   "date": "2026-12-13",
-   "time": "05:32",
-   "zh": [
-    "地点详情页最上面不再有一条深色的横线：页面在最上面时，天空一直连到屏幕顶端，像苹果天气。往下滑之后，按钮后面才会出现深色底，让内容看得清楚。",
-    "日期那一条改成半透明，云和天空会在后面继续，不再被切成上下两段。滑到顶部贴住时，才变回深色底，让下面滑过的卡片不会挡到日期。"
-   ],
-   "en": [
-    "No more dark band across the top of the place page: at the top of the page the sky now runs right up to the top of the screen, like Apple Weather. The dark backing behind the buttons only appears once you scroll, so content stays readable.",
-    "The date strip is now see-through, so the sky and clouds carry on behind it instead of being cut in two. It turns solid only when it sticks at the top, so cards scrolling under it don’t show through the dates."
-   ],
-   "ms": [
-    "Tiada lagi jalur gelap di bahagian atas halaman tempat: di atas halaman, langit kini sampai ke bahagian atas skrin, seperti Apple Weather. Latar gelap di belakang butang hanya muncul selepas anda menatal, supaya kandungan mudah dibaca.",
-    "Jalur tarikh kini lut sinar, jadi langit dan awan bersambung di belakangnya dan tidak lagi terbelah dua. Ia menjadi pekat hanya apabila melekat di atas, supaya kad yang ditatal di bawahnya tidak kelihatan menembusi tarikh."
    ]
   }
  ]
