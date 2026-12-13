@@ -1,6 +1,23 @@
 {
- "v": "3.49.0",
+ "v": "3.50.0",
  "releases": [
+  {
+   "v": "3.50.0",
+   "date": "2026-12-13",
+   "time": "09:54",
+   "zh": [
+    "欢迎页改成和 Bible app 一样的排法：上面是图标和 MYForecast，右上角一个语言按钮，按一下会跳出中文、English、Bahasa Melayu 让你选；下面一张卡片从底部滑上来，有“使用 Google 登录”、“或”，和“先不登录，直接开始”。",
+    "登录服务一时连不上、但手机其实有网络时，账户不会再写“离线”，而是写“这次没同步成功，稍后会再试”。"
+   ],
+   "en": [
+    "The welcome page now follows the Bible app: the icon and MYForecast at the top, one language button at the top right that opens a menu with 中文, English and Bahasa Melayu, and a card that slides up from the bottom with Continue with Google, “or”, and Start without signing in.",
+    "If the sign-in service can’t be reached while the phone is online, the account no longer says “Offline”; it says the sync didn’t work this time and will try again."
+   ],
+   "ms": [
+    "Halaman alu-aluan kini mengikut aplikasi Bible: ikon dan MYForecast di atas, satu butang bahasa di penjuru kanan atas yang membuka menu 中文, English dan Bahasa Melayu, dan kad yang naik dari bawah dengan Teruskan dengan Google, “atau”, dan Mula tanpa log masuk.",
+    "Jika perkhidmatan log masuk tidak dapat dicapai semasa telefon dalam talian, akaun tidak lagi menulis “Luar talian”; ia menulis penyelarasan tidak berjaya kali ini dan akan cuba lagi."
+   ]
+  },
   {
    "v": "3.49.0",
    "date": "2026-12-13",
@@ -133,20 +150,6 @@
     "Warna langit di belakang halaman tempat kini mengikut cuaca, seperti Apple Weather: kelabu ketika mendung, kelabu lebih gelap ketika hujan, paling gelap ketika ribut petir, dan kelabu gelap pada malam mendung, bukan lagi sentiasa biru.",
     "Langit mendung, hujan, ribut dan berkabus kini dilitupi awan yang berarak. Pada waktu malam awan dahulu gelap di atas biru gelap dan hampir tidak kelihatan; kini ia kelabu cerah, jadi anda boleh melihatnya siang dan malam.",
     "Butang, jalur tarikh dan kad kini turut menjadi kelabu mengikut langit, jadi ia tidak lagi kelihatan seperti blok biru di atas langit kelabu."
-   ]
-  },
-  {
-   "v": "3.46.0",
-   "date": "2026-12-13",
-   "time": "05:20",
-   "zh": [
-    "地点详情页的背景会动了，像苹果天气那样：晴天有太阳光，晚上有星星，云会飘，下雨有雨滴，雷阵雨会闪电，还有雾和雪。跟着页面上方显示的天气（模式的现在天气）换。手机开了「减少动态效果」就不会动；离开页面或 App 在背景时会停，省电。"
-   ],
-   "en": [
-    "The place page background now moves, like Apple Weather: sunlight on clear days, stars at night, drifting clouds, falling rain, lightning in thunderstorms, and fog and snow. It follows the weather shown at the top of the page (the model’s current weather). It stays still when the phone has Reduce Motion on, and stops when you leave the page or the app is in the background, to save battery."
-   ],
-   "ms": [
-    "Latar halaman tempat kini bergerak, seperti Apple Weather: cahaya matahari ketika cerah, bintang pada waktu malam, awan berarak, hujan turun, kilat ketika ribut petir, serta kabus dan salji. Ia mengikut cuaca yang ditunjukkan di atas halaman (cuaca semasa model). Ia tidak bergerak apabila telefon menghidupkan Kurangkan Gerakan, dan berhenti apabila anda meninggalkan halaman atau aplikasi di latar belakang, untuk menjimatkan bateri."
    ]
   }
  ]
