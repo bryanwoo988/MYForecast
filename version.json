@@ -1,6 +1,23 @@
 {
- "v": "3.56.0",
+ "v": "3.57.0",
  "releases": [
+  {
+   "v": "3.57.0",
+   "date": "2026-12-23",
+   "time": "00:05",
+   "zh": [
+    "底部导航栏换成浮动的圆角毛玻璃样式，选中的页面用柔和的底色标出。",
+    "地图页的地图现在延伸到导航栏后面，看到的地图更多。"
+   ],
+   "en": [
+    "The bottom navigation is now a floating, rounded frosted-glass bar, with the open page marked by a soft fill.",
+    "On the map page the map now runs on behind the bar, so you see more of it."
+   ],
+   "ms": [
+    "Navigasi bawah kini bar terapung bersudut bulat seperti kaca kabur, dan halaman yang dibuka ditanda dengan warna lembut.",
+    "Di halaman peta, peta kini bersambung di belakang bar, jadi lebih banyak peta kelihatan."
+   ]
+  },
   {
    "v": "3.56.0",
    "date": "2026-12-13",
@@ -124,23 +141,6 @@
    "ms": [
     "Kad tempat di senarai utama kini mempunyai langit bergerak yang sama seperti halaman tempat: cahaya matahari dan sinarnya pada hari cerah, awan yang berarak, hujan turun, kilat semasa ribut, bintang pada waktu malam, serta kabus dan salji. Setiap kad juga mengikut warna langit halaman tempatnya, jadi mendung dan hujan berwarna kelabu.",
     "Hanya kad yang kelihatan di skrin akan bergerak, dan ia berhenti semasa halaman tempat dibuka, di tab peta, semasa anda mengheret kad, ketika aplikasi di latar belakang, atau apabila Kurangkan Gerakan dihidupkan, jadi banyak tempat tidak memperlahankan telefon."
-   ]
-  },
-  {
-   "v": "3.53.1",
-   "date": "2026-12-13",
-   "time": "13:47",
-   "zh": [
-    "晴天时，地点页背后的阳光更强了：右上角的太阳有白亮的光心，暖光照亮整片天空上方，光束更宽更亮，会慢慢转动和明暗变化，还加了淡淡的镜头光晕。晴天的蓝色也调深了一点，让阳光更显眼。",
-    "大致晴朗时，天上的云调淡了，不会盖住阳光。"
-   ],
-   "en": [
-    "On a sunny day the sunlight behind the place page is much stronger: the sun at the top right has a bright white core, a warm glow lights the top of the sky, and the rays are wider and brighter, turning slowly as they brighten and fade, with a faint lens flare. The clear-sky blue is a little deeper so the light stands out.",
-    "On a mostly clear day the clouds are fainter, so they no longer dull the sunlight."
-   ],
-   "ms": [
-    "Pada hari cerah, cahaya matahari di belakang halaman tempat kini jauh lebih terang: matahari di kanan atas mempunyai teras putih yang terang, cahaya hangat menerangi bahagian atas langit, dan sinarnya lebih lebar dan terang, berpusing perlahan sambil terang dan malap, dengan silauan kanta yang samar. Biru langit cerah dibuat sedikit lebih gelap supaya cahaya lebih menonjol.",
-    "Pada hari kebanyakannya cerah, awan dibuat lebih samar supaya tidak lagi menutup cahaya matahari."
    ]
   }
  ]

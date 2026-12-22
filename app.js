@@ -8,7 +8,7 @@
 /* Shown in About, and kept equal to sw.js's VERSION by tests/version.test.js.
    The old hardcoded "2.0" never moved, so the one place a user looks to check
    whether an update landed was the one place that could not tell them. */
-const APP_VERSION = '3.56.0';
+const APP_VERSION = '3.57.0';
 
 /* What changed, per release.
 
@@ -16,6 +16,13 @@ const APP_VERSION = '3.56.0';
    entry here or the order slips, so a release cannot quietly ship without
    telling the user what it did. */
 const RELEASES = [
+  {v:'3.57.0', date:'2026-12-23', time:'00:05',
+   zh:['底部导航栏换成浮动的圆角毛玻璃样式，选中的页面用柔和的底色标出。',
+       '地图页的地图现在延伸到导航栏后面，看到的地图更多。'],
+   en:['The bottom navigation is now a floating, rounded frosted-glass bar, with the open page marked by a soft fill.',
+       'On the map page the map now runs on behind the bar, so you see more of it.'],
+   ms:['Navigasi bawah kini bar terapung bersudut bulat seperti kaca kabur, dan halaman yang dibuka ditanda dengan warna lembut.',
+       'Di halaman peta, peta kini bersambung di belakang bar, jadi lebih banyak peta kelihatan.']},
   {v:'3.56.0', date:'2026-12-13', time:'16:50',
    zh:['“现在”有没有下雨、雨多大，现在默认只看你那一点的雷达，不再取周围约 5 公里内最大的雨，免得把旁边的大雨算到你头上。',
        '设定里新增“雷达范围”：用滑杆从“只看这一点”调到 10 公里，每格 1 公里。范围越大越早看到附近的雨，但也可能把不在你这里的雨算进来。卡片、地点页和下一小时降雨都用这个设定。',
@@ -7484,11 +7491,11 @@ function hideSplash(){
   }, Math.max(0, SPLASH_MIN_MS - performance.now()));
 }
 
-/* The tab bar sits on the home-indicator space, like iOS's own. Some iPhone
+/* The floating tab bar dips into the home-indicator space, like iOS's own. Some iPhone
    versions already end a home-screen app's page above the indicator and
    still report the indicator's height, which lifted the bar twice and left
    a band under it. When the page is shorter than the screen by that much,
-   only what is left of the indicator is kept under the buttons. Pages whose
+   only what is left of the indicator is kept under the bar. Pages whose
    top is not under the status bar are not touched: their missing height is
    at the top, not the bottom. */
 function cssInset(side){
@@ -7509,7 +7516,7 @@ function fitDock(){
   const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
   const gap = (innerHeight >= innerWidth ? long : short) - innerHeight;
   if(gap < 8 || gap > 140) return;
-  root.style.setProperty('--dock-pad', Math.max(6, bottom - gap - 12) + 'px');
+  root.style.setProperty('--dock-pad', Math.max(10, bottom - gap - 8) + 'px');
 }
 window.addEventListener('resize', () => fitDock());
 window.addEventListener('orientationchange', () => setTimeout(fitDock, 300));
@@ -7519,14 +7526,16 @@ window.addEventListener('orientationchange', () => setTimeout(fitDock, 300));
    after scrolling, and stays there until the app is switched away and back.
    Nothing in this app moves the bar; it is fixed to the bottom of <body>, with
    no transformed parent. So after each scroll settles, and when the app comes
-   back, the bar's drawn edge is compared with the bottom of the screen. When
+   back, the bar's drawn edge is compared with where its CSS puts it. When
    they differ, the bar is laid out again and the page nudged by a pixel, which
    makes WebKit place fixed layers afresh. When they agree, nothing is done. */
 let dockGuardT = 0;
 function dockOff(){
   const d = document.getElementById('dock');
   if(!d || getComputedStyle(d).display === 'none') return 0;
-  return Math.round(window.innerHeight - d.getBoundingClientRect().bottom);
+  /* the bar floats: its own distance from the bottom is not an error */
+  const own = parseFloat(getComputedStyle(d).bottom) || 0;
+  return Math.round(window.innerHeight - own - d.getBoundingClientRect().bottom);
 }
 function dockFix(){
   if(document.hidden || document.body.classList.contains('map-mode')) return;
