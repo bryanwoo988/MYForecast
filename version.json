@@ -4,18 +4,24 @@
   {
    "v": "3.57.0",
    "date": "2026-12-23",
-   "time": "00:05",
+   "time": "00:13",
    "zh": [
     "底部导航栏换成浮动的圆角毛玻璃样式，选中的页面用柔和的底色标出。",
-    "地图页的地图现在延伸到导航栏后面，看到的地图更多。"
+    "地图页的地图现在延伸到导航栏后面，看到的地图更多。",
+    "更省电：首页卡片的天空动画轻了很多，打开设定或通知时会暂停。",
+    "打开更快：更新时下载的内容少了，信号差时也不用等两次。"
    ],
    "en": [
     "The bottom navigation is now a floating, rounded frosted-glass bar, with the open page marked by a soft fill.",
-    "On the map page the map now runs on behind the bar, so you see more of it."
+    "On the map page the map now runs on behind the bar, so you see more of it.",
+    "Easier on the battery: the moving sky on the cards does far less work, and pauses while Settings or notifications are open.",
+    "Opens faster: updates download less, and on a weak signal the app no longer waits twice."
    ],
    "ms": [
     "Navigasi bawah kini bar terapung bersudut bulat seperti kaca kabur, dan halaman yang dibuka ditanda dengan warna lembut.",
-    "Di halaman peta, peta kini bersambung di belakang bar, jadi lebih banyak peta kelihatan."
+    "Di halaman peta, peta kini bersambung di belakang bar, jadi lebih banyak peta kelihatan.",
+    "Lebih jimat bateri: animasi langit pada kad jauh lebih ringan, dan berhenti seketika semasa Tetapan atau pemberitahuan dibuka.",
+    "Dibuka lebih cepat: kemas kini memuat turun lebih sedikit, dan pada isyarat lemah aplikasi tidak lagi menunggu dua kali."
    ]
   },
   {
