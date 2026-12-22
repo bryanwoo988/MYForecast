@@ -17,7 +17,7 @@ const APP_VERSION = '3.57.0';
    telling the user what it did. */
 /* Only the latest few; the rest are in releases-old.js. */
 const RELEASES = [
-  {v:'3.57.0', date:'2026-12-23', time:'00:13',
+  {v:'3.57.0', date:'2026-12-23', time:'00:20',
    zh:['底部导航栏换成浮动的圆角毛玻璃样式，选中的页面用柔和的底色标出。',
        '地图页的地图现在延伸到导航栏后面，看到的地图更多。',
        '更省电：首页卡片的天空动画轻了很多，打开设定或通知时会暂停。',
